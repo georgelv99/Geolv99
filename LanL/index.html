@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-    <style>
+  <style>
     /* 1. 晨霧藍（預設） */
     :root, [data-theme="blue"] {
       --primary: #3b6ea5;
@@ -298,9 +298,36 @@
 
     .container {
       max-width: 680px;
-      margin: 14px auto 0;
+      margin: 12px auto 0;
       padding: 0 12px;
     }
+
+    /* 學習語言切換列（英／日／韓獨立隔離） */
+    .lang-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lang-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .lang-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -569,7 +596,6 @@
     .mt-12 { margin-top: 12px; }
   </style>
   <script>
-    // 頁面渲染前先套用記憶的配色，避免畫面閃爍
     (function() {
       const saved = localStorage.getItem('vocab_theme') || 'blue';
       document.documentElement.setAttribute('data-theme', saved);
@@ -587,7 +613,6 @@
       <button class="icon-btn" id="addUserBtn" title="新增使用者">＋</button>
     </div>
 
-    <!-- 6 種護眼配色快速選單 -->
     <div id="themePopover" class="theme-popover">
       <div class="theme-popover-title">選擇閱讀配色</div>
       <div class="theme-grid">
@@ -615,6 +640,13 @@
 </header>
 
 <div class="container">
+  <!-- 學習語言獨立切換列 -->
+  <div class="lang-switcher">
+    <button class="lang-pill active" data-lang="en">🇺🇸 英文 (<span id="cnt-en">0</span>)</button>
+    <button class="lang-pill" data-lang="ja">🇯🇵 日文 (<span id="cnt-ja">0</span>)</button>
+    <button class="lang-pill" data-lang="ko">🇰🇷 韓文 (<span id="cnt-ko">0</span>)</button>
+  </div>
+
   <div class="tabs">
     <button class="tab-btn active" data-tab="search">🔍 查字</button>
     <button class="tab-btn" data-tab="records">📚 單字本</button>
@@ -632,7 +664,9 @@
             <option value="en|zh-TW" selected>英文 → 繁體中文</option>
             <option value="zh-TW|en">繁體中文 → 英文</option>
             <option value="ja|zh-TW">日文 → 繁體中文</option>
+            <option value="zh-TW|ja">繁體中文 → 日文</option>
             <option value="ko|zh-TW">韓文 → 繁體中文</option>
+            <option value="zh-TW|ko">繁體中文 → 韓文</option>
           </select>
         </div>
       </div>
@@ -646,7 +680,7 @@
       </div>
 
       <div class="voice-bar">
-        <label for="voiceSelect">🔊 發音音源（依目前語言自動篩選）</label>
+        <label for="voiceSelect" id="voiceLabel">🔊 發音音源（英文）</label>
         <select id="voiceSelect">
           <option value="">自動選擇預設語音</option>
         </select>
@@ -660,7 +694,7 @@
   <section id="panel-records" class="panel">
     <div class="card">
       <div class="space-between" style="margin-bottom:10px;">
-        <span class="badge">共 <span id="recordCount">0</span> 筆紀錄</span>
+        <span class="badge"><span id="recordsLangLabel">英文</span>紀錄：<span id="recordCount">0</span> 筆</span>
         <button class="btn btn-outline btn-sm" id="refreshBtn">🔄 重整</button>
       </div>
       <input type="text" id="filterInput" placeholder="篩選單字、片語或中文..." />
@@ -673,8 +707,8 @@
     <div id="fcSetup" class="card">
       <label for="cardDirection">單字卡正面顯示</label>
       <select id="cardDirection">
-        <option value="word2trans">原文（單字／片語）→ 翻面看中文與例句</option>
-        <option value="trans2word">中文翻譯 → 翻面看原文與例句</option>
+        <option value="word2trans">外語（單字／片語）→ 翻面看中文與例句</option>
+        <option value="trans2word">中文翻譯 → 翻面看外語與例句</option>
       </select>
 
       <div class="mt-12">
@@ -682,7 +716,7 @@
         <select id="fcRangeMode">
           <option value="all">全部紀錄（含單字與片語）</option>
           <option value="recent" selected>最近 N 筆紀錄</option>
-          <option value="custom">自訂編號範圍（對應單字本編號）</option>
+          <option value="custom">自訂編號範圍（對應該語言單字本編號）</option>
         </select>
       </div>
 
@@ -740,7 +774,7 @@
       <label for="quizType">測驗模式</label>
       <select id="quizType">
         <option value="cloze">✍️ 例句填空（從例句挖空單字）</option>
-        <option value="spelling">🔤 單字／片語拼寫（看中文拼英文）</option>
+        <option value="spelling">🔤 單字／片語拼寫（看中文拼外語）</option>
       </select>
 
       <div class="mt-12">
@@ -748,7 +782,7 @@
         <select id="quizMode">
           <option value="all">全部紀錄</option>
           <option value="recent" selected>最近 N 筆紀錄</option>
-          <option value="custom">自訂編號範圍（對應單字本編號）</option>
+          <option value="custom">自訂編號範圍（對應該語言單字本編號）</option>
         </select>
       </div>
 
@@ -811,10 +845,7 @@
     try { return atob(GAS_URL_B64.trim()); } catch (e) { return ""; }
   }
 
-  // --- 版面配色切換 ---
-  const themeBtn = document.getElementById('themeBtn');
-  const themePopover = document.getElementById('themePopover');
-
+  // --- 版面配色與手機狀態列同步 ---
   const THEME_COLORS = {
     blue: '#3b6ea5',
     paper: '#7f5a38',
@@ -823,6 +854,9 @@
     rose: '#9b5968',
     night: '#1c2738'
   };
+
+  const themeBtn = document.getElementById('themeBtn');
+  const themePopover = document.getElementById('themePopover');
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -855,6 +889,13 @@
     }
   });
 
+  // --- 語言設定 ---
+  const LANG_META = {
+    en: { name: '英文', defaultPair: 'en|zh-TW', placeholder: '例如：impress、have fun' },
+    ja: { name: '日文', defaultPair: 'ja|zh-TW', placeholder: '例如：楽しい、ありがとう' },
+    ko: { name: '韓文', defaultPair: 'ko|zh-TW', placeholder: '例如：감사합니다、행복' }
+  };
+
   const VOICE_FILTER_RULES = {
     'en':    { regex: /^en-(us|gb)$/i, fallbackLang: 'en-US' },
     'zh-TW': { regex: /^zh-(tw|hant-tw)$/i, fallbackLang: 'zh-TW' },
@@ -865,6 +906,7 @@
   let state = {
     users: [],
     currentUser: localStorage.getItem('vocab_user') || '',
+    learningLang: localStorage.getItem('vocab_learning_lang') || 'en',
     records: [],
     voices: [],
     fc: {
@@ -897,16 +939,100 @@
   const recordsList = document.getElementById('recordsList');
   const searchResult = document.getElementById('searchResult');
 
-  function getCurrentSrcLang() {
-    return langPair.value.split('|')[0];
-  }
-
   function normLang(lang) {
     return String(lang || '').replace(/_/g, '-').trim();
   }
 
   function normAnswer(str) {
     return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  // 判斷單筆紀錄所屬的學習語言（en / ja / ko）
+  function getRecordLearningLang(rec) {
+    if (rec.srcLang === 'ja' || rec.tgtLang === 'ja') return 'ja';
+    if (rec.srcLang === 'ko' || rec.tgtLang === 'ko') return 'ko';
+    return 'en';
+  }
+
+  function getPairLearningLang(pairVal) {
+    const [s, t] = pairVal.split('|');
+    if (s === 'ja' || t === 'ja') return 'ja';
+    if (s === 'ko' || t === 'ko') return 'ko';
+    return 'en';
+  }
+
+  // 取得目前學習語言的專屬紀錄清單
+  function getLangRecords(lang = state.learningLang) {
+    return state.records.filter(r => getRecordLearningLang(r) === lang);
+  }
+
+  // 統一拆出外語字詞與中文意思（相容 正向 與 中→外語 反向查詢）
+  function getForeignAndZh(rec) {
+    const isZhToForeign = rec.srcLang === 'zh-TW' && rec.tgtLang !== 'zh-TW';
+    if (isZhToForeign) {
+      return {
+        foreign: (rec.translation || '').split(/[；;、]/)[0].trim(),
+        zh: (rec.word || '').trim(),
+        lang: rec.tgtLang
+      };
+    }
+    return {
+      foreign: (rec.word || '').trim(),
+      zh: (rec.translation || '').trim(),
+      lang: rec.srcLang || 'en'
+    };
+  }
+
+  // --- 切換頂部學習語言（英／日／韓） ---
+  function setLearningLang(lang, syncPair = true) {
+    if (!LANG_META[lang]) lang = 'en';
+    state.learningLang = lang;
+    localStorage.setItem('vocab_learning_lang', lang);
+
+    document.querySelectorAll('.lang-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    if (syncPair && getPairLearningLang(langPair.value) !== lang) {
+      langPair.value = LANG_META[lang].defaultPair;
+    }
+
+    document.getElementById('wordInput').placeholder = LANG_META[lang].placeholder;
+    document.getElementById('recordsLangLabel').textContent = LANG_META[lang].name;
+    document.getElementById('voiceLabel').textContent = `🔊 發音音源（${LANG_META[lang].name}）`;
+
+    // 若單字卡或測驗正在進行中，切回設定頁避免跨語言混題
+    document.getElementById('fcPlay').style.display = 'none';
+    document.getElementById('fcSummary').style.display = 'none';
+    document.getElementById('fcSetup').style.display = 'block';
+    document.getElementById('quizPlay').style.display = 'none';
+    document.getElementById('quizSummary').style.display = 'none';
+    document.getElementById('quizSetup').style.display = 'block';
+
+    renderVoiceOptions();
+    renderRecords();
+    updateFcAvailInfo();
+    updateQuizAvailInfo();
+  }
+
+  document.querySelectorAll('.lang-pill').forEach(btn => {
+    btn.addEventListener('click', () => setLearningLang(btn.dataset.lang, true));
+  });
+
+  langPair.addEventListener('change', () => {
+    const targetLang = getPairLearningLang(langPair.value);
+    if (targetLang !== state.learningLang) {
+      setLearningLang(targetLang, false);
+    } else {
+      renderVoiceOptions();
+    }
+  });
+
+  function updateLangCounts() {
+    ['en', 'ja', 'ko'].forEach(l => {
+      const el = document.getElementById('cnt-' + l);
+      if (el) el.textContent = getLangRecords(l).length;
+    });
   }
 
   // --- 分頁切換 ---
@@ -921,9 +1047,9 @@
     });
   });
 
-  // --- 精簡版瀏覽器 TTS 語音清單 ---
-  function getFilteredVoices(srcLang) {
-    const rule = VOICE_FILTER_RULES[srcLang];
+  // --- 精簡版瀏覽器 TTS 語音清單（依目前學習語言篩選） ---
+  function getFilteredVoices(lang) {
+    const rule = VOICE_FILTER_RULES[lang];
     if (!rule) return state.voices;
     return state.voices.filter(v => rule.regex.test(normLang(v.lang)));
   }
@@ -940,9 +1066,9 @@
   }
 
   function renderVoiceOptions() {
-    const srcLang = getCurrentSrcLang();
-    const filtered = getFilteredVoices(srcLang);
-    const savedVoice = localStorage.getItem('vocab_voice_' + srcLang) || '';
+    const lang = state.learningLang;
+    const filtered = getFilteredVoices(lang);
+    const savedVoice = localStorage.getItem('vocab_voice_' + lang) || '';
 
     voiceSelect.innerHTML = '<option value="">自動選擇預設語音</option>';
     filtered.forEach(v => {
@@ -967,9 +1093,8 @@
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }
 
-  langPair.addEventListener('change', renderVoiceOptions);
   voiceSelect.addEventListener('change', () => {
-    localStorage.setItem('vocab_voice_' + getCurrentSrcLang(), voiceSelect.value);
+    localStorage.setItem('vocab_voice_' + state.learningLang, voiceSelect.value);
   });
 
   function speakText(text, lang = 'en') {
@@ -981,7 +1106,7 @@
     const filtered = getFilteredVoices(lang);
     let chosen = filtered.find(v => v.name === savedName);
 
-    if (!chosen && lang === getCurrentSrcLang() && voiceSelect.value) {
+    if (!chosen && lang === state.learningLang && voiceSelect.value) {
       chosen = filtered.find(v => v.name === voiceSelect.value);
     }
     if (!chosen && filtered.length) {
@@ -1030,6 +1155,7 @@
       state.records = data.records || [];
       localStorage.setItem('vocab_user', state.currentUser);
       renderUsers();
+      updateLangCounts();
       renderRecords();
       updateFcAvailInfo();
       updateQuizAvailInfo();
@@ -1129,6 +1255,7 @@
         state.records.push(rec);
       }
 
+      updateLangCounts();
       renderRecords();
       updateFcAvailInfo();
       updateQuizAvailInfo();
@@ -1147,8 +1274,9 @@
 
   function renderSearchResult(rec, info = {}) {
     const gtWebUrl = `https://translate.google.com/?sl=${encodeURIComponent(rec.srcLang)}&tl=${encodeURIComponent(rec.tgtLang)}&text=${encodeURIComponent(rec.word)}&op=translate`;
+    const pair = getForeignAndZh(rec);
 
-    let statusBadgeHtml = `<span class="badge">✓ 已存入 ${escapeHtml(state.currentUser)}</span>`;
+    let statusBadgeHtml = `<span class="badge">✓ 已存入 ${escapeHtml(state.currentUser)}（${LANG_META[getRecordLearningLang(rec)].name}）</span>`;
     if (info.lookupStatus === 'unchanged') {
       const lastTime = info.previousTime || rec.time;
       statusBadgeHtml = `<span class="badge badge-warn">🕒 已查過（未重複新增）｜上次查詢：${escapeHtml(lastTime)}</span>`;
@@ -1164,7 +1292,7 @@
             <h2 class="word-title">${escapeHtml(rec.word)}</h2>
             <div class="word-meta">${escapeHtml(rec.meta || '')}</div>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(rec.word)}', '${escapeAttr(rec.srcLang)}')">🔊 發音</button>
+          <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊 發音</button>
         </div>
         ${renderSensesHtml(rec, false)}
         <div class="result-footer">
@@ -1180,37 +1308,41 @@
     if (e.key === 'Enter') doLookup();
   });
 
-  // --- 單字本與刪除 ---
+  // --- 單字本與刪除（僅顯示目前語言） ---
   function renderRecords() {
-    recordCount.textContent = state.records.length;
+    const langRecs = getLangRecords();
+    recordCount.textContent = langRecs.length;
     const kw = (document.getElementById('filterInput').value || '').trim().toLowerCase();
 
-    const indexed = state.records.map((r, i) => ({ ...r, num: i + 1 })).reverse();
+    const indexed = langRecs.map((r, i) => ({ ...r, num: i + 1 })).reverse();
     const filtered = kw
       ? indexed.filter(r => r.word.toLowerCase().includes(kw) || r.translation.toLowerCase().includes(kw))
       : indexed;
 
     if (!filtered.length) {
-      recordsList.innerHTML = '<div class="status-msg">目前沒有符合的單字或片語紀錄。</div>';
+      recordsList.innerHTML = `<div class="status-msg">目前沒有符合的${LANG_META[state.learningLang].name}紀錄。</div>`;
       return;
     }
 
-    recordsList.innerHTML = filtered.map(r => `
-      <div class="record-item">
-        <div class="record-top">
-          <div>
-            <span class="badge">#${r.num}</span>
-            <strong style="font-size:1.08rem; margin-left:4px;">${escapeHtml(r.word)}</strong>
+    recordsList.innerHTML = filtered.map(r => {
+      const pair = getForeignAndZh(r);
+      return `
+        <div class="record-item">
+          <div class="record-top">
+            <div>
+              <span class="badge">#${r.num}</span>
+              <strong style="font-size:1.08rem; margin-left:4px;">${escapeHtml(r.word)}</strong>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteRecord('${escapeAttr(r.id)}')">刪除</button>
+            </div>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(r.word)}', '${escapeAttr(r.srcLang)}')">🔊</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteRecord('${escapeAttr(r.id)}')">刪除</button>
-          </div>
+          ${r.meta ? `<div class="word-meta">${escapeHtml(r.meta)}</div>` : ''}
+          ${renderSensesHtml(r, true)}
         </div>
-        ${r.meta ? `<div class="word-meta">${escapeHtml(r.meta)}</div>` : ''}
-        ${renderSensesHtml(r, true)}
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   document.getElementById('filterInput').addEventListener('input', renderRecords);
@@ -1222,6 +1354,7 @@
       const res = await apiPost({ action: 'delete', user: state.currentUser, id });
       if (res.status !== 'ok') throw new Error(res.message);
       state.records = state.records.filter(r => r.id !== id);
+      updateLangCounts();
       renderRecords();
       updateFcAvailInfo();
       updateQuizAvailInfo();
@@ -1230,9 +1363,9 @@
     }
   }
 
-  // --- 共用範圍擷取工具 ---
+  // --- 共用範圍擷取工具（僅從目前學習語言撈取） ---
   function sliceRecordsByRange(mode, recentVal, startVal, endVal) {
-    let pool = state.records.slice();
+    let pool = getLangRecords().slice();
     if (mode === 'recent') {
       const n = Math.max(1, parseInt(recentVal, 10) || 10);
       pool = pool.slice(-n);
@@ -1276,13 +1409,14 @@
 
   function updateFcAvailInfo() {
     const pool = getSelectedFcPool();
-    document.getElementById('fcAvailInfo').textContent = `目前範圍內共有 ${pool.length} 張單字卡（含單字與片語）。`;
+    const langName = LANG_META[state.learningLang].name;
+    document.getElementById('fcAvailInfo').textContent = `目前範圍內共有 ${pool.length} 張${langName}單字卡（含單字與片語）。`;
   }
 
   function startFlashcards(customList = null) {
     const pool = customList ? customList.slice() : getSelectedFcPool();
     if (!pool.length) {
-      alert('所選範圍內沒有單字或片語紀錄，請先查詢或調整範圍。');
+      alert(`所選範圍內沒有${LANG_META[state.learningLang].name}紀錄，請先查詢或調整範圍。`);
       return;
     }
     if (document.getElementById('fcShuffleCheck').checked) {
@@ -1307,6 +1441,7 @@
   function renderFlashcard() {
     const fc = state.fc;
     const item = fc.list[fc.index];
+    const pair = getForeignAndZh(item);
     fc.flipped = false;
 
     document.getElementById('fcProgress').textContent = `第 ${fc.index + 1} / ${fc.list.length} 張`;
@@ -1320,10 +1455,10 @@
     if (fc.cardDir === 'word2trans') {
       box.innerHTML = `
         <div class="fc-front">
-          <div class="fc-main-text">${escapeHtml(item.word)}</div>
+          <div class="fc-main-text">${escapeHtml(pair.foreign)}</div>
           ${item.meta ? `<div class="fc-sub-text">${escapeHtml(item.meta)}</div>` : ''}
           <div class="mt-12">
-            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); speakText('${escapeAttr(item.word)}', '${escapeAttr(item.srcLang)}')">🔊 聽發音</button>
+            <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊 聽發音</button>
           </div>
           <div class="fc-tap-tip">點擊卡片或下方按鈕翻面</div>
         </div>
@@ -1331,8 +1466,8 @@
     } else {
       box.innerHTML = `
         <div class="fc-front">
-          <div class="fc-main-text" style="font-size:1.45rem;">${escapeHtml(item.translation)}</div>
-          <div class="fc-tap-tip">想一想對應的單字／片語，點擊翻面核對</div>
+          <div class="fc-main-text" style="font-size:1.45rem;">${escapeHtml(pair.zh)}</div>
+          <div class="fc-tap-tip">想一想對應的${LANG_META[state.learningLang].name}單字／片語，點擊翻面核對</div>
         </div>
       `;
     }
@@ -1344,6 +1479,7 @@
     fc.flipped = true;
 
     const item = fc.list[fc.index];
+    const pair = getForeignAndZh(item);
     const box = document.getElementById('flashcardBox');
     box.classList.add('flipped');
 
@@ -1351,12 +1487,14 @@
       <div class="fc-back">
         <div class="word-header">
           <div>
-            <h2 class="word-title" style="font-size:1.4rem;">${escapeHtml(item.word)}</h2>
+            <h2 class="word-title" style="font-size:1.4rem;">${escapeHtml(pair.foreign)}</h2>
             ${item.meta ? `<div class="word-meta">${escapeHtml(item.meta)}</div>` : ''}
           </div>
-          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); speakText('${escapeAttr(item.word)}', '${escapeAttr(item.srcLang)}')">🔊 發音</button>
+          <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊 發音</button>
         </div>
-        ${renderSensesHtml(item, false, true)}
+        ${item.srcLang === 'zh-TW'
+          ? `<div class="sense-item"><div class="sense-meaning">${escapeHtml(pair.zh)}</div></div>`
+          : renderSensesHtml(item, false, true)}
       </div>
     `;
 
@@ -1388,12 +1526,15 @@
     const pct = Math.round((fc.score / fc.list.length) * 100);
 
     box.innerHTML = `
-      <h3 style="margin-top:0;">🎉 單字卡複習完成</h3>
+      <h3 style="margin-top:0;">🎉 ${LANG_META[state.learningLang].name}單字卡複習完成</h3>
       <p style="font-size:1.1rem;">已記住 <strong>${fc.score} / ${fc.list.length}</strong> 張（${pct}%）</p>
       ${fc.wrongList.length ? `
         <div style="margin:12px 0;">
           <strong>還不熟的單字／片語：</strong>
-          ${fc.wrongList.map(w => `<div style="margin-top:6px;">• <strong>${escapeHtml(w.word)}</strong>：${escapeHtml(w.translation)}</div>`).join('')}
+          ${fc.wrongList.map(w => {
+            const p = getForeignAndZh(w);
+            return `<div style="margin-top:6px;">• <strong>${escapeHtml(p.foreign)}</strong>：${escapeHtml(p.zh)}</div>`;
+          }).join('')}
         </div>
         <button class="btn btn-primary" style="width:100%;" id="retryFcBtn">只複習不熟的卡片 (${fc.wrongList.length})</button>
       ` : '<p style="color:var(--ok-text); font-weight:600;">全部記住了，太棒了！</p>'}
@@ -1454,11 +1595,12 @@
   function updateQuizAvailInfo() {
     const type = quizType.value;
     const pool = getSelectedQuizPool(type);
+    const langName = LANG_META[state.learningLang].name;
     const infoEl = document.getElementById('quizAvailInfo');
     if (type === 'spelling') {
-      infoEl.textContent = `目前範圍內共有 ${pool.length} 題（含單字與片語）可進行拼寫測驗。`;
+      infoEl.textContent = `目前範圍內共有 ${pool.length} 題${langName}（含單字與片語）可進行拼寫測驗。`;
     } else {
-      infoEl.textContent = `目前範圍內共有 ${pool.length} 題含例句的單字可進行填空測驗。`;
+      infoEl.textContent = `目前範圍內共有 ${pool.length} 題含例句的${langName}單字可進行填空測驗。`;
     }
   }
 
@@ -1500,10 +1642,11 @@
   function startQuiz(customList = null, forcedType = null) {
     const type = forcedType || quizType.value;
     const pool = customList ? customList.slice() : getSelectedQuizPool(type);
+    const langName = LANG_META[state.learningLang].name;
     if (!pool.length) {
       alert(type === 'spelling'
-        ? '所選範圍內沒有可測驗的單字或片語，請先查詢或調整範圍。'
-        : '所選範圍內沒有含例句的單字，請切換為「單字／片語拼寫」或調整範圍。');
+        ? `所選範圍內沒有可測驗的${langName}單字或片語，請先查詢或調整範圍。`
+        : `所選範圍內沒有含例句的${langName}單字，請切換為「單字／片語拼寫」或調整範圍。`);
       return;
     }
     if (document.getElementById('shuffleCheck').checked) {
@@ -1518,7 +1661,7 @@
       wrongList: [],
       expectedAnswers: [],
       displayAnswer: '',
-      speakLang: 'en',
+      speakLang: state.learningLang,
       currentExample: '',
       currentMeaning: '',
       answered: false
@@ -1533,6 +1676,7 @@
   function renderQuestion() {
     const q = state.quiz;
     const item = q.list[q.index];
+    const langName = LANG_META[state.learningLang].name;
     q.answered = false;
 
     document.getElementById('quizProgress').textContent = `第 ${q.index + 1} / ${q.list.length} 題`;
@@ -1546,28 +1690,27 @@
     const input = document.getElementById('quizAnswer');
 
     if (q.type === 'spelling') {
-      const isZhToEn = item.srcLang === 'zh-TW' && item.tgtLang === 'en';
-      const targetWord = isZhToEn ? item.translation.split(/[；;]/)[0].trim() : item.word.trim();
-      const zhPrompt = isZhToEn ? item.word : item.translation;
+      const pair = getForeignAndZh(item);
+      const isZhToForeign = item.srcLang === 'zh-TW' && item.tgtLang !== 'zh-TW';
       const senses = getRecordSenses(item);
 
-      q.displayAnswer = targetWord;
-      q.expectedAnswers = [normAnswer(targetWord)];
-      q.speakLang = isZhToEn ? 'en' : item.srcLang;
-      q.currentMeaning = zhPrompt;
+      q.displayAnswer = pair.foreign;
+      q.expectedAnswers = [normAnswer(pair.foreign)];
+      q.speakLang = pair.lang;
+      q.currentMeaning = pair.zh;
       q.currentExample = '';
 
-      const senseTagsHtml = !isZhToEn && senses.some(s => s.pos)
+      const senseTagsHtml = !isZhToForeign && senses.some(s => s.pos)
         ? senses.map(s => `<div style="margin-top:6px;">${s.pos ? `<span class="pos-tag">${escapeHtml(s.pos)}</span> ` : ''}<span style="font-size:1.1rem; font-weight:700;">${escapeHtml(s.meaning)}</span></div>`).join('')
-        : `<div class="quiz-zh-main">${escapeHtml(zhPrompt)}</div>`;
+        : `<div class="quiz-zh-main">${escapeHtml(pair.zh)}</div>`;
 
       qArea.innerHTML = `
         <div class="quiz-zh-prompt">
-          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:4px;">請拼寫對應的單字或片語：</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:4px;">請拼寫對應的${langName}單字或片語：</div>
           ${senseTagsHtml}
         </div>
       `;
-      input.placeholder = '請輸入英文單字或片語...';
+      input.placeholder = `請輸入${langName}單字或片語...`;
     } else {
       const playable = getPlayableSenses(item);
       const chosenSense = playable[Math.floor(Math.random() * playable.length)];
@@ -1643,7 +1786,8 @@
     const box = document.getElementById('quizSummary');
     box.style.display = 'block';
     const pct = Math.round((q.score / q.list.length) * 100);
-    const title = q.type === 'spelling' ? '單字／片語拼寫測驗完成' : '例句填空測驗完成';
+    const langName = LANG_META[state.learningLang].name;
+    const title = q.type === 'spelling' ? `${langName}單字／片語拼寫測驗完成` : `${langName}例句填空測驗完成`;
 
     box.innerHTML = `
       <h3 style="margin-top:0;">🎉 ${title}</h3>
@@ -1651,7 +1795,10 @@
       ${q.wrongList.length ? `
         <div style="margin:12px 0;">
           <strong>需複習題目：</strong>
-          ${q.wrongList.map(w => `<div style="margin-top:6px;">• <strong>${escapeHtml(w.word)}</strong>：${escapeHtml(w.translation)}</div>`).join('')}
+          ${q.wrongList.map(w => {
+            const p = getForeignAndZh(w);
+            return `<div style="margin-top:6px;">• <strong>${escapeHtml(p.foreign)}</strong>：${escapeHtml(p.zh)}</div>`;
+          }).join('')}
         </div>
         <button class="btn btn-primary" style="width:100%;" id="retryWrongBtn">只複習錯題 (${q.wrongList.length})</button>
       ` : '<p style="color:var(--ok-text); font-weight:600;">全部答對，太棒了！</p>'}
@@ -1710,7 +1857,8 @@
     return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
-  // 啟動載入
+  // 初始化語言狀態並載入資料
+  setLearningLang(state.learningLang, true);
   loadInit();
 </script>
 </body>
