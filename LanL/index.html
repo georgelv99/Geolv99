@@ -13,7 +13,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
-    /* 1. 晨霧藍（預設） */
     :root, [data-theme="blue"] {
       --primary: #3b6ea5;
       --primary-dark: #2c5582;
@@ -41,8 +40,6 @@
       --danger: #c53d3d;
       --radius: 12px;
     }
-
-    /* 2. 暖紙米 */
     [data-theme="paper"] {
       --primary: #8c6239;
       --primary-dark: #6f4c2b;
@@ -69,8 +66,6 @@
       --success: #4d7c4f;
       --danger: #b4463c;
     }
-
-    /* 3. 森語綠 */
     [data-theme="sage"] {
       --primary: #4a7c59;
       --primary-dark: #386245;
@@ -97,8 +92,6 @@
       --success: #3c8053;
       --danger: #bc4242;
     }
-
-    /* 4. 暮靄紫 */
     [data-theme="lavender"] {
       --primary: #6b5b95;
       --primary-dark: #544678;
@@ -125,8 +118,6 @@
       --success: #3e825a;
       --danger: #b84258;
     }
-
-    /* 5. 櫻茶粉 */
     [data-theme="rose"] {
       --primary: #a25d6d;
       --primary-dark: #844856;
@@ -153,8 +144,6 @@
       --success: #448058;
       --danger: #b84448;
     }
-
-    /* 6. 深夜藍（護眼夜間模式） */
     [data-theme="night"] {
       --primary: #4f83bd;
       --primary-dark: #3e6c9e;
@@ -243,7 +232,6 @@
     }
     .icon-btn:active { opacity: 0.8; }
 
-    /* 快速配色選單浮層 */
     .theme-popover {
       display: none;
       position: absolute;
@@ -302,7 +290,6 @@
       padding: 0 12px;
     }
 
-    /* 學習語言切換列（英／日／韓獨立隔離） */
     .lang-switcher {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -504,7 +491,6 @@
       font-weight: 600;
     }
 
-    /* 測驗區 */
     .quiz-sentence {
       font-size: 1.2rem;
       line-height: 1.7;
@@ -543,7 +529,6 @@
     .feedback.ok { background: var(--ok-bg); color: var(--ok-text); }
     .feedback.ng { background: var(--ng-bg); color: var(--ng-text); }
 
-    /* 單字卡區 */
     .flashcard-box {
       margin-top: 14px;
       min-height: 220px;
@@ -640,7 +625,6 @@
 </header>
 
 <div class="container">
-  <!-- 學習語言獨立切換列 -->
   <div class="lang-switcher">
     <button class="lang-pill active" data-lang="en">🇺🇸 英文 (<span id="cnt-en">0</span>)</button>
     <button class="lang-pill" data-lang="ja">🇯🇵 日文 (<span id="cnt-ja">0</span>)</button>
@@ -682,7 +666,7 @@
       <div class="voice-bar">
         <label for="voiceSelect" id="voiceLabel">🔊 發音音源（英文）</label>
         <select id="voiceSelect">
-          <option value="">自動選擇預設語音</option>
+          <option value="google_tts">🌐 Google 線上發音（推薦，支援英／日／韓）</option>
         </select>
       </div>
     </div>
@@ -892,8 +876,8 @@
   // --- 語言設定 ---
   const LANG_META = {
     en: { name: '英文', defaultPair: 'en|zh-TW', placeholder: '例如：impress、have fun' },
-    ja: { name: '日文', defaultPair: 'ja|zh-TW', placeholder: '例如：楽しい、ありがとう' },
-    ko: { name: '韓文', defaultPair: 'ko|zh-TW', placeholder: '例如：감사합니다、행복' }
+    ja: { name: '日文', defaultPair: 'ja|zh-TW', placeholder: '例如：楽しい、開心' },
+    ko: { name: '韓文', defaultPair: 'ko|zh-TW', placeholder: '例如：감사합니다、謝謝' }
   };
 
   const VOICE_FILTER_RULES = {
@@ -932,6 +916,10 @@
     }
   };
 
+  // 線上語音播放器與快取
+  const ttsAudio = new Audio();
+  const audioCache = new Map();
+
   const userSelect = document.getElementById('userSelect');
   const langPair = document.getElementById('langPair');
   const voiceSelect = document.getElementById('voiceSelect');
@@ -947,7 +935,6 @@
     return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
   }
 
-  // 判斷單筆紀錄所屬的學習語言（en / ja / ko）
   function getRecordLearningLang(rec) {
     if (rec.srcLang === 'ja' || rec.tgtLang === 'ja') return 'ja';
     if (rec.srcLang === 'ko' || rec.tgtLang === 'ko') return 'ko';
@@ -961,12 +948,10 @@
     return 'en';
   }
 
-  // 取得目前學習語言的專屬紀錄清單
   function getLangRecords(lang = state.learningLang) {
     return state.records.filter(r => getRecordLearningLang(r) === lang);
   }
 
-  // 統一拆出外語字詞與中文意思（相容 正向 與 中→外語 反向查詢）
   function getForeignAndZh(rec) {
     const isZhToForeign = rec.srcLang === 'zh-TW' && rec.tgtLang !== 'zh-TW';
     if (isZhToForeign) {
@@ -1001,7 +986,6 @@
     document.getElementById('recordsLangLabel').textContent = LANG_META[lang].name;
     document.getElementById('voiceLabel').textContent = `🔊 發音音源（${LANG_META[lang].name}）`;
 
-    // 若單字卡或測驗正在進行中，切回設定頁避免跨語言混題
     document.getElementById('fcPlay').style.display = 'none';
     document.getElementById('fcSummary').style.display = 'none';
     document.getElementById('fcSetup').style.display = 'block';
@@ -1047,7 +1031,7 @@
     });
   });
 
-  // --- 精簡版瀏覽器 TTS 語音清單（依目前學習語言篩選） ---
+  // --- 發音音源管理（瀏覽器內建 + Google 線上發音備援） ---
   function getFilteredVoices(lang) {
     const rule = VOICE_FILTER_RULES[lang];
     if (!rule) return state.voices;
@@ -1068,16 +1052,31 @@
   function renderVoiceOptions() {
     const lang = state.learningLang;
     const filtered = getFilteredVoices(lang);
-    const savedVoice = localStorage.getItem('vocab_voice_' + lang) || '';
+    const savedVoice = localStorage.getItem('vocab_voice_' + lang) || 'google_tts';
 
-    voiceSelect.innerHTML = '<option value="">自動選擇預設語音</option>';
-    filtered.forEach(v => {
-      const opt = document.createElement('option');
-      opt.value = v.name;
-      opt.textContent = formatVoiceLabel(v);
-      if (v.name === savedVoice) opt.selected = true;
-      voiceSelect.appendChild(opt);
-    });
+    voiceSelect.innerHTML = '';
+
+    const gOpt = document.createElement('option');
+    gOpt.value = 'google_tts';
+    gOpt.textContent = '🌐 Google 線上發音（推薦，支援英／日／韓）';
+    if (savedVoice === 'google_tts') gOpt.selected = true;
+    voiceSelect.appendChild(gOpt);
+
+    if (filtered.length) {
+      const autoOpt = document.createElement('option');
+      autoOpt.value = 'auto_local';
+      autoOpt.textContent = '📱 裝置內建預設語音';
+      if (savedVoice === 'auto_local') autoOpt.selected = true;
+      voiceSelect.appendChild(autoOpt);
+
+      filtered.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = formatVoiceLabel(v);
+        if (v.name === savedVoice) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
   }
 
   function loadVoices() {
@@ -1097,22 +1096,40 @@
     localStorage.setItem('vocab_voice_' + state.learningLang, voiceSelect.value);
   });
 
+  async function playGoogleTTS(text, lang) {
+    const cacheKey = `${lang}|${text}`;
+    try {
+      ttsAudio.pause();
+      let audioData = audioCache.get(cacheKey);
+      if (!audioData) {
+        const res = await apiGet({ action: 'tts', lang, text });
+        if (res.status !== 'ok' || !res.audio) throw new Error(res.message || '語音載入失敗');
+        audioData = res.audio;
+        audioCache.set(cacheKey, audioData);
+      }
+      ttsAudio.src = audioData;
+      await ttsAudio.play();
+    } catch (err) {
+      console.warn('Google TTS 播放失敗:', err);
+    }
+  }
+
   function speakText(text, lang = 'en') {
-    if (!text || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    if (!text) return;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    ttsAudio.pause();
 
-    const savedName = localStorage.getItem('vocab_voice_' + lang) || '';
+    const savedPref = localStorage.getItem('vocab_voice_' + lang) || (lang === state.learningLang ? voiceSelect.value : 'google_tts');
     const filtered = getFilteredVoices(lang);
-    let chosen = filtered.find(v => v.name === savedName);
 
-    if (!chosen && lang === state.learningLang && voiceSelect.value) {
-      chosen = filtered.find(v => v.name === voiceSelect.value);
-    }
-    if (!chosen && filtered.length) {
-      chosen = filtered[0];
+    // 選擇線上發音，或裝置沒有該語言的內建語音時，直接走 Google 線上發音
+    if (savedPref === 'google_tts' || !('speechSynthesis' in window) || filtered.length === 0) {
+      playGoogleTTS(text, lang);
+      return;
     }
 
+    const utter = new SpeechSynthesisUtterance(text);
+    let chosen = filtered.find(v => v.name === savedPref) || filtered[0];
     if (chosen) {
       utter.voice = chosen;
       utter.lang = chosen.lang;
@@ -1209,6 +1226,7 @@
   function renderSensesHtml(rec, compact = false, stopProp = false) {
     const senses = getRecordSenses(rec);
     const sp = stopProp ? 'event.stopPropagation(); ' : '';
+    const targetLang = getRecordLearningLang(rec);
     return senses.map((s, idx) => `
       <div class="sense-item" style="${compact ? 'padding:8px 10px; margin-top:8px;' : ''}">
         <div class="sense-head">
@@ -1219,7 +1237,7 @@
         ${s.example ? `
           <div class="example-en" style="${compact ? 'font-size:0.88rem;' : ''}">${escapeHtml(s.example)}</div>
           ${s.exampleTrans ? `<div class="example-zh" style="${compact ? 'font-size:0.8rem;' : ''}">${escapeHtml(s.exampleTrans)}</div>` : ''}
-          ${!compact ? `<button class="btn btn-outline btn-sm mt-8" onclick="${sp}speakText('${escapeAttr(s.example)}', '${escapeAttr(rec.srcLang)}')">🔊 朗讀例句</button>` : ''}
+          ${!compact ? `<button class="btn btn-outline btn-sm mt-8" onclick="${sp}speakText('${escapeAttr(s.example)}', '${escapeAttr(targetLang)}')">🔊 朗讀例句</button>` : ''}
         ` : ''}
       </div>
     `).join('');
@@ -1677,6 +1695,7 @@
     const q = state.quiz;
     const item = q.list[q.index];
     const langName = LANG_META[state.learningLang].name;
+    const pair = getForeignAndZh(item);
     q.answered = false;
 
     document.getElementById('quizProgress').textContent = `第 ${q.index + 1} / ${q.list.length} 題`;
@@ -1690,7 +1709,6 @@
     const input = document.getElementById('quizAnswer');
 
     if (q.type === 'spelling') {
-      const pair = getForeignAndZh(item);
       const isZhToForeign = item.srcLang === 'zh-TW' && item.tgtLang !== 'zh-TW';
       const senses = getRecordSenses(item);
 
@@ -1715,12 +1733,12 @@
       const playable = getPlayableSenses(item);
       const chosenSense = playable[Math.floor(Math.random() * playable.length)];
       q.currentExample = chosenSense.example;
-      q.currentMeaning = (chosenSense.pos ? `[${chosenSense.pos}] ` : '') + (chosenSense.meaning || item.translation);
+      q.currentMeaning = (chosenSense.pos ? `[${chosenSense.pos}] ` : '') + (chosenSense.meaning || pair.zh);
 
-      const { maskedHtml, matchedText } = buildCloze(q.currentExample, item.word);
+      const { maskedHtml, matchedText } = buildCloze(q.currentExample, pair.foreign);
       q.displayAnswer = matchedText;
-      q.expectedAnswers = [normAnswer(item.word), normAnswer(matchedText)];
-      q.speakLang = item.srcLang;
+      q.expectedAnswers = [normAnswer(pair.foreign), normAnswer(matchedText)];
+      q.speakLang = pair.lang;
 
       qArea.innerHTML = `
         <div class="quiz-sentence" id="quizSentence">${maskedHtml}</div>
@@ -1739,6 +1757,7 @@
     const q = state.quiz;
     if (q.answered) return;
     const item = q.list[q.index];
+    const pair = getForeignAndZh(item);
     const userAns = normAnswer(document.getElementById('quizAnswer').value);
     if (!userAns) return;
 
@@ -1755,8 +1774,8 @@
       fb.innerHTML = `<div class="feedback ok">✓ 答對了！正確答案：${escapeHtml(q.displayAnswer)}</div>`;
     } else {
       q.wrongList.push(item);
-      const extraBase = q.type === 'cloze' && normAnswer(item.word) !== normAnswer(q.displayAnswer)
-        ? `（原形：${escapeHtml(item.word)}）` : '';
+      const extraBase = q.type === 'cloze' && normAnswer(pair.foreign) !== normAnswer(q.displayAnswer)
+        ? `（原形：${escapeHtml(pair.foreign)}）` : '';
       fb.innerHTML = `<div class="feedback ng">✗ 答錯了！正確答案：${escapeHtml(q.displayAnswer)}${extraBase}</div>`;
     }
 
@@ -1847,7 +1866,6 @@
     document.getElementById('quizSetup').style.display = 'block';
   });
 
-  // --- 工具函式 ---
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, s => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1857,7 +1875,6 @@
     return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
-  // 初始化語言狀態並載入資料
   setLearningLang(state.learningLang, true);
   loadInit();
 </script>
