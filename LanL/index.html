@@ -510,6 +510,13 @@
       color: var(--text);
       line-height: 1.5;
     }
+    .quiz-foreign-main {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
     .blank-slot {
       display: inline-block;
       min-width: 72px;
@@ -752,12 +759,13 @@
     <div id="fcSummary" class="card" style="display:none;"></div>
   </section>
 
-  <!-- 4. 測驗（例句填空 + 單字／片語拼寫） -->
+  <!-- 4. 測驗（單字／片語拼寫 + 看外語寫中文 + 例句填空） -->
   <section id="panel-quiz" class="panel">
     <div id="quizSetup" class="card">
       <label for="quizType">測驗模式</label>
       <select id="quizType">
         <option value="spelling" selected>🔤 單字／片語拼寫（看中文拼外語）</option>
+        <option value="foreign2zh">🈳 看外語寫中文（單字／片語）</option>
         <option value="cloze">✍️ 例句填空（從例句挖空單字）</option>
       </select>
 
@@ -908,7 +916,9 @@
       score: 0,
       wrongList: [],
       expectedAnswers: [],
+      zhCandidates: [],
       displayAnswer: '',
+      speakWord: '',
       speakLang: 'en',
       currentExample: '',
       currentMeaning: '',
@@ -916,7 +926,6 @@
     }
   };
 
-  // 線上語音播放器與快取
   const ttsAudio = new Audio();
   const audioCache = new Map();
 
@@ -933,6 +942,12 @@
 
   function normAnswer(str) {
     return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  function normZh(str) {
+    return String(str || '')
+      .replace(/[\s，,、。；;：:！？!?（）()「」『』【】\[\]~～\-—·.]/g, '')
+      .toLowerCase();
   }
 
   function getRecordLearningLang(rec) {
@@ -966,6 +981,43 @@
       zh: (rec.translation || '').trim(),
       lang: rec.srcLang || 'en'
     };
+  }
+
+  // 擷取可用於「看外語寫中文」比對的所有中文釋義片段
+  function extractZhCandidates(rec) {
+    const pair = getForeignAndZh(rec);
+    const rawList = [pair.zh];
+    const isZhToForeign = rec.srcLang === 'zh-TW' && rec.tgtLang !== 'zh-TW';
+    if (!isZhToForeign) {
+      getRecordSenses(rec).forEach(s => {
+        if (s.meaning) rawList.push(s.meaning);
+      });
+    }
+
+    const candidates = new Set();
+    rawList.forEach(text => {
+      String(text || '').split(/[；;、，,。/|]+/).forEach(part => {
+        const clean = part.trim();
+        if (clean) candidates.add(clean);
+        // 去掉括號補充說明（例如「影響（某人）」->「影響」）
+        const noParen = clean.replace(/[（(][^）)]*[）)]/g, '').trim();
+        if (noParen) candidates.add(noParen);
+      });
+    });
+    return Array.from(candidates);
+  }
+
+  function checkZhAnswer(userRaw, candidates) {
+    const u = normZh(userRaw);
+    if (!u) return false;
+    return candidates.some(c => {
+      const nc = normZh(c);
+      if (!nc) return false;
+      if (u === nc) return true;
+      if (u.length >= 2 && nc.includes(u)) return true;
+      if (nc.length >= 2 && u.includes(nc)) return true;
+      return false;
+    });
   }
 
   // --- 切換頂部學習語言（英／日／韓） ---
@@ -1122,7 +1174,6 @@
     const savedPref = localStorage.getItem('vocab_voice_' + lang) || (lang === state.learningLang ? voiceSelect.value : 'google_tts');
     const filtered = getFilteredVoices(lang);
 
-    // 選擇線上發音，或裝置沒有該語言的內建語音時，直接走 Google 線上發音
     if (savedPref === 'google_tts' || !('speechSynthesis' in window) || filtered.length === 0) {
       playGoogleTTS(text, lang);
       return;
@@ -1578,7 +1629,7 @@
   });
 
   // =========================================================
-  // 4. 測驗頁面邏輯（例句填空 & 單字／片語拼寫）
+  // 4. 測驗頁面邏輯（單字／片語拼寫 & 看外語寫中文 & 例句填空）
   // =========================================================
   const quizType = document.getElementById('quizType');
   const quizMode = document.getElementById('quizMode');
@@ -1604,7 +1655,7 @@
       document.getElementById('rangeStart').value,
       document.getElementById('rangeEnd').value
     );
-    if (type === 'spelling') {
+    if (type === 'spelling' || type === 'foreign2zh') {
       return pool.filter(r => r.word && r.word.trim() && r.translation && r.translation.trim());
     }
     return pool.filter(r => getPlayableSenses(r).length > 0);
@@ -1617,6 +1668,8 @@
     const infoEl = document.getElementById('quizAvailInfo');
     if (type === 'spelling') {
       infoEl.textContent = `目前範圍內共有 ${pool.length} 題${langName}（含單字與片語）可進行拼寫測驗。`;
+    } else if (type === 'foreign2zh') {
+      infoEl.textContent = `目前範圍內共有 ${pool.length} 題${langName}（含單字與片語）可進行「看外語寫中文」測驗。`;
     } else {
       infoEl.textContent = `目前範圍內共有 ${pool.length} 題含例句的${langName}單字可進行填空測驗。`;
     }
@@ -1662,9 +1715,9 @@
     const pool = customList ? customList.slice() : getSelectedQuizPool(type);
     const langName = LANG_META[state.learningLang].name;
     if (!pool.length) {
-      alert(type === 'spelling'
-        ? `所選範圍內沒有可測驗的${langName}單字或片語，請先查詢或調整範圍。`
-        : `所選範圍內沒有含例句的${langName}單字，請切換為「單字／片語拼寫」或調整範圍。`);
+      alert(type === 'cloze'
+        ? `所選範圍內沒有含例句的${langName}單字，請切換為「單字／片語拼寫」或調整範圍。`
+        : `所選範圍內沒有可測驗的${langName}單字或片語，請先查詢或調整範圍。`);
       return;
     }
     if (document.getElementById('shuffleCheck').checked) {
@@ -1678,7 +1731,9 @@
       score: 0,
       wrongList: [],
       expectedAnswers: [],
+      zhCandidates: [],
       displayAnswer: '',
+      speakWord: '',
       speakLang: state.learningLang,
       currentExample: '',
       currentMeaning: '',
@@ -1714,6 +1769,8 @@
 
       q.displayAnswer = pair.foreign;
       q.expectedAnswers = [normAnswer(pair.foreign)];
+      q.zhCandidates = [];
+      q.speakWord = pair.foreign;
       q.speakLang = pair.lang;
       q.currentMeaning = pair.zh;
       q.currentExample = '';
@@ -1729,6 +1786,23 @@
         </div>
       `;
       input.placeholder = `請輸入${langName}單字或片語...`;
+    } else if (q.type === 'foreign2zh') {
+      q.displayAnswer = pair.zh;
+      q.expectedAnswers = [];
+      q.zhCandidates = extractZhCandidates(item);
+      q.speakWord = pair.foreign;
+      q.speakLang = pair.lang;
+      q.currentMeaning = pair.zh;
+      q.currentExample = '';
+
+      qArea.innerHTML = `
+        <div class="quiz-zh-prompt">
+          <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">請輸入此${langName}單字／片語的中文意思：</div>
+          <div class="quiz-foreign-main">${escapeHtml(pair.foreign)}</div>
+          ${item.meta ? `<div class="word-meta">${escapeHtml(item.meta)}</div>` : ''}
+        </div>
+      `;
+      input.placeholder = '請輸入中文意思...';
     } else {
       const playable = getPlayableSenses(item);
       const chosenSense = playable[Math.floor(Math.random() * playable.length)];
@@ -1738,6 +1812,8 @@
       const { maskedHtml, matchedText } = buildCloze(q.currentExample, pair.foreign);
       q.displayAnswer = matchedText;
       q.expectedAnswers = [normAnswer(pair.foreign), normAnswer(matchedText)];
+      q.zhCandidates = [];
+      q.speakWord = matchedText;
       q.speakLang = pair.lang;
 
       qArea.innerHTML = `
@@ -1758,14 +1834,17 @@
     if (q.answered) return;
     const item = q.list[q.index];
     const pair = getForeignAndZh(item);
-    const userAns = normAnswer(document.getElementById('quizAnswer').value);
-    if (!userAns) return;
+    const rawAns = document.getElementById('quizAnswer').value.trim();
+    if (!rawAns) return;
 
     q.answered = true;
     document.getElementById('quizAnswer').disabled = true;
     document.getElementById('submitAnswerBtn').disabled = true;
 
-    const isCorrect = q.expectedAnswers.includes(userAns);
+    const isCorrect = q.type === 'foreign2zh'
+      ? checkZhAnswer(rawAns, q.zhCandidates)
+      : q.expectedAnswers.includes(normAnswer(rawAns));
+
     const fb = document.getElementById('quizFeedback');
 
     if (isCorrect) {
@@ -1782,6 +1861,10 @@
     if (q.type === 'cloze') {
       const sentEl = document.getElementById('quizSentence');
       if (sentEl) sentEl.innerHTML = escapeHtml(q.currentExample);
+    } else if (q.type === 'foreign2zh') {
+      document.getElementById('quizExtraDetail').innerHTML = item.srcLang === 'zh-TW'
+        ? ''
+        : renderSensesHtml(item, true);
     } else if (item.meta || item.example) {
       document.getElementById('quizExtraDetail').innerHTML = `
         <div class="word-meta mt-8">${escapeHtml(item.meta || '')}</div>
@@ -1806,10 +1889,14 @@
     box.style.display = 'block';
     const pct = Math.round((q.score / q.list.length) * 100);
     const langName = LANG_META[state.learningLang].name;
-    const title = q.type === 'spelling' ? `${langName}單字／片語拼寫測驗完成` : `${langName}例句填空測驗完成`;
+    const titleMap = {
+      spelling: `${langName}單字／片語拼寫測驗完成`,
+      foreign2zh: `${langName}看外語寫中文測驗完成`,
+      cloze: `${langName}例句填空測驗完成`
+    };
 
     box.innerHTML = `
-      <h3 style="margin-top:0;">🎉 ${title}</h3>
+      <h3 style="margin-top:0;">🎉 ${titleMap[q.type] || '測驗完成'}</h3>
       <p style="font-size:1.1rem;">答對 <strong>${q.score} / ${q.list.length}</strong> 題（正確率 ${pct}%）</p>
       ${q.wrongList.length ? `
         <div style="margin:12px 0;">
@@ -1853,13 +1940,20 @@
   });
   document.getElementById('hintBtn').addEventListener('click', () => {
     const q = state.quiz;
+    if (q.type === 'foreign2zh') {
+      const firstCand = q.zhCandidates[0] || q.displayAnswer;
+      const firstChar = firstCand ? firstCand[0] : '';
+      document.getElementById('quizHintBox').textContent =
+        `提示：中文開頭「${firstChar}...」（共 ${firstCand.length} 字）`;
+      return;
+    }
     const hintText = buildSpellingHint(q.displayAnswer);
     document.getElementById('quizHintBox').textContent = q.type === 'cloze'
       ? `${hintText}｜釋義「${q.currentMeaning}」`
       : hintText;
   });
   document.getElementById('quizSpeakBtn').addEventListener('click', () => {
-    speakText(state.quiz.displayAnswer, state.quiz.speakLang);
+    speakText(state.quiz.speakWord, state.quiz.speakLang);
   });
   document.getElementById('quitQuizBtn').addEventListener('click', () => {
     document.getElementById('quizPlay').style.display = 'none';
