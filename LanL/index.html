@@ -13,6 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
+    /* 1. 晨霧藍（預設） */
     :root, [data-theme="blue"] {
       --primary: #3b6ea5;
       --primary-dark: #2c5582;
@@ -40,6 +41,7 @@
       --danger: #c53d3d;
       --radius: 12px;
     }
+    /* 2. 暖紙米 */
     [data-theme="paper"] {
       --primary: #8c6239;
       --primary-dark: #6f4c2b;
@@ -66,6 +68,7 @@
       --success: #4d7c4f;
       --danger: #b4463c;
     }
+    /* 3. 森語綠 */
     [data-theme="sage"] {
       --primary: #4a7c59;
       --primary-dark: #386245;
@@ -92,6 +95,7 @@
       --success: #3c8053;
       --danger: #bc4242;
     }
+    /* 4. 暮靄紫 */
     [data-theme="lavender"] {
       --primary: #6b5b95;
       --primary-dark: #544678;
@@ -118,6 +122,7 @@
       --success: #3e825a;
       --danger: #b84258;
     }
+    /* 5. 櫻茶粉 */
     [data-theme="rose"] {
       --primary: #a25d6d;
       --primary-dark: #844856;
@@ -144,6 +149,7 @@
       --success: #448058;
       --danger: #b84448;
     }
+    /* 6. 深夜藍 */
     [data-theme="night"] {
       --primary: #4f83bd;
       --primary-dark: #3e6c9e;
@@ -432,6 +438,7 @@
     .sense-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 4px;
@@ -983,7 +990,6 @@
     };
   }
 
-  // 擷取可用於「看外語寫中文」比對的所有中文釋義片段
   function extractZhCandidates(rec) {
     const pair = getForeignAndZh(rec);
     const rawList = [pair.zh];
@@ -999,7 +1005,6 @@
       String(text || '').split(/[；;、，,。/|]+/).forEach(part => {
         const clean = part.trim();
         if (clean) candidates.add(clean);
-        // 去掉括號補充說明（例如「影響（某人）」->「影響」）
         const noParen = clean.replace(/[（(][^）)]*[）)]/g, '').trim();
         if (noParen) candidates.add(noParen);
       });
@@ -1261,7 +1266,7 @@
     }
   });
 
-  // --- 釋義清單渲染（最多 3 組） ---
+  // --- 釋義清單渲染（最多 3 組，含複製按鈕） ---
   function getRecordSenses(rec) {
     if (Array.isArray(rec.senses) && rec.senses.length) {
       return rec.senses.slice(0, 3);
@@ -1281,9 +1286,12 @@
     return senses.map((s, idx) => `
       <div class="sense-item" style="${compact ? 'padding:8px 10px; margin-top:8px;' : ''}">
         <div class="sense-head">
-          <span class="badge">${idx + 1}</span>
-          ${s.pos ? `<span class="pos-tag">${escapeHtml(s.pos)}</span>` : ''}
-          <span class="sense-meaning" style="${compact ? 'font-size:0.95rem;' : ''}">${escapeHtml(s.meaning || '')}</span>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span class="badge">${idx + 1}</span>
+            ${s.pos ? `<span class="pos-tag">${escapeHtml(s.pos)}</span>` : ''}
+            <span class="sense-meaning" style="${compact ? 'font-size:0.95rem;' : ''}">${escapeHtml(s.meaning || '')}</span>
+          </div>
+          ${!compact && s.meaning ? `<button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.78rem;" onclick="${sp}copyText('${escapeAttr(s.meaning)}', this)">📋 複製</button>` : ''}
         </div>
         ${s.example ? `
           <div class="example-en" style="${compact ? 'font-size:0.88rem;' : ''}">${escapeHtml(s.example)}</div>
@@ -1341,8 +1349,16 @@
     }
   }
 
+  function buildGoogleTranslateUrl(srcLang, tgtLang, word) {
+    const sl = encodeURIComponent(srcLang || 'en');
+    const tl = encodeURIComponent(tgtLang || 'zh-TW');
+    const q = encodeURIComponent(String(word || '').trim());
+    // 同時帶入 text 與 q 參數，確保電腦版網頁與手機 Google 翻譯 APP 都能直接帶入單字查詢
+    return `https://translate.google.com/?hl=zh-TW&sl=${sl}&tl=${tl}&text=${q}&q=${q}&op=translate`;
+  }
+
   function renderSearchResult(rec, info = {}) {
-    const gtWebUrl = `https://translate.google.com/?sl=${encodeURIComponent(rec.srcLang)}&tl=${encodeURIComponent(rec.tgtLang)}&text=${encodeURIComponent(rec.word)}&op=translate`;
+    const gtWebUrl = buildGoogleTranslateUrl(rec.srcLang, rec.tgtLang, rec.word);
     const pair = getForeignAndZh(rec);
 
     let statusBadgeHtml = `<span class="badge">✓ 已存入 ${escapeHtml(state.currentUser)}（${LANG_META[getRecordLearningLang(rec)].name}）</span>`;
@@ -1361,12 +1377,15 @@
             <h2 class="word-title">${escapeHtml(rec.word)}</h2>
             <div class="word-meta">${escapeHtml(rec.meta || '')}</div>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊 發音</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" onclick="copyText('${escapeAttr(rec.word)}', this)">📋 複製</button>
+            <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊 發音</button>
+          </div>
         </div>
         ${renderSensesHtml(rec, false)}
         <div class="result-footer">
           ${statusBadgeHtml}
-          <a href="${gtWebUrl}" target="_blank" class="ext-link">在 Google 翻譯查看 ↗</a>
+          <a href="${gtWebUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">在 Google 翻譯查看 ↗</a>
         </div>
       </div>
     `;
@@ -1403,7 +1422,8 @@
               <strong style="font-size:1.08rem; margin-left:4px;">${escapeHtml(r.word)}</strong>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')">🔊</button>
+              <button class="btn btn-outline btn-sm" onclick="copyText('${escapeAttr(r.word)}', this)" title="複製">📋</button>
+              <button class="btn btn-outline btn-sm" onclick="speakText('${escapeAttr(pair.foreign)}', '${escapeAttr(pair.lang)}')" title="發音">🔊</button>
               <button class="btn btn-danger btn-sm" onclick="deleteRecord('${escapeAttr(r.id)}')">刪除</button>
             </div>
           </div>
@@ -1960,6 +1980,32 @@
     document.getElementById('quizSetup').style.display = 'block';
   });
 
+  // --- 工具函式 ---
+  async function copyText(text, btn) {
+    if (!text) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = orig.includes('複製') ? '✓ 已複製' : '✓';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      }
+    } catch (err) {
+      alert('複製失敗：' + err.message);
+    }
+  }
+
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, s => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1969,6 +2015,7 @@
     return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
+  // 初始化語言狀態並載入資料
   setLearningLang(state.learningLang, true);
   loadInit();
 </script>
