@@ -4,7 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>單字學習與測驗</title>
-  <style>
+  <meta name="theme-color" id="metaThemeColor" content="#3b6ea5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="單字學習" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+    <style>
     /* 1. 晨霧藍（預設） */
     :root, [data-theme="blue"] {
       --primary: #3b6ea5;
@@ -807,9 +815,20 @@
   const themeBtn = document.getElementById('themeBtn');
   const themePopover = document.getElementById('themePopover');
 
+  const THEME_COLORS = {
+    blue: '#3b6ea5',
+    paper: '#7f5a38',
+    sage: '#4a7c59',
+    lavender: '#6b5b95',
+    rose: '#9b5968',
+    night: '#1c2738'
+  };
+
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('vocab_theme', theme);
+    const metaTheme = document.getElementById('metaThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[theme] || '#3b6ea5');
     document.querySelectorAll('.theme-opt').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.setTheme === theme);
     });
