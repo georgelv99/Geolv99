@@ -13,7 +13,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
-    /* 1. 晨霧藍（預設） */
     :root, [data-theme="blue"] {
       --primary: #3b6ea5;
       --primary-dark: #2c5582;
@@ -41,7 +40,6 @@
       --danger: #c53d3d;
       --radius: 12px;
     }
-    /* 2. 暖紙米 */
     [data-theme="paper"] {
       --primary: #8c6239;
       --primary-dark: #6f4c2b;
@@ -68,7 +66,6 @@
       --success: #4d7c4f;
       --danger: #b4463c;
     }
-    /* 3. 森語綠 */
     [data-theme="sage"] {
       --primary: #4a7c59;
       --primary-dark: #386245;
@@ -95,7 +92,6 @@
       --success: #3c8053;
       --danger: #bc4242;
     }
-    /* 4. 暮靄紫 */
     [data-theme="lavender"] {
       --primary: #6b5b95;
       --primary-dark: #544678;
@@ -122,7 +118,6 @@
       --success: #3e825a;
       --danger: #b84258;
     }
-    /* 5. 櫻茶粉 */
     [data-theme="rose"] {
       --primary: #a25d6d;
       --primary-dark: #844856;
@@ -149,7 +144,6 @@
       --success: #448058;
       --danger: #b84448;
     }
-    /* 6. 深夜藍 */
     [data-theme="night"] {
       --primary: #4f83bd;
       --primary-dark: #3e6c9e;
@@ -214,29 +208,72 @@
     .user-box {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .user-box select {
       padding: 6px 8px;
       border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.2);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       background: var(--input-bg);
       color: var(--text);
-      max-width: 118px;
+      max-width: 108px;
     }
     .icon-btn {
       background: rgba(255,255,255,0.18);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.9rem;
+      padding: 6px 8px;
+      font-size: 0.88rem;
       cursor: pointer;
       line-height: 1.2;
     }
     .icon-btn:active { opacity: 0.8; }
+
+    /* 彈窗樣式（切換使用者密碼 & 修改密碼） */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+    }
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .modal-err {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--danger);
+      min-height: 1.2em;
+    }
 
     .theme-popover {
       display: none;
@@ -364,7 +401,7 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    input[type="text"], input[type="number"], select {
+    input[type="text"], input[type="number"], input[type="password"], select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -481,7 +518,6 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
     .result-footer {
       display: flex;
@@ -603,10 +639,44 @@
 </head>
 <body>
 
+<!-- 切換使用者密碼驗證彈窗 -->
+<div id="switchUserModal" class="modal-overlay">
+  <div class="modal-card">
+    <h2 class="modal-title" id="switchModalTitle">🔒 切換使用者</h2>
+    <p class="modal-desc" id="switchModalDesc">請輸入該使用者的密碼（預設 8888）。切換成功後，本裝置將自動記住此使用者。</p>
+    <input type="password" id="switchPwdInput" placeholder="請輸入密碼..." autocomplete="off" />
+    <div id="switchPwdErr" class="modal-err"></div>
+    <div class="row mt-8">
+      <button class="btn btn-outline" id="cancelSwitchBtn">取消</button>
+      <button class="btn btn-primary" id="confirmSwitchBtn">確認切換</button>
+    </div>
+  </div>
+</div>
+
+<!-- 修改目前使用者密碼彈窗 -->
+<div id="pwdModal" class="modal-overlay">
+  <div class="modal-card">
+    <h2 class="modal-title" id="pwdModalTitle">🔑 修改密碼</h2>
+    <p class="modal-desc">修改目前使用者的專屬密碼（未改過預設為 8888）。</p>
+    <label for="oldPwdInput">原密碼</label>
+    <input type="password" id="oldPwdInput" placeholder="請輸入原密碼" />
+    <label for="newPwdInput" class="mt-12">新密碼</label>
+    <input type="password" id="newPwdInput" placeholder="請輸入新密碼" />
+    <label for="confirmPwdInput" class="mt-12">確認新密碼</label>
+    <input type="password" id="confirmPwdInput" placeholder="請再次輸入新密碼" />
+    <div id="pwdModalErr" class="modal-err"></div>
+    <div class="row mt-12">
+      <button class="btn btn-outline" id="cancelPwdBtn">取消</button>
+      <button class="btn btn-primary" id="savePwdBtn">儲存密碼</button>
+    </div>
+  </div>
+</div>
+
 <header>
   <div class="header-top">
     <h1 class="app-title">📖 單字學習</h1>
     <div class="user-box">
+      <button class="icon-btn" id="changePwdBtn" title="修改目前使用者密碼">🔑</button>
       <button class="icon-btn" id="themeBtn" title="切換版面配色">🎨</button>
       <select id="userSelect" title="切換使用者"></select>
       <button class="icon-btn" id="addUserBtn" title="新增使用者">＋</button>
@@ -700,7 +770,7 @@
     </div>
   </section>
 
-  <!-- 3. 單字卡（獨立頁面） -->
+  <!-- 3. 單字卡 -->
   <section id="panel-flashcard" class="panel">
     <div id="fcSetup" class="card">
       <label for="cardDirection">單字卡正面顯示</label>
@@ -766,7 +836,7 @@
     <div id="fcSummary" class="card" style="display:none;"></div>
   </section>
 
-  <!-- 4. 測驗（單字／片語拼寫 + 看外語寫中文 + 例句填空） -->
+  <!-- 4. 測驗 -->
   <section id="panel-quiz" class="panel">
     <div id="quizSetup" class="card">
       <label for="quizType">測驗模式</label>
@@ -888,7 +958,18 @@
     }
   });
 
-  // --- 語言設定 ---
+  const POS_TO_EN = {
+    '名詞': 'noun', '動詞': 'verb', '形容詞': 'adjective', '副詞': 'adverb',
+    '介系詞': 'preposition', '介詞': 'preposition', '連接詞': 'conjunction',
+    '連詞': 'conjunction', '代名詞': 'pronoun', '感嘆詞': 'interjection',
+    '縮寫': 'abbreviation', '片語': 'phrase'
+  };
+  const POS_TO_ZH = {
+    'noun': '名詞', 'verb': '動詞', 'adjective': '形容詞', 'adverb': '副詞',
+    'preposition': '介系詞', 'conjunction': '連接詞', 'pronoun': '代名詞',
+    'interjection': '感嘆詞', 'determiner': '限定詞', 'exclamation': '感嘆詞'
+  };
+
   const LANG_META = {
     en: { name: '英文', defaultPair: 'en|zh-TW', placeholder: '例如：impress、have fun' },
     ja: { name: '日文', defaultPair: 'ja|zh-TW', placeholder: '例如：楽しい、開心' },
@@ -905,6 +986,7 @@
   let state = {
     users: [],
     currentUser: localStorage.getItem('vocab_user') || '',
+    pendingSwitchUser: '',
     learningLang: localStorage.getItem('vocab_learning_lang') || 'en',
     records: [],
     voices: [],
@@ -943,6 +1025,143 @@
   const recordsList = document.getElementById('recordsList');
   const searchResult = document.getElementById('searchResult');
 
+  // --- API 溝通 ---
+  async function apiGet(params) {
+    const base = getGasUrl();
+    if (!base) throw new Error('GAS 網址設定錯誤。');
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetch(`${base}?${qs}`);
+    return await res.json();
+  }
+
+  async function apiPost(payload) {
+    const base = getGasUrl();
+    if (!base) throw new Error('GAS 網址設定錯誤。');
+    const res = await fetch(base, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  // --- 切換使用者密碼驗證 ---
+  const switchUserModal = document.getElementById('switchUserModal');
+  const switchPwdInput = document.getElementById('switchPwdInput');
+  const switchPwdErr = document.getElementById('switchPwdErr');
+  const confirmSwitchBtn = document.getElementById('confirmSwitchBtn');
+
+  function openSwitchUserModal(targetUser) {
+    state.pendingSwitchUser = targetUser;
+    document.getElementById('switchModalTitle').textContent = `🔒 切換至「${targetUser}」`;
+    document.getElementById('switchModalDesc').textContent = `請輸入「${targetUser}」的密碼（預設 8888）。切換成功後，本裝置將自動記住此使用者。`;
+    switchPwdInput.value = '';
+    switchPwdErr.textContent = '';
+    switchUserModal.classList.add('open');
+    setTimeout(() => switchPwdInput.focus(), 50);
+  }
+
+  function closeSwitchUserModal() {
+    state.pendingSwitchUser = '';
+    switchUserModal.classList.remove('open');
+    userSelect.value = state.currentUser;
+  }
+
+  async function confirmSwitchUser() {
+    const targetUser = state.pendingSwitchUser;
+    const pwd = switchPwdInput.value.trim();
+    if (!pwd) {
+      switchPwdErr.textContent = '請輸入密碼';
+      return;
+    }
+    confirmSwitchBtn.disabled = true;
+    confirmSwitchBtn.textContent = '驗證中...';
+    switchPwdErr.textContent = '';
+
+    try {
+      const res = await apiPost({ action: 'verifyPassword', user: targetUser, password: pwd });
+      if (res.status === 'ok' && res.valid) {
+        switchUserModal.classList.remove('open');
+        state.pendingSwitchUser = '';
+        state.currentUser = targetUser;
+        localStorage.setItem('vocab_user', targetUser);
+        searchResult.innerHTML = '';
+        await loadInit(targetUser);
+      } else {
+        switchPwdErr.textContent = '密碼錯誤，請再試一次';
+        switchPwdInput.select();
+      }
+    } catch (err) {
+      switchPwdErr.textContent = '驗證失敗：' + err.message;
+    } finally {
+      confirmSwitchBtn.disabled = false;
+      confirmSwitchBtn.textContent = '確認切換';
+    }
+  }
+
+  document.getElementById('cancelSwitchBtn').addEventListener('click', closeSwitchUserModal);
+  confirmSwitchBtn.addEventListener('click', confirmSwitchUser);
+  switchPwdInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmSwitchUser();
+    if (e.key === 'Escape') closeSwitchUserModal();
+  });
+
+  // --- 修改目前使用者密碼 ---
+  const pwdModal = document.getElementById('pwdModal');
+  const pwdModalErr = document.getElementById('pwdModalErr');
+
+  document.getElementById('changePwdBtn').addEventListener('click', () => {
+    if (!state.currentUser) return;
+    document.getElementById('pwdModalTitle').textContent = `🔑 修改「${state.currentUser}」的密碼`;
+    document.getElementById('oldPwdInput').value = '';
+    document.getElementById('newPwdInput').value = '';
+    document.getElementById('confirmPwdInput').value = '';
+    pwdModalErr.textContent = '';
+    pwdModal.classList.add('open');
+    setTimeout(() => document.getElementById('oldPwdInput').focus(), 50);
+  });
+
+  document.getElementById('cancelPwdBtn').addEventListener('click', () => {
+    pwdModal.classList.remove('open');
+  });
+
+  document.getElementById('savePwdBtn').addEventListener('click', async () => {
+    const oldPwd = document.getElementById('oldPwdInput').value.trim();
+    const newPwd = document.getElementById('newPwdInput').value.trim();
+    const confirmPwd = document.getElementById('confirmPwdInput').value.trim();
+    pwdModalErr.textContent = '';
+
+    if (!oldPwd || !newPwd) {
+      pwdModalErr.textContent = '請填寫原密碼與新密碼';
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      pwdModalErr.textContent = '兩次輸入的新密碼不一致';
+      return;
+    }
+
+    const btn = document.getElementById('savePwdBtn');
+    btn.disabled = true;
+    btn.textContent = '儲存中...';
+    try {
+      const res = await apiPost({
+        action: 'changePassword',
+        user: state.currentUser,
+        oldPassword: oldPwd,
+        newPassword: newPwd
+      });
+      if (res.status !== 'ok') throw new Error(res.message || '修改失敗');
+      pwdModal.classList.remove('open');
+      alert(`已更新「${state.currentUser}」的密碼！`);
+    } catch (err) {
+      pwdModalErr.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '儲存密碼';
+    }
+  });
+
+  // --- 輔助函式 ---
   function normLang(lang) {
     return String(lang || '').replace(/_/g, '-').trim();
   }
@@ -955,6 +1174,19 @@
     return String(str || '')
       .replace(/[\s，,、。；;：:！？!?（）()「」『』【】\[\]~～\-—·.]/g, '')
       .toLowerCase();
+  }
+
+  function normalizePosEn(pos) {
+    const p = String(pos || '').trim().toLowerCase();
+    if (!p) return '';
+    return POS_TO_EN[p] || p;
+  }
+
+  function formatPosLabel(posRaw, posEn) {
+    const zh = POS_TO_ZH[posEn];
+    if (zh && posEn) return zh + ' ' + posEn;
+    if (posRaw) return posRaw;
+    return posEn || '';
   }
 
   function getRecordLearningLang(rec) {
@@ -1088,7 +1320,7 @@
     });
   });
 
-  // --- 發音音源管理（瀏覽器內建 + Google 線上發音備援） ---
+  // --- 發音音源管理 ---
   function getFilteredVoices(lang) {
     const rule = VOICE_FILTER_RULES[lang];
     if (!rule) return state.voices;
@@ -1197,26 +1429,6 @@
     window.speechSynthesis.speak(utter);
   }
 
-  // --- API 溝通 ---
-  async function apiGet(params) {
-    const base = getGasUrl();
-    if (!base) throw new Error('GAS 網址設定錯誤。');
-    const qs = new URLSearchParams(params).toString();
-    const res = await fetch(`${base}?${qs}`);
-    return await res.json();
-  }
-
-  async function apiPost(payload) {
-    const base = getGasUrl();
-    if (!base) throw new Error('GAS 網址設定錯誤。');
-    const res = await fetch(base, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
-  }
-
   // --- 初始化與切換使用者 ---
   async function loadInit(user = '') {
     recordsList.innerHTML = '<div class="status-msg">載入中...</div>';
@@ -1248,14 +1460,16 @@
     });
   }
 
+  // 切換使用者時跳出密碼驗證視窗
   userSelect.addEventListener('change', () => {
-    state.currentUser = userSelect.value;
-    localStorage.setItem('vocab_user', state.currentUser);
-    loadInit(state.currentUser);
+    const targetUser = userSelect.value;
+    if (!targetUser || targetUser === state.currentUser) return;
+    userSelect.value = state.currentUser; // 驗證通過前先維持原顯示
+    openSwitchUserModal(targetUser);
   });
 
   document.getElementById('addUserBtn').addEventListener('click', async () => {
-    const name = prompt('請輸入新使用者名稱（將建立對應工作表）：');
+    const name = prompt('請輸入新使用者名稱（將建立對應工作表，預設密碼 8888）：');
     if (!name || !name.trim()) return;
     try {
       const res = await apiPost({ action: 'addUser', userName: name.trim() });
@@ -1266,7 +1480,7 @@
     }
   });
 
-  // --- 釋義清單渲染（最多 3 組，含複製按鈕） ---
+  // --- 釋義清單渲染 ---
   function getRecordSenses(rec) {
     if (Array.isArray(rec.senses) && rec.senses.length) {
       return rec.senses.slice(0, 3);
@@ -1302,7 +1516,202 @@
     `).join('');
   }
 
-  // --- 查單字（支援去重與比對更新） ---
+  // --- 前端直接即時查詢（秒出結果，不等 GAS 試算表） ---
+  async function quickTranslateText(text, sl, tl) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    if (!res.ok) return '';
+    const json = await res.json();
+    return Array.isArray(json[0]) ? json[0].map(i => (i && i[0]) ? String(i[0]) : '').join('').trim() : '';
+  }
+
+  async function fetchWordInfoClient(word, srcLang, tgtLang) {
+    const gtUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&hl=zh-TW&sl=${encodeURIComponent(srcLang)}&tl=${encodeURIComponent(tgtLang)}&dt=t&dt=bd&dt=ex&dt=rm&q=${encodeURIComponent(word)}`;
+    const dictUrl = srcLang === 'en'
+      ? `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`
+      : null;
+
+    const [gtRes, dictRes] = await Promise.all([
+      fetch(gtUrl),
+      dictUrl ? fetch(dictUrl).catch(() => null) : Promise.resolve(null)
+    ]);
+
+    if (!gtRes.ok) throw new Error('翻譯服務暫時無法連線');
+    const json = await gtRes.json();
+
+    let primaryTrans = '';
+    let phonetic = '';
+    const gtRanked = [];
+    const gtExamples = [];
+    const dictByPos = {};
+
+    if (Array.isArray(json[0])) {
+      primaryTrans = json[0].map(item => (item && item[0]) ? String(item[0]) : '').join('').trim();
+      const rmIdx = srcLang === 'zh-TW' ? 2 : 3;
+      const rmItem = json[0].find(item => item && item[rmIdx]);
+      if (rmItem && rmItem[rmIdx]) phonetic = String(rmItem[rmIdx]).trim();
+    }
+    if (Array.isArray(json[1])) {
+      let order = 0;
+      json[1].forEach(group => {
+        const posRaw = String(group[0] || '').trim();
+        const posEn = normalizePosEn(posRaw);
+        if (Array.isArray(group[2]) && group[2].length) {
+          group[2].forEach(entry => {
+            const term = entry && entry[0] ? String(entry[0]).trim() : '';
+            const score = (entry && typeof entry[3] === 'number') ? entry[3] : -1;
+            if (term) gtRanked.push({ posRaw, posEn, meaning: term, score, order: order++ });
+          });
+        } else if (Array.isArray(group[1])) {
+          group[1].forEach(term => {
+            const t = String(term || '').trim();
+            if (t) gtRanked.push({ posRaw, posEn, meaning: t, score: -1, order: order++ });
+          });
+        }
+      });
+    }
+    if (json[13] && Array.isArray(json[13][0])) {
+      json[13][0].forEach(exItem => {
+        if (exItem && exItem[0]) {
+          const clean = String(exItem[0]).replace(/<\/?b>/gi, '').trim();
+          if (clean && !gtExamples.includes(clean)) gtExamples.push(clean);
+        }
+      });
+    }
+
+    if (dictRes && dictRes.ok) {
+      try {
+        const dictJson = await dictRes.json();
+        const entry = dictJson[0];
+        if (entry) {
+          if (entry.phonetic) {
+            phonetic = entry.phonetic;
+          } else if (Array.isArray(entry.phonetics)) {
+            const p = entry.phonetics.find(item => item.text);
+            if (p) phonetic = p.text;
+          }
+          if (Array.isArray(entry.meanings)) {
+            entry.meanings.forEach(m => {
+              const posEn = normalizePosEn(m.partOfSpeech || '');
+              if (!dictByPos[posEn]) dictByPos[posEn] = [];
+              if (Array.isArray(m.definitions)) {
+                m.definitions.forEach(d => {
+                  const ex = d.example ? String(d.example).trim() : '';
+                  const def = d.definition ? String(d.definition).trim() : '';
+                  if (ex || def) dictByPos[posEn].push({ def, example: ex });
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    const usedExamples = new Set();
+    const senses = [];
+
+    function pickStrictDictExample(posEn) {
+      if (!posEn || !dictByPos[posEn]) return '';
+      const hit = dictByPos[posEn].find(item => item.example && !usedExamples.has(item.example));
+      if (hit) {
+        usedExamples.add(hit.example);
+        return hit.example;
+      }
+      return '';
+    }
+
+    if (gtRanked.length > 0) {
+      gtRanked.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.order - b.order));
+      const seen = new Set();
+      for (let i = 0; i < gtRanked.length && senses.length < 3; i++) {
+        const item = gtRanked[i];
+        const key = item.meaning.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        senses.push({
+          pos: formatPosLabel(item.posRaw, item.posEn),
+          meaning: item.meaning,
+          example: pickStrictDictExample(item.posEn),
+          exampleTrans: ''
+        });
+      }
+    } else {
+      const posKeys = Object.keys(dictByPos).sort((a, b) => {
+        const aHas = dictByPos[a].some(x => x.example) ? 1 : 0;
+        const bHas = dictByPos[b].some(x => x.example) ? 1 : 0;
+        return bHas - aHas;
+      });
+      for (let i = 0; i < posKeys.length && senses.length < 3; i++) {
+        const pKey = posKeys[i];
+        const firstItem = dictByPos[pKey].find(x => x.example) || dictByPos[pKey][0];
+        if (!firstItem) continue;
+        let meaningText = primaryTrans;
+        if (i > 0 && firstItem.def) {
+          meaningText = (await quickTranslateText(firstItem.def, srcLang, tgtLang).catch(() => '')) || primaryTrans;
+        }
+        senses.push({
+          pos: formatPosLabel('', pKey),
+          meaning: meaningText,
+          example: pickStrictDictExample(pKey),
+          exampleTrans: ''
+        });
+      }
+    }
+
+    if (senses.length === 0) {
+      senses.push({ pos: '', meaning: primaryTrans || word, example: '', exampleTrans: '' });
+    }
+    if (!senses.some(s => s.example) && gtExamples.length > 0) {
+      senses[0].example = gtExamples[0];
+    }
+
+    await Promise.all(senses.map(async s => {
+      if (!s.example) return;
+      try {
+        const transEx = await quickTranslateText(s.example, srcLang, tgtLang);
+        if (srcLang === 'zh-TW' && tgtLang !== 'zh-TW') {
+          s.exampleTrans = s.example;
+          s.example = transEx || s.example;
+        } else {
+          s.exampleTrans = transEx;
+        }
+      } catch (e) {}
+    }));
+
+    const summaryTrans = senses.map(s => s.meaning).filter(Boolean).slice(0, 3).join('；') || primaryTrans;
+    const posSummary = Array.from(new Set(senses.map(s => s.pos).filter(Boolean))).join(', ');
+    const metaParts = [];
+    if (phonetic) metaParts.push(phonetic);
+    if (posSummary) metaParts.push('[' + posSummary + ']');
+    const firstWithEx = senses.find(s => s.example) || senses[0];
+
+    return {
+      word,
+      srcLang,
+      tgtLang,
+      translation: summaryTrans,
+      meta: metaParts.join(' '),
+      example: firstWithEx ? firstWithEx.example : '',
+      exampleTrans: firstWithEx ? firstWithEx.exampleTrans : '',
+      senses
+    };
+  }
+
+  function upsertLocalRecord(rec) {
+    const targetWord = rec.word.toLowerCase();
+    const existIdx = state.records.findIndex(r =>
+      r.word.toLowerCase() === targetWord &&
+      r.srcLang === rec.srcLang &&
+      r.tgtLang === rec.tgtLang
+    );
+    if (existIdx >= 0) {
+      state.records[existIdx] = rec;
+    } else {
+      state.records.push(rec);
+    }
+  }
+
+  // --- 查單字（前端即時顯示，後臺靜默比對更新試算表） ---
   async function doLookup() {
     const wordInput = document.getElementById('wordInput');
     const word = wordInput.value.trim();
@@ -1312,35 +1721,73 @@
     const btn = document.getElementById('searchBtn');
     btn.disabled = true;
     btn.textContent = '查詢中...';
-    searchResult.innerHTML = '<div class="card status-msg">正在查詢並比對紀錄...</div>';
 
     try {
-      const res = await apiPost({
-        action: 'lookup',
-        user: state.currentUser,
-        word,
-        srcLang,
-        tgtLang
-      });
-      if (res.status !== 'ok') throw new Error(res.message);
+      let rec;
+      let usedClientDirect = false;
 
-      const rec = res.record;
-      const existIdx = state.records.findIndex(r => r.id === rec.id);
-      if (existIdx >= 0) {
-        state.records[existIdx] = rec;
-      } else {
-        state.records.push(rec);
+      try {
+        const info = await fetchWordInfoClient(word, srcLang, tgtLang);
+        const tempId = 'TEMP_' + Date.now();
+        rec = { id: tempId, time: '', ...info };
+        usedClientDirect = true;
+      } catch (clientErr) {
+        const fallbackRes = await apiPost({
+          action: 'lookup',
+          user: state.currentUser,
+          word,
+          srcLang,
+          tgtLang
+        });
+        if (fallbackRes.status !== 'ok') throw new Error(fallbackRes.message);
+        rec = fallbackRes.record;
       }
 
+      upsertLocalRecord(rec);
       updateLangCounts();
       renderRecords();
       updateFcAvailInfo();
       updateQuizAvailInfo();
-      renderSearchResult(rec, {
-        lookupStatus: res.lookupStatus || 'created',
-        previousTime: res.previousTime || ''
-      });
+      renderSearchResult(rec, usedClientDirect ? 'syncing' : 'saved');
       wordInput.value = '';
+
+      if (usedClientDirect) {
+        const syncUser = state.currentUser;
+        const tempId = rec.id;
+        apiPost({
+          action: 'saveRecord',
+          user: syncUser,
+          word: rec.word,
+          srcLang: rec.srcLang,
+          tgtLang: rec.tgtLang,
+          translation: rec.translation,
+          meta: rec.meta,
+          example: rec.example,
+          exampleTrans: rec.exampleTrans,
+          senses: rec.senses
+        }).then(saveRes => {
+          if (saveRes.status === 'ok' && saveRes.record) {
+            const idx = state.records.findIndex(r => r.id === tempId);
+            if (idx >= 0) {
+              state.records[idx] = saveRes.record;
+            } else {
+              upsertLocalRecord(saveRes.record);
+            }
+            renderRecords();
+            const badgeEl = document.getElementById('syncStatusBadge');
+            if (badgeEl && badgeEl.dataset.tempId === tempId) {
+              badgeEl.className = 'badge badge-ok';
+              badgeEl.textContent = `✓ 已存入 ${syncUser}（${LANG_META[getRecordLearningLang(rec)].name}）`;
+            }
+          }
+        }).catch(err => {
+          console.warn('背景同步失敗:', err);
+          const badgeEl = document.getElementById('syncStatusBadge');
+          if (badgeEl && badgeEl.dataset.tempId === tempId) {
+            badgeEl.textContent = '⚠️ 背景同步失敗，請稍後重試';
+          }
+        });
+      }
     } catch (err) {
       searchResult.innerHTML = `<div class="card status-msg" style="color:var(--danger);">查詢失敗：${escapeHtml(err.message)}</div>`;
     } finally {
@@ -1353,22 +1800,18 @@
     const sl = encodeURIComponent(srcLang || 'en');
     const tl = encodeURIComponent(tgtLang || 'zh-TW');
     const q = encodeURIComponent(String(word || '').trim());
-    // 同時帶入 text 與 q 參數，確保電腦版網頁與手機 Google 翻譯 APP 都能直接帶入單字查詢
     return `https://translate.google.com/?hl=zh-TW&sl=${sl}&tl=${tl}&text=${q}&q=${q}&op=translate`;
   }
 
-  function renderSearchResult(rec, info = {}) {
+  function renderSearchResult(rec, syncState = 'saved') {
     const gtWebUrl = buildGoogleTranslateUrl(rec.srcLang, rec.tgtLang, rec.word);
     const pair = getForeignAndZh(rec);
+    const langName = LANG_META[getRecordLearningLang(rec)].name;
 
-    let statusBadgeHtml = `<span class="badge">✓ 已存入 ${escapeHtml(state.currentUser)}（${LANG_META[getRecordLearningLang(rec)].name}）</span>`;
-    if (info.lookupStatus === 'unchanged') {
-      const lastTime = info.previousTime || rec.time;
-      statusBadgeHtml = `<span class="badge badge-warn">🕒 已查過（未重複新增）｜上次查詢：${escapeHtml(lastTime)}</span>`;
-    } else if (info.lookupStatus === 'updated') {
-      const lastTime = info.previousTime || '';
-      statusBadgeHtml = `<span class="badge badge-ok">🔄 結果有變更，已更新紀錄｜上次查詢：${escapeHtml(lastTime)}</span>`;
-    }
+    const badgeClass = syncState === 'syncing' ? 'badge' : 'badge badge-ok';
+    const badgeText = syncState === 'syncing'
+      ? `☁️ 正在背景同步至 ${state.currentUser}...`
+      : `✓ 已存入 ${state.currentUser}（${langName}）`;
 
     searchResult.innerHTML = `
       <div class="card">
@@ -1384,7 +1827,7 @@
         </div>
         ${renderSensesHtml(rec, false)}
         <div class="result-footer">
-          ${statusBadgeHtml}
+          <span id="syncStatusBadge" data-temp-id="${escapeAttr(rec.id)}" class="${badgeClass}">${escapeHtml(badgeText)}</span>
           <a href="${gtWebUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">在 Google 翻譯查看 ↗</a>
         </div>
       </div>
@@ -1396,7 +1839,7 @@
     if (e.key === 'Enter') doLookup();
   });
 
-  // --- 單字本與刪除（僅顯示目前語言） ---
+  // --- 單字本與刪除 ---
   function renderRecords() {
     const langRecs = getLangRecords();
     recordCount.textContent = langRecs.length;
@@ -1438,6 +1881,10 @@
   document.getElementById('refreshBtn').addEventListener('click', () => loadInit(state.currentUser));
 
   async function deleteRecord(id) {
+    if (String(id).startsWith('TEMP_')) {
+      alert('此筆紀錄正在背景同步中，請稍候 1 秒再刪除。');
+      return;
+    }
     if (!confirm('確定要刪除這筆紀錄嗎？')) return;
     try {
       const res = await apiPost({ action: 'delete', user: state.currentUser, id });
@@ -1452,7 +1899,7 @@
     }
   }
 
-  // --- 共用範圍擷取工具（僅從目前學習語言撈取） ---
+  // --- 共用範圍擷取工具 ---
   function sliceRecordsByRange(mode, recentVal, startVal, endVal) {
     let pool = getLangRecords().slice();
     if (mode === 'recent') {
@@ -1649,7 +2096,7 @@
   });
 
   // =========================================================
-  // 4. 測驗頁面邏輯（單字／片語拼寫 & 看外語寫中文 & 例句填空）
+  // 4. 測驗頁面邏輯
   // =========================================================
   const quizType = document.getElementById('quizType');
   const quizMode = document.getElementById('quizMode');
@@ -2015,7 +2462,7 @@
     return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
   }
 
-  // 初始化語言狀態並載入資料
+  // --- 直接啟動載入，不擋登入畫面 ---
   setLearningLang(state.learningLang, true);
   loadInit();
 </script>
