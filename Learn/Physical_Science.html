@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="blue" data-font="md">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>國二理化｜化學元素與化學式全攻略</title>
+    <style>
+        /* ==========================================
+           1. CSS 變數：主題色系與字級縮放
+        ========================================== */
+        :root, [data-theme="blue"] {
+            --bg-body: #E2E8F0;
+            --bg-app: #F4F7FB;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #EDF2F7;
+            --bg-header: rgba(255, 255, 255, 0.94);
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-soft: #EFF6FF;
+            --primary-text: #1D4ED8;
+            --accent-rose: #E11D48;
+            --accent-rose-soft: #FFF1F2;
+            --accent-amber: #D97706;
+            --accent-amber-soft: #FFFBEB;
+            --accent-teal: #0D9488;
+            --accent-teal-soft: #F0FDFA;
+            --accent-green: #059669;
+            --accent-green-soft: #ECFDF5;
+            --shadow-app: 0 0 40px rgba(15, 23, 42, 0.12);
+            --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+
+        [data-theme="warm"] {
+            --bg-body: #E7E1D3;
+            --bg-app: #FBF8F1;
+            --bg-card: #FFFDF8;
+            --bg-subtle: #F3EDE0;
+            --bg-header: rgba(255, 253, 248, 0.94);
+            --text-main: #3B3228;
+            --text-muted: #7C6F61;
+            --border: #E6DEC8;
+            --primary: #B45309;
+            --primary-dark: #92400E;
+            --primary-soft: #FEF3C7;
+            --primary-text: #92400E;
+            --accent-rose: #BE123C;
+            --accent-rose-soft: #FFF1F2;
+            --accent-amber: #B45309;
+            --accent-amber-soft: #FEF3C7;
+            --accent-teal: #0F766E;
+            --accent-teal-soft: #F0FDFA;
+            --accent-green: #047857;
+            --accent-green-soft: #ECFDF5;
+            --shadow-app: 0 0 40px rgba(59, 50, 40, 0.12);
+            --shadow-card: 0 2px 8px rgba(59, 50, 40, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #090D16;
+            --bg-app: #111827;
+            --bg-card: #1F2937;
+            --bg-subtle: #283548;
+            --bg-header: rgba(31, 41, 55, 0.94);
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --border: #374151;
+            --primary: #60A5FA;
+            --primary-dark: #3B82F6;
+            --primary-soft: rgba(59, 130, 246, 0.18);
+            --primary-text: #93C5FD;
+            --accent-rose: #FB7185;
+            --accent-rose-soft: rgba(244, 63, 94, 0.16);
+            --accent-amber: #FBBF24;
+            --accent-amber-soft: rgba(245, 158, 11, 0.16);
+            --accent-teal: #2DD4BF;
+            --accent-teal-soft: rgba(20, 184, 166, 0.16);
+            --accent-green: #34D399;
+            --accent-green-soft: rgba(16, 185, 129, 0.16);
+            --shadow-app: 0 0 40px rgba(0, 0, 0, 0.5);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        [data-font="sm"] { --fs-base: 14px; }
+        [data-font="md"] { --fs-base: 16px; }
+        [data-font="lg"] { --fs-base: 18px; }
+
+        /* ==========================================
+           2. 基礎排版與 App 容器
+        ========================================== */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: var(--fs-base);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        sub, sup {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.45em; }
+        sub { bottom: -0.25em; }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: var(--bg-app);
+            box-shadow: var(--shadow-app);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* ==========================================
+           3. 頂部工具列 (Sticky Header)
+        ========================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg-header);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .header-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-teal));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-title p {
+            margin: 0;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .tool-btn {
+            min-height: 36px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.12s, background 0.2s;
+        }
+        .tool-btn:active { transform: scale(0.95); }
+
+        /* ==========================================
+           4. 主內容區與固定底部導覽列
+        ========================================== */
+        .app-main {
+            flex: 1;
+            padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 40;
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        }
+
+        .nav-item {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transition: color 0.15s, background 0.15s;
+        }
+        .nav-item .nav-icon { font-size: 1.25rem; line-height: 1.1; }
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        /* ==========================================
+           5. 通用 UI 元件 (卡片、分段鈕、膠囊、按鈕)
+        ========================================== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            margin: 0 0 4px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-sub {
+            margin: 0 0 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* 分段切換鈕 Segmented Control */
+        .segmented {
+            display: flex;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 14px;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+        .seg-btn {
+            flex: 1;
+            min-height: 44px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .seg-btn.active {
+            background: var(--bg-card);
+            color: var(--primary-text);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 橫向滑動篩選膠囊 */
+        .pill-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .pill-row::-webkit-scrollbar { display: none; }
+
+        .pill-btn {
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .pill-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* 搜尋輸入框 */
+        .search-input {
+            width: 100%;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        /* 通用按鈕 */
+        .btn {
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.12s, opacity 0.15s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+        .btn-soft {
+            background: var(--primary-soft);
+            border-color: transparent;
+            color: var(--primary-text);
+        }
+        .btn-full { width: 100%; }
+
+        .banner-tip {
+            background: var(--accent-amber-soft);
+            border-left: 4px solid var(--accent-amber);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* ==========================================
+           6. 分頁一：週期表樣式
+        ========================================== */
+        .el-list-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .el-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-main);
+            transition: transform 0.12s;
+        }
+        .el-card:active { transform: scale(0.97); }
+
+        .el-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 900;
+            border: 1.5px solid transparent;
+        }
+        .el-badge .num { font-size: 0.65rem; opacity: 0.75; line-height: 1; }
+        .el-badge .sym { font-size: 1.15rem; line-height: 1.15; }
+
+        .el-info { min-width: 0; flex: 1; }
+        .el-info .name { font-size: 0.98rem; font-weight: 800; }
+        .el-info .meta { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* 元素分類顏色 */
+        .cat-am { background: #FFE4E6; border-color: #FDA4AF; color: #9F1239; }
+        .cat-ae { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+        .cat-tm { background: #E0F2FE; border-color: #7DD3FC; color: #075985; }
+        .cat-pm { background: #DBEAFE; border-color: #93C5FD; color: #1E40AF; }
+        .cat-ml { background: #ECFCCB; border-color: #BEF264; color: #3F6212; }
+        .cat-nm { background: #D1FAE5; border-color: #6EE7B7; color: #065F46; }
+        .cat-ha { background: #CCFBF1; border-color: #5EEAD4; color: #115E59; }
+        .cat-ng { background: #F3E8FF; border-color: #D8B4FE; color: #6B21A8; }
+        .cat-la { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; }
+        .cat-ac { background: #FCE7F3; border-color: #F9A8D4; color: #9D174D; }
+
+        /* 完整橫向週期表 */
+        .ptable-scroll {
+            overflow-x: auto;
+            padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .ptable-table {
+            display: grid;
+            grid-template-columns: 28px repeat(18, 48px);
+            gap: 4px;
+            width: max-content;
+        }
+        .pt-period-sticky {
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            background: var(--bg-app);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+        .pt-group-head {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding-bottom: 2px;
+        }
+        .pt-cell {
+            height: 52px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 2px;
+        }
+        .pt-cell .n { font-size: 0.58rem; opacity: 0.75; line-height: 1; }
+        .pt-cell .s { font-size: 0.88rem; font-weight: 900; line-height: 1.15; }
+        .pt-cell .c { font-size: 0.62rem; font-weight: 700; line-height: 1; }
+
+        /* ==========================================
+           7. 分頁二：價數表＆組合機
+        ========================================== */
+        .ion-chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .ion-chip {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+        .ion-chip.poly-pos { background: var(--accent-rose-soft); color: var(--accent-rose); }
+        .ion-chip.poly-neg { background: var(--primary-soft); color: var(--primary-text); }
+
+        .builder-result {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #FFFFFF;
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+        }
+        .builder-formula { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.5px; margin: 4px 0; }
+        .builder-name { font-size: 1.1rem; font-weight: 800; color: #FDE68A; }
+        .builder-steps {
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .ion-select-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .ion-pick-btn {
+            min-height: 44px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .ion-pick-btn.active-pos {
+            background: var(--accent-rose-soft);
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+        .ion-pick-btn.active-neg {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-text);
+        }
+
+        /* ==========================================
+           8. 分頁三：常見化學式＆3D翻卡＆地雷
+        ========================================== */
+        .mask-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .mask-controls .btn { padding: 0 6px; font-size: 0.78rem; }
+
+        .formula-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .formula-box {
+            min-width: 96px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary-text);
+            font-weight: 900;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .masked {
+            background: var(--bg-subtle) !important;
+            color: transparent !important;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 8px;
+        }
+        .masked::after {
+            content: '點我偷看';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* 3D 翻轉字卡 */
+        .fc-stage {
+            perspective: 1000px;
+            height: 230px;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+        .fc-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fc-card.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+        .fc-front {
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, var(--primary), var(--accent-teal));
+            color: #FFFFFF;
+            transform: rotateY(180deg);
+        }
+
+        /* 地雷卡片 */
+        .trap-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--accent-rose);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .trap-compare {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+        .trap-wrong { color: var(--accent-rose); text-decoration: line-through; background: var(--accent-rose-soft); padding: 2px 8px; border-radius: 6px; }
+        .trap-right { color: var(--accent-green); background: var(--accent-green-soft); padding: 2px 8px; border-radius: 6px; }
+
+        /* ==========================================
+           9. 分頁四：元素活性＆搶氧 PK
+        ========================================== */
+        .mn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .mn-btn {
+            min-height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--accent-amber);
+            background: var(--accent-amber-soft);
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .mn-btn.active {
+            background: var(--accent-amber);
+            color: #FFFFFF;
+        }
+
+        .react-bar {
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #EF4444, #F59E0B, #3B82F6, #94A3B8);
+            margin: 6px 0 12px;
+        }
+        .react-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .react-pill {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+        .react-pill.dim { opacity: 0.25; }
+        .react-pill.glow {
+            border-color: var(--accent-amber);
+            background: var(--accent-amber-soft);
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .select-box {
+            width: 100%;
+            min-height: 46px;
+            padding: 0 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           10. 分頁五：隨堂測驗
+        ========================================== */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px 0 14px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .quiz-opt {
+            width: 100%;
+            min-height: 52px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.94rem;
+            font-weight: 700;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.15s;
+        }
+        .quiz-opt.correct {
+            border-color: var(--accent-green);
+            background: var(--accent-green-soft);
+            color: var(--accent-green);
+        }
+        .quiz-opt.wrong {
+            border-color: var(--accent-rose);
+            background: var(--accent-rose-soft);
+            color: var(--accent-rose);
+        }
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           11. 底部滑出抽屜 (Bottom Sheet)
+        ========================================== */
+        .sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .sheet-backdrop.open { display: flex; }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-radius: 24px 24px 0 0;
+            padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            max-height: 82vh;
+            overflow-y: auto;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .sheet-handle {
+            width: 40px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--border);
+            margin: 0 auto 14px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- 頂部工具列 -->
+        <header class="app-header">
+            <div class="header-title">
+                <div class="header-logo">⚗️</div>
+                <div>
+                    <h1>國二理化全攻略</h1>
+                    <p>元素・價數・化學式・活性</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="tool-btn" id="btn-font" onclick="cycleFontSize()" aria-label="切換字體大小">字:中</button>
+                <button class="tool-btn" id="btn-theme" onclick="cycleTheme()" aria-label="切換護眼色系">🎨藍</button>
+            </div>
+        </header>
+
+        <!-- 主要內容區 -->
+        <main class="app-main">
+            <!-- ==========================================
+                 分頁 1：元素週期表
+            ========================================== -->
+            <section id="panel-ptable" class="tab-panel active">
+                <div class="segmented">
+                    <button class="seg-btn active" id="pt-mode-card" onclick="setPTMode('card')">📱 手機卡片清單</button>
+                    <button class="seg-btn" id="pt-mode-grid" onclick="setPTMode('grid')">📊 完整週期表</button>
+                </div>
+
+                <!-- 手機卡片模式 -->
+                <div id="pt-card-view">
+                    <input type="search" id="pt-search" class="search-input" placeholder="🔍 搜尋中文名、符號或原子序（如：鈉、Na、11）" oninput="renderPTCards()">
+                    <div class="pill-row" id="pt-pills">
+                        <button class="pill-btn active" data-f="must" onclick="setPTFilter('must')">⭐ 國二必背</button>
+                        <button class="pill-btn" data-f="am" onclick="setPTFilter('am')">1A 鹼金族</button>
+                        <button class="pill-btn" data-f="ae" onclick="setPTFilter('ae')">2A 鹼土族</button>
+                        <button class="pill-btn" data-f="ha" onclick="setPTFilter('ha')">17A 鹵素</button>
+                        <button class="pill-btn" data-f="ng" onclick="setPTFilter('ng')">18A 惰性氣體</button>
+                        <button class="pill-btn" data-f="metal" onclick="setPTFilter('metal')">常見金屬</button>
+                        <button class="pill-btn" data-f="all" onclick="setPTFilter('all')">全部 118 個</button>
+                    </div>
+                    <div id="pt-card-list" class="el-list-grid"></div>
+                </div>
+
+                <!-- 橫向完整表模式 -->
+                <div id="pt-grid-view" class="hidden">
+                    <div class="banner-tip" style="margin-bottom:8px; padding:8px 12px; font-size:0.78rem;">
+                        👈 左右滑動瀏覽完整 18 族週期表，點擊元素看重點 👉
+                    </div>
+                    <div class="ptable-scroll">
+                        <div id="pt-full-grid" class="ptable-table"></div>
+                        <div style="margin-top:10px; font-size:0.75rem; font-weight:800; color:var(--text-muted);">鑭系金屬 (57–71)</div>
+                        <div id="pt-lan-grid" class="ptable-table" style="grid-template-columns: 28px repeat(15, 48px); margin-top:4px;"></div>
+                        <div style="margin-top:8px; font-size:0.75rem; font-weight:800; color:var(--text-muted);">錒系金屬 (89–103)</div>
+                        <div id="pt-act-grid" class="ptable-table" style="grid-template-columns: 28px repeat(15, 48px); margin-top:4px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 2：價數表＆化學式組合機
+            ========================================== -->
+            <section id="panel-valence" class="tab-panel">
+                <div class="segmented">
+                    <button class="seg-btn active" id="val-mode-list" onclick="setValMode('list')">📋 價數速查卡</button>
+                    <button class="seg-btn" id="val-mode-builder" onclick="setValMode('builder')">⚡ 化學式組合機</button>
+                </div>
+
+                <!-- 價數速查卡 -->
+                <div id="val-list-view">
+                    <div class="banner-tip">
+                        ◎ 鹼金族金屬帶 +1；鹼土族金屬帶 +2；鹵素非金屬帶 -1
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title" style="color:var(--accent-rose);">➕ 帶正電（陽離子）</h2>
+                        <div style="margin-top:10px;">
+                            <div style="font-size:0.85rem; font-weight:800;">+1 價</div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">簡單離子</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">H<sup>+</sup></span><span class="ion-chip">Na<sup>+</sup></span><span class="ion-chip">K<sup>+</sup></span><span class="ion-chip">Ag<sup>+</sup></span><span class="ion-chip">Li<sup>+</sup></span><span class="ion-chip">亞銅 Cu<sup>+</sup></span>
+                            </div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">原子團根</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip poly-pos">銨根 NH<sub>4</sub><sup>+</sup></span>
+                            </div>
+                        </div>
+                        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800;">+2 價（簡單離子）</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">Mg<sup>2+</sup></span><span class="ion-chip">Ca<sup>2+</sup></span><span class="ion-chip">Ba<sup>2+</sup></span><span class="ion-chip">Be<sup>2+</sup></span><span class="ion-chip">Cu<sup>2+</sup></span><span class="ion-chip">Hg<sup>2+</sup></span><span class="ion-chip">Zn<sup>2+</sup></span><span class="ion-chip">Pb<sup>2+</sup></span><span class="ion-chip">亞鈷 Co<sup>2+</sup></span><span class="ion-chip">亞鐵 Fe<sup>2+</sup></span>
+                            </div>
+                        </div>
+                        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800;">+3 價（簡單離子）</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">Co<sup>3+</sup></span><span class="ion-chip">Al<sup>3+</sup></span><span class="ion-chip">Fe<sup>3+</sup></span>
+                            </div>
+                        </div>
+                        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800;">+4 價（簡單離子）</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">Mn<sup>4+</sup></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="section-title" style="color:var(--primary-text);">➖ 帶負電（陰離子）</h2>
+                        <div style="margin-top:10px;">
+                            <div style="font-size:0.85rem; font-weight:800;">-1 價</div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">簡單離子</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">F<sup>-</sup></span><span class="ion-chip">Cl<sup>-</sup></span><span class="ion-chip">Br<sup>-</sup></span><span class="ion-chip">I<sup>-</sup></span>
+                            </div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">原子團根</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip poly-neg">氫氧根 OH<sup>-</sup></span>
+                                <span class="ion-chip poly-neg">硝酸根 NO<sub>3</sub><sup>-</sup></span>
+                                <span class="ion-chip poly-neg">醋酸根 CH<sub>3</sub>COO<sup>-</sup></span>
+                                <span class="ion-chip poly-neg">碳酸氫根 HCO<sub>3</sub><sup>-</sup></span>
+                                <span class="ion-chip poly-neg">氰根 CN<sup>-</sup></span>
+                            </div>
+                        </div>
+                        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800;">-2 價</div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">簡單離子</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip">O<sup>2-</sup></span><span class="ion-chip">S<sup>2-</sup></span>
+                            </div>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">原子團根</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip poly-neg">碳酸根 CO<sub>3</sub><sup>2-</sup></span>
+                                <span class="ion-chip poly-neg">硫酸根 SO<sub>4</sub><sup>2-</sup></span>
+                                <span class="ion-chip poly-neg">亞硫酸根 SO<sub>3</sub><sup>2-</sup></span>
+                                <span class="ion-chip poly-neg">鉻酸根 CrO<sub>4</sub><sup>2-</sup></span>
+                                <span class="ion-chip poly-neg">二鉻酸根 Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup></span>
+                            </div>
+                        </div>
+                        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800;">-3 價（原子團根）</div>
+                            <div class="ion-chip-wrap">
+                                <span class="ion-chip poly-neg">磷酸根 PO<sub>4</sub><sup>3-</sup></span>
+                                <span class="ion-chip poly-neg">硼酸根 BO<sub>3</sub><sup>3-</sup></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 化學式組合機 -->
+                <div id="val-builder-view" class="hidden">
+                    <div class="builder-result">
+                        <div style="font-size:0.75rem; opacity:0.85; font-weight:700;">電中性組合結果</div>
+                        <div id="b-formula" class="builder-formula">Ca(OH)<sub>2</sub></div>
+                        <div id="b-name" class="builder-name">氫氧化鈣</div>
+                        <div id="b-steps" class="builder-steps"></div>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size:0.85rem; font-weight:800; color:var(--accent-rose); margin-bottom:8px;">1. 點選正離子（陽離子）</div>
+                        <div id="b-cations" class="ion-select-grid"></div>
+                    </div>
+
+                    <div class="card">
+                        <div style="font-size:0.85rem; font-weight:800; color:var(--primary-text); margin-bottom:8px;">2. 點選負離子（陰離子）</div>
+                        <div id="b-anions" class="ion-select-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 3：常見化學式＆背誦翻卡
+            ========================================== -->
+            <section id="panel-formulas" class="tab-panel">
+                <div class="segmented">
+                    <button class="seg-btn active" id="f-mode-list" onclick="setFMode('list')">📋 遮罩清單</button>
+                    <button class="seg-btn" id="f-mode-fc" onclick="setFMode('fc')">🔄 3D翻卡</button>
+                    <button class="seg-btn" id="f-mode-trap" onclick="setFMode('trap')">⚠️ 易錯地雷</button>
+                </div>
+
+                <!-- 分類膠囊 (清單與翻卡共用) -->
+                <div id="f-cat-wrap" class="pill-row">
+                    <button class="pill-btn active" data-cat="all" onclick="setFCat('all')">全部 (51)</button>
+                    <button class="pill-btn" data-cat="單質與氣體" onclick="setFCat('單質與氣體')">單質與氣體</button>
+                    <button class="pill-btn" data-cat="氧化物" onclick="setFCat('氧化物')">氧化物</button>
+                    <button class="pill-btn" data-cat="酸與鹼" onclick="setFCat('酸與鹼')">酸與鹼</button>
+                    <button class="pill-btn" data-cat="鹽類" onclick="setFCat('鹽類')">鹽類</button>
+                    <button class="pill-btn" data-cat="有機物" onclick="setFCat('有機物')">有機物</button>
+                </div>
+
+                <!-- 模式 A：遮罩自測清單 -->
+                <div id="f-list-view">
+                    <div class="mask-controls">
+                        <button class="btn btn-soft" onclick="setMaskMode('formula')">🙈 遮化學式</button>
+                        <button class="btn btn-soft" onclick="setMaskMode('name')">🙈 遮中文</button>
+                        <button class="btn" onclick="setMaskMode('none')">👁️ 全部顯示</button>
+                    </div>
+                    <div id="f-list-container"></div>
+                </div>
+
+                <!-- 模式 B：3D 翻轉字卡 -->
+                <div id="f-fc-view" class="hidden">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; color:var(--text-muted);">
+                        <span id="fc-progress-text">第 1 / 51 張</span>
+                        <span id="fc-known-count" style="color:var(--accent-green);">已記住 0 張</span>
+                    </div>
+                    <div class="progress-track"><div id="fc-progress-bar" class="progress-fill" style="width:2%;"></div></div>
+
+                    <div class="fc-stage" onclick="flipFC()">
+                        <div id="fc-card" class="fc-card">
+                            <div class="fc-face fc-front">
+                                <span id="fc-cat-tag" style="font-size:0.72rem; font-weight:800; color:var(--primary-text); background:var(--primary-soft); padding:3px 10px; border-radius:999px; margin-bottom:10px;">分類</span>
+                                <div id="fc-front-title" style="font-size:1.7rem; font-weight:900;">水</div>
+                                <div id="fc-front-sub" style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;"></div>
+                                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:16px;">👆 點擊卡片翻面看化學式</div>
+                            </div>
+                            <div class="fc-face fc-back">
+                                <span style="font-size:0.75rem; opacity:0.85; font-weight:700; margin-bottom:6px;">正確化學式</span>
+                                <div id="fc-back-formula" style="font-size:2.4rem; font-weight:900; letter-spacing:1px;">H<sub>2</sub>O</div>
+                                <div style="font-size:0.75rem; opacity:0.85; margin-top:16px;">👆 再次點擊翻回中文</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                        <button class="btn" onclick="prevFC()">⬅️ 上一張</button>
+                        <button class="btn btn-primary" onclick="nextFC()">下一張 ➡️</button>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <button class="btn" onclick="shuffleFC()">🔀 隨機洗牌</button>
+                        <button class="btn" id="btn-fc-known" onclick="toggleKnownFC()">✅ 標記已記住</button>
+                    </div>
+                </div>
+
+                <!-- 模式 C：易錯地雷修正 -->
+                <div id="f-trap-view" class="hidden">
+                    <div class="banner-tip">
+                        ⚠️ 根據手寫練習單整理的 5 大段考扣分地雷，考前一定要再看一次！
+                    </div>
+                    <div class="trap-card">
+                        <div style="font-weight:800;">1. 氧化鋁</div>
+                        <div class="trap-compare"><span class="trap-wrong">A<sub>2</sub>O<sub>3</sub></span> ➡️ <span class="trap-right">Al<sub>2</sub>O<sub>3</sub></span></div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">鋁的元素符號是 <b>Al</b>，手寫千萬別漏掉小寫 <b>l</b>！</div>
+                    </div>
+                    <div class="trap-card">
+                        <div style="font-weight:800;">2. 氫氧化鈣（石灰水）</div>
+                        <div class="trap-compare"><span class="trap-wrong">Ca(PH)<sub>2</sub></span> ➡️ <span class="trap-right">Ca(OH)<sub>2</sub></span></div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">氫氧根是 <b>OH<sup>-</sup></b>（氧 O + 氫 H），不是 PH；而且 2 個原子團要加括號！</div>
+                    </div>
+                    <div class="trap-card">
+                        <div style="font-weight:800;">3. 碳酸</div>
+                        <div class="trap-compare"><span class="trap-wrong">CO<sub>3</sub></span> ➡️ <span class="trap-right">H<sub>2</sub>CO<sub>3</sub></span></div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">CO<sub>3</sub><sup>2-</sup> 只是「碳酸根離子」，酸類前面要加上 2 個 <b>H<sup>+</sup></b> 才是碳酸！</div>
+                    </div>
+                    <div class="trap-card">
+                        <div style="font-weight:800;">4. 碳酸鈉（蘇打）</div>
+                        <div class="trap-compare"><span class="trap-wrong">NaCO<sub>3</sub></span> ➡️ <span class="trap-right">Na<sub>2</sub>CO<sub>3</sub></span></div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">Na<sup>+</sup> 帶 +1，CO<sub>3</sub><sup>2-</sup> 帶 -2，需要 <b>2 個 Na</b> 才能達成電中性！</div>
+                    </div>
+                    <div class="trap-card">
+                        <div style="font-weight:800;">5. 鋅的元素符號</div>
+                        <div class="trap-compare"><span class="trap-wrong">Z</span> ➡️ <span class="trap-right">Zn</span></div>
+                        <div style="font-size:0.82rem; color:var(--text-muted);">背活性表默寫時很容易只寫大寫 Z，記得加上小寫 <b>n</b>（Zinc → Zn）！</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 4：元素活性＆搶氧 PK 模擬器
+            ========================================== -->
+            <section id="panel-reactivity" class="tab-panel">
+                <div class="segmented">
+                    <button class="seg-btn active" id="r-mode-jr" onclick="setReactVer('jr')">🔥 國中必背版</button>
+                    <button class="seg-btn" id="r-mode-adv" onclick="setReactVer('adv')">🔋 進階補充版</button>
+                </div>
+
+                <div class="card">
+                    <div id="r-mn-box">
+                        <div style="font-size:0.82rem; font-weight:800; margin-bottom:8px;">🎵 點擊口訣段落，下方元素即時發光：</div>
+                        <div class="mn-grid">
+                            <button class="mn-btn" data-g="0" onclick="highlightReactGroup(0)">鉀鈉鈣鎂鋁</button>
+                            <button class="mn-btn" data-g="1" onclick="highlightReactGroup(1)">碳鋅鉻鐵鈷</button>
+                            <button class="mn-btn" data-g="2" onclick="highlightReactGroup(2)">鎳錫鉛氫</button>
+                            <button class="mn-btn" data-g="3" onclick="highlightReactGroup(3)">銅汞銀鉑金</button>
+                        </div>
+                    </div>
+                    <div id="r-adv-note" class="hidden" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+                        💡 水溶液標準還原電位順序：鋰 (Li) 排第一，多了銣、銫、鋇、鍶、錳，且不含非金屬碳 (C)。
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:800;">
+                        <span style="color:var(--accent-rose);">🔥 易氧化（活潑）</span>
+                        <span style="color:var(--text-muted);">❄️ 難氧化（安定）</span>
+                    </div>
+                    <div class="react-bar"></div>
+                    <div id="r-list" class="react-list"></div>
+                </div>
+
+                <!-- 搶氧 PK 模擬器 -->
+                <div class="card">
+                    <h2 class="section-title">⚔️ 氧化還原搶氧 PK 模擬器</h2>
+                    <p class="section-sub">選擇「元素 A」與「B 的氧化物」一起加熱，看看 A 能不能搶走氧！</p>
+
+                    <label style="display:block; font-size:0.8rem; font-weight:800; color:var(--primary-text); margin-bottom:4px;">選手 A（純元素）</label>
+                    <select id="pk-a" class="select-box"></select>
+
+                    <label style="display:block; font-size:0.8rem; font-weight:800; color:var(--accent-rose); margin-bottom:4px;">對手（B 的氧化物）</label>
+                    <select id="pk-b" class="select-box"></select>
+
+                    <button class="btn btn-primary btn-full" onclick="runPK()">⚔️ 開始搶氧 PK！</button>
+
+                    <div id="pk-output" class="hidden" style="margin-top:12px; padding:12px; border-radius:12px; font-size:0.88rem; line-height:1.55;"></div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 5：國二理化隨堂測驗
+            ========================================== -->
+            <section id="panel-quiz" class="tab-panel">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span id="q-progress-txt" style="font-size:0.85rem; font-weight:800; color:var(--primary-text);">第 1 / 10 題</span>
+                        <span id="q-streak" class="hidden" style="font-size:0.78rem; font-weight:800; background:var(--accent-amber-soft); color:var(--accent-amber); padding:3px 10px; border-radius:999px;">🔥 連對 0</span>
+                    </div>
+                    <div class="progress-track"><div id="q-progress-bar" class="progress-fill" style="width:10%;"></div></div>
+
+                    <div id="q-body">
+                        <span id="q-tag" style="display:inline-block; font-size:0.72rem; font-weight:800; background:var(--bg-subtle); color:var(--text-muted); padding:2px 8px; border-radius:6px; margin-bottom:8px;">分類</span>
+                        <div id="q-text" style="font-size:1.05rem; font-weight:800; margin-bottom:14px;">題目載入中...</div>
+                        <div id="q-opts"></div>
+                        <div id="q-feedback" class="hidden" style="padding:12px; border-radius:12px; font-size:0.85rem; margin-top:8px; line-height:1.5;"></div>
+                        <button id="q-next-btn" class="btn btn-primary btn-full hidden" style="margin-top:12px;" onclick="nextQuiz()">下一題 ➡️</button>
+                    </div>
+
+                    <div id="q-result" class="hidden" style="text-align:center; padding:10px 0;">
+                        <div id="q-res-emoji" style="font-size:3.2rem;">🏆</div>
+                        <div style="font-size:2.4rem; font-weight:900; color:var(--primary);"><span id="q-res-score">100</span> <span style="font-size:1rem; color:var(--text-muted);">分</span></div>
+                        <div id="q-res-title" style="font-size:1.05rem; font-weight:800; margin:4px 0 8px;">化學大師！</div>
+                        <p id="q-res-msg" style="font-size:0.86rem; color:var(--text-muted); margin:0 0 16px;"></p>
+                        <button class="btn btn-primary btn-full" onclick="startQuiz()">🔄 重新隨機抽 10 題</button>
+
+                        <div id="q-wrong-review" class="hidden" style="text-align:left; margin-top:16px;">
+                            <div style="font-size:0.88rem; font-weight:800; color:var(--accent-rose); margin-bottom:8px;">📌 錯題回顧</div>
+                            <div id="q-wrong-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 固定底部導覽列 -->
+        <nav class="bottom-nav" role="tablist">
+            <button class="nav-item active" data-tab="panel-ptable" onclick="switchTab('panel-ptable')">
+                <span class="nav-icon">🧬</span><span>週期表</span>
+            </button>
+            <button class="nav-item" data-tab="panel-valence" onclick="switchTab('panel-valence')">
+                <span class="nav-icon">⚡</span><span>價數組</span>
+            </button>
+            <button class="nav-item" data-tab="panel-formulas" onclick="switchTab('panel-formulas')">
+                <span class="nav-icon">🃏</span><span>化學式</span>
+            </button>
+            <button class="nav-item" data-tab="panel-reactivity" onclick="switchTab('panel-reactivity')">
+                <span class="nav-icon">🔥</span><span>活性表</span>
+            </button>
+            <button class="nav-item" data-tab="panel-quiz" onclick="switchTab('panel-quiz')">
+                <span class="nav-icon">📝</span><span>測驗</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 底部滑出抽屜 (Bottom Sheet) -->
+    <div id="sheet-backdrop" class="sheet-backdrop" onclick="closeSheet()">
+        <div class="bottom-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+                <div id="sh-badge" class="el-badge" style="width:60px; height:60px; border-radius:16px;">
+                    <span id="sh-num" class="num" style="font-size:0.75rem;">1</span>
+                    <span id="sh-sym" class="sym" style="font-size:1.5rem;">H</span>
+                </div>
+                <div style="flex:1;">
+                    <div id="sh-name" style="font-size:1.4rem; font-weight:900;">氫</div>
+                    <div id="sh-meta" style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">第 1 週期・第 1 族・非金屬</div>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-subtle); padding:10px 14px; border-radius:12px; margin-bottom:12px; font-size:0.88rem;">
+                <span style="color:var(--text-muted); font-weight:700;">常見離子價數</span>
+                <span id="sh-val" style="font-weight:900; color:var(--primary-text);">H<sup>+</sup> (+1)</span>
+            </div>
+            <div style="background:var(--accent-amber-soft); border:1px solid var(--accent-amber); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+                <div style="font-size:0.78rem; font-weight:800; color:var(--accent-amber); margin-bottom:4px;">📝 國二段考必考筆記</div>
+                <div id="sh-note" style="font-size:0.88rem; line-height:1.55;"></div>
+            </div>
+            <button class="btn btn-full" onclick="closeSheet()">關閉小檔案</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           1. 全域 UI：字級、主題、分頁切換
+        ========================================== */
+        const fonts = ['sm', 'md', 'lg'];
+        const fontLabels = { sm: '字:小', md: '字:中', lg: '字:大' };
+        let fontIdx = 1;
+
+        function cycleFontSize() {
+            fontIdx = (fontIdx + 1) % fonts.length;
+            const f = fonts[fontIdx];
+            document.documentElement.setAttribute('data-font', f);
+            document.getElementById('btn-font').textContent = fontLabels[f];
+        }
+
+        const themes = ['blue', 'warm', 'dark'];
+        const themeLabels = { blue: '🎨藍', warm: '📜米', dark: '🌙暗' };
+        let themeIdx = 0;
+
+        function cycleTheme() {
+            themeIdx = (themeIdx + 1) % themes.length;
+            const t = themes[themeIdx];
+            document.documentElement.setAttribute('data-theme', t);
+            document.getElementById('btn-theme').textContent = themeLabels[t];
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === tabId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==========================================
+           2. 分頁一：完整 1~118 號元素資料與渲染
+        ========================================== */
+        // [原子序, 符號, 中文名, 族(col), 週期(row), 分類, 常見價數, 國二筆記]
+        const elements = [
+            [1,"H","氫",1,1,"nm","H<sup>+</sup> (+1)","最輕的氣體，具可燃性（燃燒生成水），常以雙原子分子 H<sub>2</sub> 存在。"],
+            [2,"He","氦",18,1,"ng","0 (鈍氣)","最輕的惰性氣體，不可燃且密度比空氣小，常用於填充氣球與飛船。"],
+            [3,"Li","鋰",1,2,"am","Li<sup>+</sup> (+1)","最輕的金屬，屬鹼金族，常用於製造手機與電動車的鋰電池。"],
+            [4,"Be","鈹",2,2,"ae","Be<sup>2+</sup> (+2)","鹼土族金屬，常帶 +2 價。"],
+            [5,"B","硼",13,2,"ml","—","類金屬元素，硼酸根為 BO<sub>3</sub><sup>3-</sup>。"],
+            [6,"C","碳",14,2,"nm","—","有機物的核心元素！同素異形體有鑽石（最硬）與石墨（可導電、鉛筆芯）。"],
+            [7,"N","氮",15,2,"nm","—","空氣中含量最多的氣體（約 78%），性質安定，常用於食品包裝防氧化。"],
+            [8,"O","氧",16,2,"nm","O<sup>2-</sup> (-2)","空氣中約佔 21%，具助燃性，是呼吸與燃燒不可或缺的氣體。"],
+            [9,"F","氟",17,2,"ha","F<sup>-</sup> (-1)","鹵素非金屬，活性極強，牙膏中常添加氟化物預防蛀牙。"],
+            [10,"Ne","氖",18,2,"ng","0 (鈍氣)","惰性氣體，通電發紅光，常用於霓虹燈。"],
+            [11,"Na","鈉",1,3,"am","Na<sup>+</sup> (+1)","鹼金族金屬，質軟可用小刀切，遇水劇烈反應產生氫氣，需保存於礦物油中。"],
+            [12,"Mg","鎂",2,3,"ae","Mg<sup>2+</sup> (+2)","鹼土族金屬，燃燒發出強烈白光，生成白色氧化鎂 MgO。"],
+            [13,"Al","鋁",13,3,"pm","Al<sup>3+</sup> (+3)","地殼含量最多的金屬！表面易形成緻密氧化鋁 (Al<sub>2</sub>O<sub>3</sub>) 保護內部不易生鏽。"],
+            [14,"Si","矽",14,3,"ml","—","地殼含量第二多的元素，製造半導體晶片與玻璃的主要原料。"],
+            [15,"P","磷",15,3,"nm","—","非金屬元素，磷酸根為 PO<sub>4</sub><sup>3-</sup>。"],
+            [16,"S","硫",16,3,"nm","S<sup>2-</sup> (-2)","黃色固體非金屬 (S<sub>8</sub>)，燃燒產生刺激性二氧化硫 (SO<sub>2</sub>)。"],
+            [17,"Cl","氯",17,3,"ha","Cl<sup>-</sup> (-1)","黃綠色有毒氣體 (Cl<sub>2</sub>)，屬鹵素，自來水常加氯消毒。"],
+            [18,"Ar","氬",18,3,"ng","0 (鈍氣)","空氣中含量最多的惰性氣體（約 0.9%），用於填充燈泡與焊接保護氣。"],
+            [19,"K","鉀",1,4,"am","K<sup>+</sup> (+1)","鹼金族金屬，國中活性表排第一！遇水反應劇烈並產生紫色火焰。"],
+            [20,"Ca","鈣",2,4,"ae","Ca<sup>2+</sup> (+2)","鹼土族金屬，骨骼與牙齒重要成分，碳酸鈣 (CaCO<sub>3</sub>) 是大理石主成分。"],
+            [21,"Sc","鈧",3,4,"tm","—","過渡金屬元素。"],
+            [22,"Ti","鈦",4,4,"tm","—","質輕且強度極高的過渡金屬，用於航太與醫療。"],
+            [23,"V","釩",5,4,"tm","—","過渡金屬元素。"],
+            [24,"Cr","鉻",6,4,"tm","—","不鏽鋼成分，鉻酸根 CrO<sub>4</sub><sup>2-</sup> 與二鉻酸根 Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup> 為段考常客。"],
+            [25,"Mn","錳",7,4,"tm","Mn<sup>4+</sup> (+4)","二氧化錳 (MnO<sub>2</sub>) 為黑色固體，常用作雙氧水分解製氧的催化劑！"],
+            [26,"Fe","鐵",8,4,"tm","Fe<sup>2+</sup>, Fe<sup>3+</sup>","易生鏽（氧化鐵 Fe<sub>2</sub>O<sub>3</sub> 呈紅褐色），有亞鐵 (+2) 與鐵 (+3) 兩種價數。"],
+            [27,"Co","鈷",9,4,"tm","Co<sup>2+</sup>, Co<sup>3+</sup>","氯化亞鈷 (CoCl<sub>2</sub>) 試紙檢驗水：乾燥藍色，吸水變粉紅色！"],
+            [28,"Ni","鎳",10,4,"tm","—","具磁性與抗腐蝕性，常用於硬幣與合金。"],
+            [29,"Cu","銅",11,4,"tm","Cu<sup>+</sup>, Cu<sup>2+</sup>","紅棕色金屬，導電性僅次於銀。硫酸銅 (CuSO<sub>4</sub>) 無水白色，含水藍色。"],
+            [30,"Zn","鋅",12,4,"tm","Zn<sup>2+</sup> (+2)","用於鍍鋅防鏽與乾電池外殼，注意符號是 Zn 不是 Z！"],
+            [31,"Ga","鎵",13,4,"pm","—","熔點極低（約 29.8°C），放在手心就會融化。"],
+            [32,"Ge","鍺",14,4,"ml","—","半導體類金屬材料。"],
+            [33,"As","砷",15,4,"ml","—","類金屬元素。"],
+            [34,"Se","硒",16,4,"nm","—","非金屬元素，具光電導性。"],
+            [35,"Br","溴",17,4,"ha","Br<sup>-</sup> (-1)","常溫下唯一的「液態非金屬」，暗紅棕色具刺激臭味。"],
+            [36,"Kr","氪",18,4,"ng","0 (鈍氣)","惰性氣體。"],
+            [37,"Rb","銣",1,5,"am","Rb<sup>+</sup> (+1)","鹼金族金屬，活性極大。"],
+            [38,"Sr","鍶",2,5,"ae","Sr<sup>2+</sup> (+2)","鹼土族金屬，焰色呈深紅色。"],
+            [39,"Y","釔",3,5,"tm","—","過渡金屬。"],
+            [40,"Zr","鋯",4,5,"tm","—","過渡金屬。"],
+            [41,"Nb","鈮",5,5,"tm","—","過渡金屬。"],
+            [42,"Mo","鉬",6,5,"tm","—","過渡金屬。"],
+            [43,"Tc","鎝",7,5,"tm","—","第一個人工合成的放射性元素。"],
+            [44,"Ru","釕",8,5,"tm","—","鉑族過渡金屬。"],
+            [45,"Rh","銠",9,5,"tm","—","鉑族過渡金屬。"],
+            [46,"Pd","鈀",10,5,"tm","—","常用於汽車觸媒轉化器。"],
+            [47,"Ag","銀",11,5,"tm","Ag<sup>+</sup> (+1)","導電與導熱性「最好」的金屬！溴化銀 (AgBr) 具感光性。"],
+            [48,"Cd","鎘",12,5,"tm","—","重金屬元素。"],
+            [49,"In","銦",13,5,"pm","—","用於觸控螢幕透明導電膜。"],
+            [50,"Sn","錫",14,5,"pm","—","熔點低，用於焊錫與青銅合金。"],
+            [51,"Sb","銻",15,5,"ml","—","類金屬元素。"],
+            [52,"Te","碲",16,5,"ml","—","類金屬元素。"],
+            [53,"I","碘",17,5,"ha","I<sup>-</sup> (-1)","紫黑色固體鹵素，受熱易昇華；碘液用來檢驗澱粉（變藍黑色）。"],
+            [54,"Xe","氙",18,5,"ng","0 (鈍氣)","惰性氣體，用於高亮度車燈。"],
+            [55,"Cs","銫",1,6,"am","Cs<sup>+</sup> (+1)","鹼金族金屬，用於原子鐘。"],
+            [56,"Ba","鋇",2,6,"ae","Ba<sup>2+</sup> (+2)","鹼土族金屬，常帶 +2 價。"],
+            [57,"La","鑭",3,9,"la","—","鑭系金屬之首。"],[58,"Ce","鈰",4,9,"la","—","鑭系金屬。"],[59,"Pr","鐠",5,9,"la","—","鑭系金屬。"],
+            [60,"Nd","釹",6,9,"la","—","製造強力磁鐵的稀土元素。"],[61,"Pm","鉕",7,9,"la","—","放射性鑭系金屬。"],[62,"Sm","釤",8,9,"la","—","鑭系金屬。"],
+            [63,"Eu","銪",9,9,"la","—","鑭系金屬。"],[64,"Gd","釓",10,9,"la","—","鑭系金屬。"],[65,"Tb","鋱",11,9,"la","—","鑭系金屬。"],
+            [66,"Dy","鏑",12,9,"la","—","鑭系金屬。"],[67,"Ho","鈥",13,9,"la","—","鑭系金屬。"],[68,"Er","鉺",14,9,"la","—","鑭系金屬。"],
+            [69,"Tm","銩",15,9,"la","—","鑭系金屬。"],[70,"Yb","鐿",16,9,"la","—","鑭系金屬。"],[71,"Lu","鎦",17,9,"la","—","鑭系金屬。"],
+            [72,"Hf","鉿",4,6,"tm","—","過渡金屬。"],[73,"Ta","鉭",5,6,"tm","—","過渡金屬。"],
+            [74,"W","鎢",6,6,"tm","—","熔點最高的金屬，常用作白熾燈泡的燈絲！"],
+            [75,"Re","錸",7,6,"tm","—","過渡金屬。"],[76,"Os","鋨",8,6,"tm","—","密度最大的金屬。"],[77,"Ir","銥",9,6,"tm","—","極耐腐蝕的貴金屬。"],
+            [78,"Pt","鉑",10,6,"tm","—","俗稱白金，活性極小，常用作催化劑。"],
+            [79,"Au","金",11,6,"tm","—","延展性最好的金屬！活性最小、極不易氧化。"],
+            [80,"Hg","汞",12,6,"tm","Hg<sup>2+</sup> (+2)","俗稱水銀，常溫下唯一的「液態金屬」！有毒，用於傳統溫度計。"],
+            [81,"Tl","鉈",13,6,"pm","—","重金屬元素。"],
+            [82,"Pb","鉛",14,6,"pm","Pb<sup>2+</sup> (+2)","密度大且質軟，用於鉛蓄電池與防輻射。"],
+            [83,"Bi","鉍",15,6,"pm","—","其他金屬元素。"],[84,"Po","釙",16,6,"ml","—","放射性元素。"],
+            [85,"At","砈",17,6,"ha","—","放射性鹵素。"],[86,"Rn","氡",18,6,"ng","0 (鈍氣)","放射性惰性氣體。"],
+            [87,"Fr","鍅",1,7,"am","Fr<sup>+</sup> (+1)","放射性鹼金族。"],[88,"Ra","鐳",2,7,"ae","Ra<sup>2+</sup> (+2)","放射性鹼土族。"],
+            [89,"Ac","錒",3,10,"ac","—","錒系金屬之首。"],[90,"Th","釷",4,10,"ac","—","放射性錒系金屬。"],[91,"Pa","鏷",5,10,"ac","—","放射性錒系金屬。"],
+            [92,"U","鈾",6,10,"ac","—","核能發電主要燃料。"],[93,"Np","錼",7,10,"ac","—","放射性錒系金屬。"],[94,"Pu","鈽",8,10,"ac","—","放射性錒系金屬。"],
+            [95,"Am","鋂",9,10,"ac","—","常用於煙霧偵測器。"],[96,"Cm","鋦",10,10,"ac","—","放射性錒系金屬。"],[97,"Bk","鉳",11,10,"ac","—","放射性錒系金屬。"],
+            [98,"Cf","鉲",12,10,"ac","—","放射性錒系金屬。"],[99,"Es","鑀",13,10,"ac","—","放射性錒系金屬。"],[100,"Fm","鐨",14,10,"ac","—","放射性錒系金屬。"],
+            [101,"Md","鍆",15,10,"ac","—","放射性錒系金屬。"],[102,"No","鍩",16,10,"ac","—","放射性錒系金屬。"],[103,"Lr","鐒",17,10,"ac","—","放射性錒系金屬。"],
+            [104,"Rf","鑪",4,7,"tm","—","人造超重元素。"],[105,"Db","𨧀",5,7,"tm","—","人造超重元素。"],[106,"Sg","𨭎",6,7,"tm","—","人造超重元素。"],
+            [107,"Bh","𨨏",7,7,"tm","—","人造超重元素。"],[108,"Hs","𨭆",8,7,"tm","—","人造超重元素。"],[109,"Mt","䥑",9,7,"tm","—","人造超重元素。"],
+            [110,"Ds","鐽",10,7,"tm","—","人造超重元素。"],[111,"Rg","錀",11,7,"tm","—","人造超重元素。"],[112,"Cn","鎶",12,7,"tm","—","人造超重元素。"],
+            [113,"Nh","鉨",13,7,"pm","—","人造超重元素。"],[114,"Fl","鈇",14,7,"pm","—","人造超重元素。"],[115,"Mc","鏌",15,7,"pm","—","人造超重元素。"],
+            [116,"Lv","鉝",16,7,"pm","—","人造超重元素。"],[117,"Ts","鿬",17,7,"ha","—","人造超重鹵素。"],[118,"Og","鿫",18,7,"ng","0","人造超重鈍氣。"]
+        ];
+
+        const catNames = { am:'鹼金族', ae:'鹼土族', tm:'過渡金屬', pm:'其他金屬', ml:'類金屬', nm:'非金屬', ha:'鹵素', ng:'惰性氣體', la:'鑭系金屬', ac:'錒系金屬' };
+        const mustNums = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,24,25,26,27,28,29,30,35,47,50,53,56,74,78,79,80,82];
+        const commonMetalNums = [3,11,19,12,20,56,13,24,25,26,27,28,29,30,47,50,74,78,79,80,82];
+        let ptFilter = 'must';
+
+        function setPTMode(mode) {
+            document.getElementById('pt-mode-card').classList.toggle('active', mode === 'card');
+            document.getElementById('pt-mode-grid').classList.toggle('active', mode === 'grid');
+            document.getElementById('pt-card-view').classList.toggle('hidden', mode !== 'card');
+            document.getElementById('pt-grid-view').classList.toggle('hidden', mode !== 'grid');
+        }
+
+        function setPTFilter(f) {
+            ptFilter = f;
+            document.querySelectorAll('#pt-pills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+            renderPTCards();
+        }
+
+        function renderPTCards() {
+            const q = document.getElementById('pt-search').value.trim().toLowerCase();
+            const list = document.getElementById('pt-card-list');
+            const filtered = elements.filter(e => {
+                if (q) {
+                    return e[2].includes(q) || e[1].toLowerCase().includes(q) || String(e[0]) === q;
+                }
+                if (ptFilter === 'must') return mustNums.includes(e[0]);
+                if (ptFilter === 'metal') return commonMetalNums.includes(e[0]);
+                if (ptFilter === 'all') return true;
+                return e[5] === ptFilter;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted); font-size:0.9rem;">找不到符合「${q}」的元素</div>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            filtered.forEach(e => {
+                const btn = document.createElement('button');
+                btn.className = 'el-card';
+                btn.onclick = () => openSheet(e);
+                btn.innerHTML = `
+                    <div class="el-badge cat-${e[5]}">
+                        <span class="num">${e[0]}</span>
+                        <span class="sym">${e[1]}</span>
+                    </div>
+                    <div class="el-info">
+                        <div class="name">${e[2]}</div>
+                        <div class="meta">${catNames[e[5]]}</div>
+                    </div>
+                `;
+                list.appendChild(btn);
+            });
+        }
+
+        function renderPTFullGrid() {
+            const grid = document.getElementById('pt-full-grid');
+            const lan = document.getElementById('pt-lan-grid');
+            const act = document.getElementById('pt-act-grid');
+            const map = {};
+            elements.forEach(e => { if (e[4] <= 7) map[`${e[4]}-${e[3]}`] = e; });
+
+            grid.innerHTML = '<div class="pt-period-sticky"></div>';
+            for (let g = 1; g <= 18; g++) {
+                grid.innerHTML += `<div class="pt-group-head">${g}</div>`;
+            }
+
+            for (let r = 1; r <= 7; r++) {
+                const pEl = document.createElement('div');
+                pEl.className = 'pt-period-sticky';
+                pEl.textContent = r;
+                grid.appendChild(pEl);
+
+                for (let c = 1; c <= 18; c++) {
+                    const e = map[`${r}-${c}`];
+                    if (e) {
+                        grid.appendChild(makePTCell(e));
+                    } else if (r === 6 && c === 3) {
+                        const ph = document.createElement('div');
+                        ph.className = 'pt-cell cat-la';
+                        ph.innerHTML = '<span class="n">57-71</span><span class="c">鑭系</span>';
+                        grid.appendChild(ph);
+                    } else if (r === 7 && c === 3) {
+                        const ph = document.createElement('div');
+                        ph.className = 'pt-cell cat-ac';
+                        ph.innerHTML = '<span class="n">89-103</span><span class="c">錒系</span>';
+                        grid.appendChild(ph);
+                    } else {
+                        grid.appendChild(document.createElement('div'));
+                    }
+                }
+            }
+
+            lan.innerHTML = '<div class="pt-period-sticky">6</div>';
+            elements.filter(e => e[4] === 9).forEach(e => lan.appendChild(makePTCell(e)));
+            act.innerHTML = '<div class="pt-period-sticky">7</div>';
+            elements.filter(e => e[4] === 10).forEach(e => act.appendChild(makePTCell(e)));
+        }
+
+        function makePTCell(e) {
+            const btn = document.createElement('button');
+            btn.className = `pt-cell cat-${e[5]}`;
+            btn.onclick = () => openSheet(e);
+            btn.innerHTML = `<span class="n">${e[0]}</span><span class="s">${e[1]}</span><span class="c">${e[2]}</span>`;
+            return btn;
+        }
+
+        function openSheet(e) {
+            const badge = document.getElementById('sh-badge');
+            badge.className = `el-badge cat-${e[5]}`;
+            document.getElementById('sh-num').textContent = e[0];
+            document.getElementById('sh-sym').textContent = e[1];
+            document.getElementById('sh-name').textContent = e[2];
+            const periodTxt = e[4] === 9 ? '第 6 週期 (鑭系)' : e[4] === 10 ? '第 7 週期 (錒系)' : `第 ${e[4]} 週期・第 ${e[3]} 族`;
+            document.getElementById('sh-meta').textContent = `${periodTxt}・${catNames[e[5]]}`;
+            document.getElementById('sh-val').innerHTML = e[6];
+            document.getElementById('sh-note').innerHTML = e[7];
+            document.getElementById('sheet-backdrop').classList.add('open');
+        }
+
+        function closeSheet() {
+            document.getElementById('sheet-backdrop').classList.remove('open');
+        }
+
+        /* ==========================================
+           3. 分頁二：價數表＆化學式組合機
+        ========================================== */
+        const cations = [
+            { id:'H', sym:'H', html:'H<sup>+</sup>', name:'氫', q:1, poly:false },
+            { id:'Na', sym:'Na', html:'Na<sup>+</sup>', name:'鈉', q:1, poly:false },
+            { id:'K', sym:'K', html:'K<sup>+</sup>', name:'鉀', q:1, poly:false },
+            { id:'Ag', sym:'Ag', html:'Ag<sup>+</sup>', name:'銀', q:1, poly:false },
+            { id:'Li', sym:'Li', html:'Li<sup>+</sup>', name:'鋰', q:1, poly:false },
+            { id:'Cu1', sym:'Cu', html:'Cu<sup>+</sup>', name:'亞銅', q:1, poly:false },
+            { id:'NH4', sym:'NH<sub>4</sub>', html:'NH<sub>4</sub><sup>+</sup>', name:'銨', q:1, poly:true },
+            { id:'Mg', sym:'Mg', html:'Mg<sup>2+</sup>', name:'鎂', q:2, poly:false },
+            { id:'Ca', sym:'Ca', html:'Ca<sup>2+</sup>', name:'鈣', q:2, poly:false },
+            { id:'Ba', sym:'Ba', html:'Ba<sup>2+</sup>', name:'鋇', q:2, poly:false },
+            { id:'Be', sym:'Be', html:'Be<sup>2+</sup>', name:'鈹', q:2, poly:false },
+            { id:'Cu2', sym:'Cu', html:'Cu<sup>2+</sup>', name:'銅', q:2, poly:false },
+            { id:'Hg', sym:'Hg', html:'Hg<sup>2+</sup>', name:'汞', q:2, poly:false },
+            { id:'Zn', sym:'Zn', html:'Zn<sup>2+</sup>', name:'鋅', q:2, poly:false },
+            { id:'Pb', sym:'Pb', html:'Pb<sup>2+</sup>', name:'鉛', q:2, poly:false },
+            { id:'Co2', sym:'Co', html:'Co<sup>2+</sup>', name:'亞鈷', q:2, poly:false },
+            { id:'Fe2', sym:'Fe', html:'Fe<sup>2+</sup>', name:'亞鐵', q:2, poly:false },
+            { id:'Al', sym:'Al', html:'Al<sup>3+</sup>', name:'鋁', q:3, poly:false },
+            { id:'Fe3', sym:'Fe', html:'Fe<sup>3+</sup>', name:'鐵', q:3, poly:false },
+            { id:'Co3', sym:'Co', html:'Co<sup>3+</sup>', name:'鈷', q:3, poly:false },
+            { id:'Mn4', sym:'Mn', html:'Mn<sup>4+</sup>', name:'錳', q:4, poly:false }
+        ];
+
+        const anions = [
+            { id:'Cl', sym:'Cl', html:'Cl<sup>-</sup>', pre:'氯化', q:1, poly:false },
+            { id:'F', sym:'F', html:'F<sup>-</sup>', pre:'氟化', q:1, poly:false },
+            { id:'Br', sym:'Br', html:'Br<sup>-</sup>', pre:'溴化', q:1, poly:false },
+            { id:'I', sym:'I', html:'I<sup>-</sup>', pre:'碘化', q:1, poly:false },
+            { id:'OH', sym:'OH', html:'OH<sup>-</sup>', pre:'氫氧化', q:1, poly:true },
+            { id:'NO3', sym:'NO<sub>3</sub>', html:'NO<sub>3</sub><sup>-</sup>', pre:'硝酸', q:1, poly:true },
+            { id:'CH3COO', sym:'CH<sub>3</sub>COO', html:'CH<sub>3</sub>COO<sup>-</sup>', pre:'醋酸', q:1, poly:true },
+            { id:'HCO3', sym:'HCO<sub>3</sub>', html:'HCO<sub>3</sub><sup>-</sup>', pre:'碳酸氫', q:1, poly:true },
+            { id:'CN', sym:'CN', html:'CN<sup>-</sup>', pre:'氰化', q:1, poly:true },
+            { id:'O', sym:'O', html:'O<sup>2-</sup>', pre:'氧化', q:2, poly:false },
+            { id:'S', sym:'S', html:'S<sup>2-</sup>', pre:'硫化', q:2, poly:false },
+            { id:'CO3', sym:'CO<sub>3</sub>', html:'CO<sub>3</sub><sup>2-</sup>', pre:'碳酸', q:2, poly:true },
+            { id:'SO4', sym:'SO<sub>4</sub>', html:'SO<sub>4</sub><sup>2-</sup>', pre:'硫酸', q:2, poly:true },
+            { id:'SO3', sym:'SO<sub>3</sub>', html:'SO<sub>3</sub><sup>2-</sup>', pre:'亞硫酸', q:2, poly:true },
+            { id:'CrO4', sym:'CrO<sub>4</sub>', html:'CrO<sub>4</sub><sup>2-</sup>', pre:'鉻酸', q:2, poly:true },
+            { id:'Cr2O7', sym:'Cr<sub>2</sub>O<sub>7</sub>', html:'Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup>', pre:'二鉻酸', q:2, poly:true },
+            { id:'PO4', sym:'PO<sub>4</sub>', html:'PO<sub>4</sub><sup>3-</sup>', pre:'磷酸', q:3, poly:true },
+            { id:'BO3', sym:'BO<sub>3</sub>', html:'BO<sub>3</sub><sup>3-</sup>', pre:'硼酸', q:3, poly:true }
+        ];
+
+        let selCat = 'Ca', selAni = 'OH';
+
+        function setValMode(m) {
+            document.getElementById('val-mode-list').classList.toggle('active', m === 'list');
+            document.getElementById('val-mode-builder').classList.toggle('active', m === 'builder');
+            document.getElementById('val-list-view').classList.toggle('hidden', m !== 'list');
+            document.getElementById('val-builder-view').classList.toggle('hidden', m !== 'builder');
+        }
+
+        function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+        function renderBuilderButtons() {
+            const cDiv = document.getElementById('b-cations');
+            const aDiv = document.getElementById('b-anions');
+            cDiv.innerHTML = '';
+            aDiv.innerHTML = '';
+
+            cations.forEach(c => {
+                const b = document.createElement('button');
+                b.className = `ion-pick-btn ${c.id === selCat ? 'active-pos' : ''}`;
+                b.innerHTML = `${c.name} ${c.html}`;
+                b.onclick = () => { selCat = c.id; renderBuilderButtons(); updateBuilder(); };
+                cDiv.appendChild(b);
+            });
+            anions.forEach(a => {
+                const b = document.createElement('button');
+                b.className = `ion-pick-btn ${a.id === selAni ? 'active-neg' : ''}`;
+                b.innerHTML = `${a.html}`;
+                b.onclick = () => { selAni = a.id; renderBuilderButtons(); updateBuilder(); };
+                aDiv.appendChild(b);
+            });
+        }
+
+        function updateBuilder() {
+            const c = cations.find(x => x.id === selCat);
+            const a = anions.find(x => x.id === selAni);
+            const g = gcd(c.q, a.q);
+            const cN = a.q / g, aN = c.q / g;
+
+            let f = '', name = '', tip = '';
+            if (c.id === 'H' && a.id === 'OH') {
+                f = 'H<sub>2</sub>O'; name = '水';
+                tip = '特例：H<sup>+</sup> 與 OH<sup>-</sup> 結合即為水。';
+            } else if (c.id === 'H' && a.id === 'CH3COO') {
+                f = 'CH<sub>3</sub>COOH'; name = '醋酸（乙酸）';
+                tip = '特例：有機酸示性式習慣把 H 寫在最後面。';
+            } else if (a.id === 'CH3COO') {
+                const aPart = aN > 1 ? `(${a.sym})<sub>${aN}</sub>` : a.sym;
+                const cPart = (cN > 1 && c.poly) ? `(${c.sym})<sub>${cN}</sub>` : `${c.sym}${cN > 1 ? `<sub>${cN}</sub>` : ''}`;
+                f = aPart + cPart;
+                name = `醋酸${c.name}`;
+                tip = '特例：醋酸鹽類習慣把醋酸根寫在前面、陽離子寫在後面。';
+            } else if (c.id === 'Mn4' && a.id === 'O') {
+                f = 'MnO<sub>2</sub>'; name = '二氧化錳';
+                tip = 'Mn<sup>4+</sup> (+4) 與 O<sup>2-</sup> (-2) 約分後以 1：2 結合。';
+            } else {
+                const cPart = (cN > 1 && c.poly) ? `(${c.sym})<sub>${cN}</sub>` : `${c.sym}${cN > 1 ? `<sub>${cN}</sub>` : ''}`;
+                const aPart = (aN > 1 && a.poly) ? `(${a.sym})<sub>${aN}</sub>` : `${a.sym}${aN > 1 ? `<sub>${aN}</sub>` : ''}`;
+                f = cPart + aPart;
+                if (c.id === 'H') {
+                    const acidMap = { Cl:'氯化氫（鹽酸）', SO4:'硫酸', SO3:'亞硫酸', CO3:'碳酸', NO3:'硝酸', PO4:'磷酸', O:'水' };
+                    name = acidMap[a.id] || `${a.pre}氫`;
+                } else {
+                    name = `${a.pre}${c.name}`;
+                }
+                if ((cN > 1 && c.poly) || (aN > 1 && a.poly)) {
+                    tip = '💡 原子團數量超過 1 個，必須加上括號 ()！';
+                }
+            }
+
+            document.getElementById('b-formula').innerHTML = f;
+            document.getElementById('b-name').textContent = name;
+            document.getElementById('b-steps').innerHTML =
+                `① 電荷：${c.html} (+${c.q}) 與 ${a.html} (-${a.q})<br>` +
+                `② 交叉約分：需要 <b>${cN} 個正離子</b> ＋ <b>${aN} 個負離子</b>（總電量 = 0）` +
+                (tip ? `<br>③ ${tip}` : '');
+        }
+
+        /* ==========================================
+           4. 分頁三：常見化學式＆3D翻卡
+        ========================================== */
+        const formulas = [
+            { cat:'單質與氣體', name:'氦', f:'He', note:'惰性氣體' },
+            { cat:'單質與氣體', name:'氖', f:'Ne', note:'惰性氣體' },
+            { cat:'單質與氣體', name:'氬', f:'Ar', note:'空氣中最多惰性氣體' },
+            { cat:'單質與氣體', name:'金', f:'Au', note:'延展性最好' },
+            { cat:'單質與氣體', name:'銀', f:'Ag', note:'導電導熱最佳' },
+            { cat:'單質與氣體', name:'銅', f:'Cu', note:'紅棕色金屬' },
+            { cat:'單質與氣體', name:'鐵', f:'Fe', note:'常見金屬' },
+            { cat:'單質與氣體', name:'鋅', f:'Zn', note:'別漏寫小寫 n' },
+            { cat:'單質與氣體', name:'鎂', f:'Mg', note:'燃燒發強烈白光' },
+            { cat:'單質與氣體', name:'氫氣', f:'H<sub>2</sub>', note:'最輕的可燃氣體' },
+            { cat:'單質與氣體', name:'氧氣', f:'O<sub>2</sub>', note:'具助燃性' },
+            { cat:'單質與氣體', name:'氮氣', f:'N<sub>2</sub>', note:'空氣中約佔 78%' },
+            { cat:'單質與氣體', name:'氯氣', f:'Cl<sub>2</sub>', note:'黃綠色有毒氣體' },
+            { cat:'單質與氣體', name:'硫', f:'S (S<sub>8</sub>)', note:'黃色固體非金屬' },
+            { cat:'氧化物', name:'水', f:'H<sub>2</sub>O', note:'最常見液體' },
+            { cat:'氧化物', name:'過氧化氫', f:'H<sub>2</sub>O<sub>2</sub>', note:'水溶液：雙氧水' },
+            { cat:'氧化物', name:'二氧化碳', f:'CO<sub>2</sub>', note:'固態為乾冰' },
+            { cat:'氧化物', name:'一氧化碳', f:'CO', note:'燃燒不完全、有毒' },
+            { cat:'氧化物', name:'二氧化硫', f:'SO<sub>2</sub>', note:'酸雨來源之一' },
+            { cat:'氧化物', name:'氧化銅', f:'CuO', note:'黑色固體' },
+            { cat:'氧化物', name:'氧化鎂', f:'MgO', note:'白色固體，溶水呈鹼性' },
+            { cat:'氧化物', name:'氧化鈉', f:'Na<sub>2</sub>O', note:'金屬氧化物' },
+            { cat:'氧化物', name:'氧化鐵', f:'Fe<sub>2</sub>O<sub>3</sub>', note:'鐵鏽主成分（紅褐色）' },
+            { cat:'氧化物', name:'氧化鋁', f:'Al<sub>2</sub>O<sub>3</sub>', note:'注意是 Al 不是 A' },
+            { cat:'氧化物', name:'氧化汞', f:'HgO', note:'橘紅色固體' },
+            { cat:'氧化物', name:'二氧化錳', f:'MnO<sub>2</sub>', note:'黑色製氧催化劑' },
+            { cat:'酸與鹼', name:'氯化氫', f:'HCl', note:'水溶液：鹽酸' },
+            { cat:'酸與鹼', name:'硫酸', f:'H<sub>2</sub>SO<sub>4</sub>', note:'強酸、具脫水性' },
+            { cat:'酸與鹼', name:'亞硫酸', f:'H<sub>2</sub>SO<sub>3</sub>', note:'SO<sub>2</sub> 溶於水' },
+            { cat:'酸與鹼', name:'碳酸', f:'H<sub>2</sub>CO<sub>3</sub>', note:'CO<sub>2</sub> 溶於水（汽水）' },
+            { cat:'酸與鹼', name:'醋酸（示性式）', f:'CH<sub>3</sub>COOH', note:'弱酸、食醋主成分' },
+            { cat:'酸與鹼', name:'氫氧化鈉', f:'NaOH', note:'俗稱燒鹼、苛性鈉' },
+            { cat:'酸與鹼', name:'氫氧化鈣', f:'Ca(OH)<sub>2</sub>', note:'水溶液即石灰水' },
+            { cat:'酸與鹼', name:'氫氧化鎂', f:'Mg(OH)<sub>2</sub>', note:'胃藥制酸劑成分' },
+            { cat:'酸與鹼', name:'氨氣', f:'NH<sub>3</sub>', note:'溶水呈鹼性（氨水）' },
+            { cat:'鹽類', name:'氯化鈉', f:'NaCl', note:'食鹽主成分' },
+            { cat:'鹽類', name:'氯化鈣', f:'CaCl<sub>2</sub>', note:'常見乾燥劑' },
+            { cat:'鹽類', name:'氯化鉀', f:'KCl', note:'低鈉鹽成分' },
+            { cat:'鹽類', name:'氯化亞鈷', f:'CoCl<sub>2</sub>', note:'檢驗水（無水藍、含水粉紅）' },
+            { cat:'鹽類', name:'氯化銨', f:'NH<sub>4</sub>Cl', note:'含銨根鹽類' },
+            { cat:'鹽類', name:'溴化銀', f:'AgBr', note:'照相底片感光材料' },
+            { cat:'鹽類', name:'碳酸鈉', f:'Na<sub>2</sub>CO<sub>3</sub>', note:'俗稱蘇打、洗滌鹼' },
+            { cat:'鹽類', name:'碳酸氫鈉', f:'NaHCO<sub>3</sub>', note:'俗稱小蘇打' },
+            { cat:'鹽類', name:'碳酸鈣', f:'CaCO<sub>3</sub>', note:'大理石、貝殼主成分' },
+            { cat:'鹽類', name:'硝酸鉀', f:'KNO<sub>3</sub>', note:'黑火藥成分之一' },
+            { cat:'鹽類', name:'硫酸鈣', f:'CaSO<sub>4</sub>', note:'石膏主成分' },
+            { cat:'鹽類', name:'硫酸鈉', f:'Na<sub>2</sub>SO<sub>4</sub>', note:'中性鹽類' },
+            { cat:'鹽類', name:'硫酸銅', f:'CuSO<sub>4</sub>', note:'無水白、含水藍' },
+            { cat:'有機物', name:'甲烷', f:'CH<sub>4</sub>', note:'天然氣主成分' },
+            { cat:'有機物', name:'葡萄糖', f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>', note:'光合作用產物' },
+            { cat:'有機物', name:'乙醇／酒精', f:'C<sub>2</sub>H<sub>5</sub>OH', note:'示性式，非鹼類' }
+        ];
+
+        let fCat = 'all', maskMode = 'none', fcList = [...formulas], fcIdx = 0, knownSet = new Set();
+
+        function setFMode(m) {
+            ['list','fc','trap'].forEach(k => {
+                document.getElementById(`f-mode-${k}`).classList.toggle('active', k === m);
+                document.getElementById(`f-${k}-view`).classList.toggle('hidden', k !== m);
+            });
+            document.getElementById('f-cat-wrap').classList.toggle('hidden', m === 'trap');
+            if (m === 'fc') renderFC();
+        }
+
+        function setFCat(cat) {
+            fCat = cat;
+            document.querySelectorAll('#f-cat-wrap .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            fcList = cat === 'all' ? [...formulas] : formulas.filter(x => x.cat === cat);
+            fcIdx = 0;
+            renderFList();
+            renderFC();
+        }
+
+        function setMaskMode(m) {
+            maskMode = m;
+            renderFList();
+        }
+
+        function renderFList() {
+            const box = document.getElementById('f-list-container');
+            box.innerHTML = '';
+            fcList.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'formula-item';
+                row.innerHTML = `
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-size:0.68rem; font-weight:800; color:var(--primary-text);">${item.cat}</div>
+                        <div class="${maskMode === 'name' ? 'masked' : ''}" style="font-size:0.98rem; font-weight:800; padding:2px 4px; display:inline-block;" onclick="this.classList.remove('masked')">${item.name}</div>
+                        <div style="font-size:0.74rem; color:var(--text-muted);">${item.note}</div>
+                    </div>
+                    <div class="formula-box ${maskMode === 'formula' ? 'masked' : ''}" onclick="this.classList.remove('masked')">${item.f}</div>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function renderFC() {
+            if (!fcList.length) return;
+            const item = fcList[fcIdx];
+            document.getElementById('fc-card').classList.remove('flipped');
+            document.getElementById('fc-cat-tag').textContent = item.cat;
+            document.getElementById('fc-front-title').textContent = item.name;
+            document.getElementById('fc-front-sub').textContent = item.note;
+            document.getElementById('fc-back-formula').innerHTML = item.f;
+            document.getElementById('fc-progress-text').textContent = `第 ${fcIdx + 1} / ${fcList.length} 張`;
+            document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcList.length) * 100}%`;
+            document.getElementById('fc-known-count').textContent = `已記住 ${knownSet.size} 張`;
+
+            const isKnown = knownSet.has(item.name);
+            const btnK = document.getElementById('btn-fc-known');
+            btnK.textContent = isKnown ? '🌟 已記住（點此取消）' : '✅ 標記已記住';
+            btnK.style.borderColor = isKnown ? 'var(--accent-green)' : 'var(--border)';
+        }
+
+        function flipFC() { document.getElementById('fc-card').classList.toggle('flipped'); }
+        function nextFC() { fcIdx = (fcIdx + 1) % fcList.length; renderFC(); }
+        function prevFC() { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFC(); }
+        function shuffleFC() {
+            for (let i = fcList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+            }
+            fcIdx = 0; renderFC();
+        }
+        function toggleKnownFC() {
+            const name = fcList[fcIdx].name;
+            if (knownSet.has(name)) knownSet.delete(name);
+            else knownSet.add(name);
+            renderFC();
+        }
+
+        /* ==========================================
+           5. 分頁四：元素活性＆搶氧 PK
+        ========================================== */
+        const reactJr = [
+            { s:'K', n:'鉀', g:0 },{ s:'Na', n:'鈉', g:0 },{ s:'Ca', n:'鈣', g:0 },{ s:'Mg', n:'鎂', g:0 },{ s:'Al', n:'鋁', g:0 },
+            { s:'C', n:'碳', g:1 },{ s:'Zn', n:'鋅', g:1 },{ s:'Cr', n:'鉻', g:1 },{ s:'Fe', n:'鐵', g:1 },{ s:'Co', n:'鈷', g:1 },
+            { s:'Ni', n:'鎳', g:2 },{ s:'Sn', n:'錫', g:2 },{ s:'Pb', n:'鉛', g:2 },{ s:'H<sub>2</sub>', raw:'H2', n:'氫', g:2 },
+            { s:'Cu', n:'銅', g:3 },{ s:'Hg', n:'汞', g:3 },{ s:'Ag', n:'銀', g:3 },{ s:'Pt', n:'鉑', g:3 },{ s:'Au', n:'金', g:3 }
+        ];
+        const reactAdv = [
+            { s:'Li', n:'鋰' },{ s:'Rb', n:'銣' },{ s:'K', n:'鉀' },{ s:'Cs', n:'銫' },{ s:'Ba', n:'鋇' },{ s:'Sr', n:'鍶' },
+            { s:'Ca', n:'鈣' },{ s:'Na', n:'鈉' },{ s:'Mg', n:'鎂' },{ s:'Al', n:'鋁' },{ s:'Mn', n:'錳' },{ s:'Zn', n:'鋅' },
+            { s:'Cr', n:'鉻' },{ s:'Fe', n:'鐵' },{ s:'Co', n:'鈷' },{ s:'Ni', n:'鎳' },{ s:'Sn', n:'錫' },{ s:'Pb', n:'鉛' },
+            { s:'H<sub>2</sub>', n:'氫' },{ s:'Cu', n:'銅' },{ s:'Hg', n:'汞' },{ s:'Ag', n:'銀' },{ s:'Pt', n:'鉑' },{ s:'Au', n:'金' }
+        ];
+        let reactVer = 'jr', activeMn = -1;
+
+        function setReactVer(v) {
+            reactVer = v; activeMn = -1;
+            document.getElementById('r-mode-jr').classList.toggle('active', v === 'jr');
+            document.getElementById('r-mode-adv').classList.toggle('active', v === 'adv');
+            document.getElementById('r-mn-box').classList.toggle('hidden', v !== 'jr');
+            document.getElementById('r-adv-note').classList.toggle('hidden', v !== 'adv');
+            document.querySelectorAll('.mn-btn').forEach(b => b.classList.remove('active'));
+            renderReactList();
+        }
+
+        function renderReactList() {
+            const list = reactVer === 'jr' ? reactJr : reactAdv;
+            const box = document.getElementById('r-list');
+            box.innerHTML = '';
+            list.forEach((item, idx) => {
+                const el = document.createElement('div');
+                el.className = 'react-pill';
+                if (item.g !== undefined) el.dataset.g = item.g;
+                el.innerHTML = `<span style="font-size:0.65rem; color:var(--text-muted);">${idx+1}</span><span>${item.s}</span><span style="font-size:0.76rem; color:var(--text-muted);">${item.n}</span>`;
+                box.appendChild(el);
+            });
+        }
+
+        function highlightReactGroup(g) {
+            activeMn = activeMn === g ? -1 : g;
+            document.querySelectorAll('.mn-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.g) === activeMn));
+            document.querySelectorAll('.react-pill').forEach(p => {
+                if (activeMn === -1) { p.classList.remove('dim', 'glow'); }
+                else if (parseInt(p.dataset.g) === activeMn) { p.classList.remove('dim'); p.classList.add('glow'); }
+                else { p.classList.add('dim'); p.classList.remove('glow'); }
+            });
+        }
+
+        function initPK() {
+            const selA = document.getElementById('pk-a');
+            const selB = document.getElementById('pk-b');
+            reactJr.forEach((x, i) => {
+                selA.add(new Option(`${x.n} (${x.raw || x.s})`, i));
+                selB.add(new Option(`氧化${x.n}（${x.n}的氧化物）`, i));
+            });
+            selA.value = 5;  // 碳 C
+            selB.value = 14; // 氧化銅 CuO
+        }
+
+        function runPK() {
+            const iA = parseInt(document.getElementById('pk-a').value);
+            const iB = parseInt(document.getElementById('pk-b').value);
+            const a = reactJr[iA], b = reactJr[iB];
+            const out = document.getElementById('pk-output');
+            out.classList.remove('hidden');
+
+            if (iA === iB) {
+                out.style.background = 'var(--bg-subtle)';
+                out.style.border = '1.5px solid var(--border)';
+                out.innerHTML = `🤝 <b>兩邊都是 ${a.n}！</b>活性相同，不會發生搶氧反應喔。`;
+            } else if (iA < iB) {
+                out.style.background = 'var(--accent-green-soft)';
+                out.style.border = '1.5px solid var(--accent-green)';
+                out.innerHTML = `🔥 <b>搶氧成功！會發生氧化還原反應！</b><br>因為 <b>${a.n} (${a.s})</b> 活性大於 <b>${b.n} (${b.s})</b>，${a.n} 會把氧搶過來（<b>${a.n} 被氧化</b>），而氧化${b.n}失去氧（<b>被還原成 ${b.n}</b>）！`;
+            } else {
+                out.style.background = 'var(--accent-rose-soft)';
+                out.style.border = '1.5px solid var(--accent-rose)';
+                out.innerHTML = `❌ <b>搶不贏！不會發生反應！</b><br>因為 <b>${a.n} (${a.s})</b> 活性小於 <b>${b.n} (${b.s})</b>，${b.n} 緊緊抓著氧不放，所以加熱後沒有反應。`;
+            }
+        }
+
+        /* ==========================================
+           6. 分頁五：30+ 題隨堂測驗題庫
+        ========================================== */
+        const quizBank = [
+            { tag:'易錯地雷', q:'「氧化鋁」的正確化學式為何？', o:['Al<sub>2</sub>O<sub>3</sub>','A<sub>2</sub>O<sub>3</sub>','AlO','Al<sub>3</sub>O<sub>2</sub>'], a:0, e:'鋁的符號是 Al（別漏寫小寫 l），Al<sup>3+</sup> 與 O<sup>2-</sup> 結合為 Al<sub>2</sub>O<sub>3</sub>。' },
+            { tag:'易錯地雷', q:'石灰水主成分「氫氧化鈣」的正確化學式？', o:['Ca(OH)<sub>2</sub>','Ca(PH)<sub>2</sub>','CaOH','Ca<sub>2</sub>OH'], a:0, e:'氫氧根是 OH<sup>-</sup>（不是 PH），Ca<sup>2+</sup> 需 2 個 OH<sup>-</sup> 並加括號。' },
+            { tag:'易錯地雷', q:'汽水中含有的「碳酸」，正確化學式為何？', o:['H<sub>2</sub>CO<sub>3</sub>','CO<sub>3</sub>','HCO<sub>3</sub>','H<sub>2</sub>SO<sub>3</sub>'], a:0, e:'CO<sub>3</sub><sup>2-</sup> 只是碳酸根，加上 2 個 H<sup>+</sup> 才是碳酸 H<sub>2</sub>CO<sub>3</sub>。' },
+            { tag:'易錯地雷', q:'俗稱蘇打的「碳酸鈉」，正確化學式為何？', o:['Na<sub>2</sub>CO<sub>3</sub>','NaCO<sub>3</sub>','NaHCO<sub>3</sub>','Na<sub>2</sub>SO<sub>4</sub>'], a:0, e:'Na<sup>+</sup> (+1) 與 CO<sub>3</sub><sup>2-</sup> (-2) 需 2 個 Na 才電中性：Na<sub>2</sub>CO<sub>3</sub>。' },
+            { tag:'易錯地雷', q:'「鋅」的正確元素符號為何？', o:['Zn','Z','Sn','Zi'], a:0, e:'鋅是 Zn（Sn 是錫，別把 Zn 漏寫成 Z）。' },
+            { tag:'週期表', q:'鹼金族（第 1 族）金屬元素形成離子時，通常帶多少電荷？', o:['+1','+2','-1','-2'], a:0, e:'口訣：鹼金族金屬帶 +1；鹼土族金屬帶 +2；鹵素非金屬帶 -1。' },
+            { tag:'週期表', q:'鹼土族（第 2 族）金屬形成離子時，通常帶多少電荷？', o:['+2','+1','+3','-2'], a:0, e:'鎂、鈣、鋇、鈹等鹼土族金屬皆帶 +2 價。' },
+            { tag:'週期表', q:'鹵素（第 17 族）非金屬形成離子時，通常帶多少電荷？', o:['-1','-2','+1','0'], a:0, e:'氟、氯、溴、碘等鹵素非金屬皆帶 -1 價。' },
+            { tag:'週期表', q:'常溫下唯一的「液態金屬」是哪一個？', o:['汞 (Hg)','溴 (Br)','銀 (Ag)','鉛 (Pb)'], a:0, e:'汞 (Hg) 是唯一常溫液態金屬；溴 (Br) 是唯一常溫液態非金屬。' },
+            { tag:'週期表', q:'常溫下唯一的「液態非金屬」是哪一個？', o:['溴 (Br)','氯 (Cl)','碘 (I)','汞 (Hg)'], a:0, e:'溴 (Br) 在常溫下為暗紅棕色液體。' },
+            { tag:'週期表', q:'空氣中含量最多的「惰性氣體」是？', o:['氬 (Ar)','氦 (He)','氖 (Ne)','氮 (N)'], a:0, e:'氮氣非惰性氣體；惰性氣體中以氬氣 (Ar) 佔空氣約 0.9% 最多。' },
+            { tag:'週期表', q:'導電與導熱性「最好」的金屬是？', o:['銀 (Ag)','銅 (Cu)','金 (Au)','鋁 (Al)'], a:0, e:'銀 (Ag) 導電導熱第一，銅 (Cu) 第二。' },
+            { tag:'週期表', q:'地殼中含量最多的「金屬」元素是？', o:['鋁 (Al)','鐵 (Fe)','矽 (Si)','鈣 (Ca)'], a:0, e:'地殼元素前四名：氧、矽、鋁、鐵，鋁是含量最多的金屬。' },
+            { tag:'週期表', q:'熔點最高、常用作白熾燈泡燈絲的金屬是？', o:['鎢 (W)','鐵 (Fe)','銅 (Cu)','金 (Au)'], a:0, e:'鎢 (W) 熔點高達 3422°C，適合做燈絲。' },
+            { tag:'離子價數', q:'國中常見的「原子團根」中，唯一帶正電的是？', o:['銨根 NH<sub>4</sub><sup>+</sup>','氫氧根 OH<sup>-</sup>','硝酸根 NO<sub>3</sub><sup>-</sup>','碳酸根 CO<sub>3</sub><sup>2-</sup>'], a:0, e:'銨根 NH<sub>4</sub><sup>+</sup> 帶 +1 價，其餘常見原子團皆帶負電。' },
+            { tag:'離子價數', q:'「亞鐵離子」與「鐵離子」的電荷分別是？', o:['Fe<sup>2+</sup>、Fe<sup>3+</sup>','Fe<sup>+</sup>、Fe<sup>2+</sup>','Fe<sup>3+</sup>、Fe<sup>2+</sup>','Fe<sup>2+</sup>、Fe<sup>4+</sup>'], a:0, e:'價數較低者稱「亞」，故亞鐵為 Fe<sup>2+</sup>，鐵離子為 Fe<sup>3+</sup>。' },
+            { tag:'離子價數', q:'「硫酸根 SO<sub>4</sub><sup>2-</sup>」與「碳酸根 CO<sub>3</sub><sup>2-</sup>」都帶多少電荷？', o:['-2','-1','-3','+2'], a:0, e:'硫酸根、亞硫酸根、碳酸根、鉻酸根、二鉻酸根皆為 -2 價。' },
+            { tag:'離子價數', q:'「磷酸根 PO<sub>4</sub><sup>3-</sup>」與「硼酸根 BO<sub>3</sub><sup>3-</sup>」帶多少電荷？', o:['-3','-2','-1','+3'], a:0, e:'磷酸根與硼酸根都是帶 -3 價的原子團根。' },
+            { tag:'離子價數', q:'「醋酸根」的正確離子式為何？', o:['CH<sub>3</sub>COO<sup>-</sup>','HCO<sub>3</sub><sup>-</sup>','NO<sub>3</sub><sup>-</sup>','OH<sup>-</sup>'], a:0, e:'醋酸根為 CH<sub>3</sub>COO<sup>-</sup>，帶 -1 價。' },
+            { tag:'常見化學式', q:'檢驗水分（乾燥藍、吸水粉紅）的「氯化亞鈷」化學式？', o:['CoCl<sub>2</sub>','CuCl<sub>2</sub>','CaCl<sub>2</sub>','CoCl<sub>3</sub>'], a:0, e:'亞鈷為 Co<sup>2+</sup>，搭配 2 個 Cl<sup>-</sup> 為 CoCl<sub>2</sub>。' },
+            { tag:'常見化學式', q:'雙氧水是「過氧化氫」的水溶液，其化學式為何？', o:['H<sub>2</sub>O<sub>2</sub>','H<sub>2</sub>O','HO<sub>2</sub>','H<sub>2</sub>SO<sub>4</sub>'], a:0, e:'過氧化氫為 H<sub>2</sub>O<sub>2</sub>。' },
+            { tag:'常見化學式', q:'「葡萄糖」的正確化學式為何？', o:['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>','C<sub>2</sub>H<sub>5</sub>OH','CH<sub>3</sub>COOH','CH<sub>4</sub>'], a:0, e:'葡萄糖是 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>。' },
+            { tag:'常見化學式', q:'「乙醇（酒精）」的示性式為何？', o:['C<sub>2</sub>H<sub>5</sub>OH','CH<sub>3</sub>COOH','NaOH','CH<sub>4</sub>'], a:0, e:'乙醇為 C<sub>2</sub>H<sub>5</sub>OH，雖有 OH 但屬於有機物而非鹼類。' },
+            { tag:'常見化學式', q:'「小蘇打（碳酸氫鈉）」的化學式為何？', o:['NaHCO<sub>3</sub>','Na<sub>2</sub>CO<sub>3</sub>','NaOH','CaCO<sub>3</sub>'], a:0, e:'碳酸氫根為 HCO<sub>3</sub><sup>-</sup>，與 Na<sup>+</sup> 結合為 NaHCO<sub>3</sub>。' },
+            { tag:'常見化學式', q:'大理石與貝殼的主要成分「碳酸鈣」化學式為？', o:['CaCO<sub>3</sub>','CaSO<sub>4</sub>','CaCl<sub>2</sub>','Ca(OH)<sub>2</sub>'], a:0, e:'Ca<sup>2+</sup> 與 CO<sub>3</sub><sup>2-</sup> 以 1：1 結合為 CaCO<sub>3</sub>。' },
+            { tag:'常見化學式', q:'「二氧化錳」常用作雙氧水製氧催化劑，其化學式為？', o:['MnO<sub>2</sub>','MgO','MnO','MgO<sub>2</sub>'], a:0, e:'Mn<sup>4+</sup> 與 O<sup>2-</sup> 結合約分為 MnO<sub>2</sub>。' },
+            { tag:'常見化學式', q:'「硫酸銅」無水呈白色、含水呈藍色，其化學式為？', o:['CuSO<sub>4</sub>','Cu<sub>2</sub>SO<sub>4</sub>','CuSO<sub>3</sub>','CaSO<sub>4</sub>'], a:0, e:'Cu<sup>2+</sup> 與 SO<sub>4</sub><sup>2-</sup> 以 1：1 結合為 CuSO<sub>4</sub>。' },
+            { tag:'元素活性', q:'國中必背活性表前五名「鉀鈉鈣鎂鋁」的符號順序是？', o:['K > Na > Ca > Mg > Al','Na > K > Ca > Mg > Al','K > Ca > Na > Mg > Al','K > Na > Mg > Ca > Al'], a:0, e:'鉀(K) > 鈉(Na) > 鈣(Ca) > 鎂(Mg) > 鋁(Al)。' },
+            { tag:'元素活性', q:'比較 鎂 (Mg)、鐵 (Fe)、銅 (Cu) 的活性大小？', o:['Mg > Fe > Cu','Fe > Mg > Cu','Cu > Fe > Mg','Mg > Cu > Fe'], a:0, e:'鉀鈉鈣鎂鋁 > 碳鋅鉻鐵鈷 > 鎳錫鉛氫 > 銅汞銀鉑金。' },
+            { tag:'元素活性', q:'將「碳粉 (C)」與「氧化銅 (CuO)」一起加熱，會發生什麼事？', o:['碳搶走氧，還原出銅','不會發生反應','銅搶走碳的氧','產生氫氣'], a:0, e:'碳活性大於銅，碳會把氧化銅中的氧搶走（碳氧化、氧化銅還原）。' },
+            { tag:'元素活性', q:'將「銅粉 (Cu)」與「氧化鐵 (Fe<sub>2</sub>O<sub>3</sub>)」一起加熱，結果為何？', o:['不會發生反應','銅把鐵還原出來','產生氧氣','銅被氧化成氧化銅'], a:0, e:'銅活性小於鐵，搶不贏鐵的氧，故無反應。' },
+            { tag:'元素活性', q:'下列哪一種金屬活性最小、最不容易氧化？', o:['金 (Au)','銀 (Ag)','銅 (Cu)','鐵 (Fe)'], a:0, e:'口訣最後四個：銅汞銀鉑金，金 (Au) 排最後活性最小。' }
+        ];
+
+        let qList = [], qIdx = 0, qScore = 0, qStreak = 0, qDone = false, wrongLog = [];
+
+        function startQuiz() {
+            qList = [...quizBank].sort(() => Math.random() - 0.5).slice(0, 10);
+            qIdx = 0; qScore = 0; qStreak = 0; wrongLog = [];
+            document.getElementById('q-body').classList.remove('hidden');
+            document.getElementById('q-result').classList.add('hidden');
+            updateStreak();
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            qDone = false;
+            const q = qList[qIdx];
+            document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / 10 題`;
+            document.getElementById('q-progress-bar').style.width = `${(qIdx + 1) * 10}%`;
+            document.getElementById('q-tag').textContent = q.tag;
+            document.getElementById('q-text').innerHTML = q.q;
+
+            const opts = q.o.map((t, i) => ({ t, ok: i === q.a })).sort(() => Math.random() - 0.5);
+            const box = document.getElementById('q-opts');
+            box.innerHTML = '';
+            ['A','B','C','D'].forEach((L, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt';
+                btn.dataset.ok = opts[i].ok;
+                btn.innerHTML = `<span class="opt-letter">${L}</span><span>${opts[i].t}</span>`;
+                btn.onclick = () => pickOpt(btn, opts[i].ok, q);
+                box.appendChild(btn);
+            });
+
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+        }
+
+        function pickOpt(btn, ok, q) {
+            if (qDone) return;
+            qDone = true;
+            document.querySelectorAll('.quiz-opt').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.ok === 'true') b.classList.add('correct');
+            });
+
+            const fb = document.getElementById('q-feedback');
+            fb.classList.remove('hidden');
+            if (ok) {
+                qScore += 10; qStreak++;
+                fb.style.background = 'var(--accent-green-soft)';
+                fb.style.color = 'var(--accent-green)';
+                fb.innerHTML = `✅ <b>答對了！</b><br><span style="color:var(--text-main);">${q.e}</span>`;
+            } else {
+                qStreak = 0;
+                btn.classList.add('wrong');
+                wrongLog.push(q);
+                fb.style.background = 'var(--accent-rose-soft)';
+                fb.style.color = 'var(--accent-rose)';
+                fb.innerHTML = `❌ <b>答錯囉！正確答案已用綠色標示</b><br><span style="color:var(--text-main);">${q.e}</span>`;
+            }
+            updateStreak();
+            const nxt = document.getElementById('q-next-btn');
+            nxt.classList.remove('hidden');
+            nxt.textContent = qIdx === 9 ? '查看測驗成績 📊' : '下一題 ➡️';
+        }
+
+        function updateStreak() {
+            const el = document.getElementById('q-streak');
+            if (qStreak >= 2) { el.classList.remove('hidden'); el.textContent = `🔥 連對 ${qStreak}`; }
+            else el.classList.add('hidden');
+        }
+
+        function nextQuiz() {
+            qIdx++;
+            if (qIdx < 10) renderQuiz();
+            else showQuizResult();
+        }
+
+        function showQuizResult() {
+            document.getElementById('q-body').classList.add('hidden');
+            document.getElementById('q-result').classList.remove('hidden');
+            document.getElementById('q-res-score').textContent = qScore;
+
+            let em = '🏆', title = '滿分化學神人！', msg = '所有觀念完全掌握，段考穩穩拿高分！';
+            if (qScore < 100 && qScore >= 80) { em = '🌟'; title = '理化小達人！'; msg = '表現超棒！再把錯題看一眼就無敵了！'; }
+            else if (qScore < 80 && qScore >= 60) { em = '💪'; title = '及格過關！'; msg = '基礎不錯，多刷幾次「3D翻卡」分數馬上衝上去！'; }
+            else if (qScore < 60) { em = '📚'; title = '繼續加油！'; msg = '別灰心，先去「遮罩清單」和「組合機」練一下再來挑戰！'; }
+
+            document.getElementById('q-res-emoji').textContent = em;
+            document.getElementById('q-res-title').textContent = title;
+            document.getElementById('q-res-msg').textContent = msg;
+
+            const wBox = document.getElementById('q-wrong-review');
+            const wList = document.getElementById('q-wrong-list');
+            if (wrongLog.length > 0) {
+                wBox.classList.remove('hidden');
+                wList.innerHTML = wrongLog.map(w => `
+                    <div style="background:var(--bg-subtle); border-radius:10px; padding:10px; margin-bottom:8px; font-size:0.82rem;">
+                        <div style="font-weight:800; margin-bottom:4px;">${w.q}</div>
+                        <div style="color:var(--accent-green); font-weight:800;">正解：${w.o[w.a]}</div>
+                        <div style="color:var(--text-muted); margin-top:2px;">${w.e}</div>
+                    </div>
+                `).join('');
+            } else {
+                wBox.classList.add('hidden');
+            }
+        }
+
+        /* ==========================================
+           7. 初始化
+        ========================================== */
+        window.onload = function() {
+            renderPTCards();
+            renderPTFullGrid();
+            renderBuilderButtons();
+            updateBuilder();
+            renderFList();
+            renderReactList();
+            initPK();
+            startQuiz();
+        };
+    </script>
+</body>
+</html>
