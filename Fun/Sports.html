@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>運動賽事即時通 (NBA · MLB · F1)</title>
-  <!-- App 化與桌面捷徑設定 -->
-<link rel="manifest" href="./sports-manifest.json">
-<meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="賽事即時通">
-<link rel="icon" type="image/png" sizes="192x192" href="./sports-icon.png">
-<link rel="apple-touch-icon" href="./sports-icon.png">
+  <!-- PWA 與 Chrome 類 App 桌面捷徑設定 -->
+  <link rel="manifest" href="./sports-manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="賽事即時通">
+  <link rel="icon" type="image/png" sizes="192x192" href="./sports-icon.png">
+  <link rel="apple-touch-icon" href="./sports-icon.png">
   <style>
     /* ==========================================================================
        1. 設計系統與主題變數 (CSS Variables)
@@ -99,7 +99,7 @@
     img { max-width: 100%; display: block; }
 
     /* ==========================================================================
-       2. 全域錯誤診斷條 (預設隱藏)
+       2. 全域錯誤診斷條
        ========================================================================== */
     .error-banner {
       display: none;
@@ -274,7 +274,7 @@
     .main-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 1rem 1rem 88px 1rem;
+      padding: 1rem 1rem 90px 1rem;
     }
 
     .sub-tabs {
@@ -669,7 +669,7 @@
     .team-switcher { display: flex; gap: 0.5rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
     .team-pill-btn {
       flex: 1;
-      min-width: 130px;
+      min-width: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -685,7 +685,7 @@
     .team-pill-btn img { width: 22px; height: 22px; object-fit: contain; }
     .team-pill-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
-    .boxscore-scroll {
+    .table-scroll {
       display: block;
       width: 100%;
       overflow-x: auto;
@@ -722,8 +722,8 @@
       background: var(--card-bg);
       z-index: 2;
       text-align: left;
-      min-width: 140px;
-      max-width: 185px;
+      min-width: 145px;
+      max-width: 195px;
       box-shadow: 2px 0 4px rgba(0, 0, 0, 0.08);
     }
     .boxscore-table thead th:first-child {
@@ -747,6 +747,14 @@
     .player-jersey { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
     .player-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
     .player-pos { font-size: 0.68rem; color: var(--text-muted); }
+    .starter-tag {
+      font-size: 0.62rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
     .pts-bold { font-weight: 900; color: var(--accent); }
     .dnp-box {
       margin-top: 10px;
@@ -793,7 +801,107 @@
     .compare-bar-home { background: var(--accent); }
 
     /* ==========================================================================
-       9. F1 專區：無遮擋獨立 HUD、賽道畫布、控制列、全車手排名塔與賽程
+       9. NBA / MLB 戰績表 (固定首欄、季後賽標示與圖例)
+       ========================================================================== */
+    .standings-scroll {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .standings-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .standings-table th,
+    .standings-table td {
+      padding: 0.56rem 0.62rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .standings-table thead th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+    .standings-table th:first-child,
+    .standings-table td:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--card-bg);
+      z-index: 2;
+      text-align: left;
+      min-width: 162px;
+      max-width: 215px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.08);
+    }
+    .standings-table thead th:first-child {
+      z-index: 3;
+      background: var(--surface-alt);
+    }
+    .standings-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .standings-team-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .standings-rank {
+      width: 20px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .standings-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .standings-name {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-playoff td:first-child { border-left: 4px solid #16a34a; }
+    .rank-playin td:first-child { border-left: 4px solid #f59e0b; }
+    .rank-leader td:first-child { border-left: 4px solid var(--accent); }
+    .rank-normal td:first-child { border-left: 4px solid transparent; }
+    .leader-pill {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .text-win { color: #16a34a; font-weight: 800; }
+    .text-loss { color: #ef4444; font-weight: 800; }
+    .standings-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.38rem; }
+    .legend-bar { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+    /* ==========================================================================
+       10. F1 專區：無遮擋獨立 HUD、賽道畫布、控制列、全車手排名塔與賽程
        ========================================================================== */
     .f1-hud-bar {
       display: flex;
@@ -852,7 +960,7 @@
       overflow: hidden;
     }
     @media (min-width: 768px) {
-      .f1-canvas-wrap { height: 420px; }
+      .f1-canvas-wrap { height: 400px; }
     }
     .f1-canvas-wrap canvas {
       width: 100%;
@@ -995,16 +1103,16 @@
   </style>
 </head>
 <body>
-  <!-- 全域錯誤診斷條 (預設隱藏) -->
-  <div id="globalErrorBanner" class="error-banner" role="alert">
-    <span id="globalErrorText">系統發生未預期的錯誤</span>
+  <!-- 全域錯誤診斷條 -->
+  <div id="errorBanner" class="error-banner" role="alert">
+    <span id="errorBannerText">系統發生未預期的錯誤</span>
     <div class="error-banner-actions">
-      <button class="error-banner-btn" id="globalErrorRetry" type="button">重試</button>
-      <button class="error-banner-btn" id="globalErrorClose" type="button">關閉</button>
+      <button class="error-banner-btn" id="errorBannerRetry" type="button">重試</button>
+      <button class="error-banner-btn" id="errorBannerClose" type="button">關閉</button>
     </div>
   </div>
 
-  <!-- 應用程式主根節點 (集中事件委派) -->
+  <!-- 應用程式主外殼 (靜態直出，確保永不空白) -->
   <div id="app">
     <header class="app-header">
       <div class="header-inner">
@@ -1022,14 +1130,14 @@
             <span id="autoRefreshLabel">自動更新: 關</span>
           </button>
 
-          <button class="ctrl-btn" type="button" data-action="manual-refresh" id="refreshBtn" title="立即重新整理">
+          <button class="ctrl-btn" type="button" data-action="manual-refresh" id="refreshBtn" title="清除快取並重新整理">
             <span id="refreshIcon">🔄</span>
             <span>更新</span>
           </button>
 
           <div class="font-switcher" role="group" aria-label="字體大小">
             <button type="button" data-action="set-font" data-font="small">小</button>
-            <button type="button" data-action="set-font" data-font="medium">中</button>
+            <button type="button" data-action="set-font" data-font="medium" class="active">中</button>
             <button type="button" data-action="set-font" data-font="large">大</button>
           </div>
 
@@ -1056,9 +1164,13 @@
     </nav>
 
     <main class="main-container">
-      <div class="sub-tabs" id="subTabsContainer"></div>
+      <div class="sub-tabs" id="subTabsContainer">
+        <button class="sub-tab-btn active" type="button" data-action="switch-subtab" data-subtab="schedule">📅 賽事比分</button>
+        <button class="sub-tab-btn" type="button" data-action="switch-subtab" data-subtab="standings">🏆 戰績表</button>
+        <button class="sub-tab-btn" type="button" data-action="switch-subtab" data-subtab="news">📰 最新新聞</button>
+      </div>
 
-      <div class="date-bar" id="dateBar" style="display: none;">
+      <div class="date-bar" id="dateBar">
         <div class="quick-dates">
           <button class="date-pill" type="button" data-action="quick-date" data-offset="-1">昨天</button>
           <button class="date-pill active" type="button" data-action="quick-date" data-offset="0">今天</button>
@@ -1070,11 +1182,17 @@
         </div>
       </div>
 
-      <div id="contentArea"></div>
+      <div id="contentArea">
+        <div class="state-box">
+          <div class="modal-spinner"></div>
+          <div class="state-title">正在載入最新賽事資訊...</div>
+          <div class="state-desc">正在連線取得台灣時間即時賽程與戰績資料</div>
+        </div>
+      </div>
     </main>
   </div>
 
-  <!-- 比賽詳情彈窗 (獨立事件委派) -->
+  <!-- 比賽詳情彈窗 -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -1090,11 +1208,11 @@
       "use strict";
 
       /* ========================================================================
-         1. 全域錯誤診斷條
+         1. 全域錯誤處理與安全 Storage 包裝
          ======================================================================== */
       function showErrorBanner(msg) {
-        const banner = document.getElementById("globalErrorBanner");
-        const text = document.getElementById("globalErrorText");
+        const banner = document.getElementById("errorBanner");
+        const text = document.getElementById("errorBannerText");
         if (banner && text) {
           text.textContent = `診斷提示：${msg}`;
           banner.classList.add("visible");
@@ -1111,8 +1229,17 @@
         showErrorBanner(e.reason?.message || "非同步請求異常");
       });
 
+      const safeStorage = {
+        get(key, fallback) {
+          try { return window.localStorage.getItem(key) || fallback; } catch { return fallback; }
+        },
+        set(key, val) {
+          try { window.localStorage.setItem(key, val); } catch { /* ignore in sandbox */ }
+        }
+      };
+
       /* ========================================================================
-         2. 球隊繁體中文譯名與 F1 車隊色碼
+         2. 球隊繁體中文譯名、分區譯名與 F1 車隊色碼
          ======================================================================== */
       const NBA_TEAMS_ZH = {
         ATL: "亞特蘭大老鷹", BOS: "波士頓塞爾提克", BKN: "布魯克林籃網", CHA: "夏洛特黃蜂",
@@ -1138,6 +1265,17 @@
         WAS: "華盛頓國民"
       };
 
+      const MLB_DIVISION_ZH = {
+        "American League East": "美聯東區",
+        "American League Central": "美聯中區",
+        "American League West": "美聯西區",
+        "National League East": "國聯東區",
+        "National League Central": "國聯中區",
+        "National League West": "國聯西區",
+        "American League": "美國聯盟 (AL)",
+        "National League": "國家聯盟 (NL)"
+      };
+
       const F1_TEAM_COLORS = {
         red_bull: "#3671C6", ferrari: "#E80020", mercedes: "#27F4D2", mclaren: "#FF8000",
         aston_martin: "#229971", alpine: "#FF87BC", williams: "#64C4FF", rb: "#6692FF",
@@ -1146,109 +1284,108 @@
 
       const SUB_TABS_CONFIG = {
         nba: [
-          { id: "schedule", label: "🏀 賽事列表" },
+          { id: "schedule", label: "📅 賽事比分" },
+          { id: "standings", label: "🏆 戰績表" },
           { id: "news", label: "📰 最新新聞" }
         ],
         mlb: [
-          { id: "schedule", label: "⚾ 賽事列表" },
+          { id: "schedule", label: "📅 賽事比分" },
+          { id: "standings", label: "🏆 戰績表" },
           { id: "news", label: "📰 最新新聞" }
         ],
         f1: [
-          { id: "replay", label: "🏁 正賽回放動畫" },
-          { id: "schedule", label: "🏆 賽果與賽程" },
-          { id: "standings", label: "📊 積分榜" },
+          { id: "replay", label: "🏁 正賽回放動畫與單圈" },
+          { id: "overview", label: "📊 賽季總覽與積分" },
           { id: "news", label: "📰 F1 新聞" }
         ]
       };
 
       /* ========================================================================
-         3. 純數值台灣時間 (UTC+8) 與安全工具函式
+         3. 純數值台灣時間 (UTC+8) 與通用工具函式
          ======================================================================== */
-      const TW_OFFSET_MS = 8 * 3600000;
+      const TW_OFFSET_MS = 8 * 60 * 60 * 1000;
+      const DAY_MS = 24 * 60 * 60 * 1000;
 
       function pad2(n) {
         return String(n).padStart(2, "0");
       }
 
-      function escapeHtml(str) {
-        return String(str ?? "")
+      function escapeHtml(val) {
+        return String(val ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
-      function getTaipeiDateFromMs(ms) {
-        const d = new Date(ms + TW_OFFSET_MS);
+      function getTaipeiDateString(offsetDays = 0) {
+        const d = new Date(Date.now() + TW_OFFSET_MS + offsetDays * DAY_MS);
         return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
       }
 
       function addDaysToDateString(dateStr, offsetDays) {
-        const parts = dateStr.split("-").map(Number);
-        const utc = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + offsetDays));
-        return `${utc.getUTCFullYear()}-${pad2(utc.getUTCMonth() + 1)}-${pad2(utc.getUTCDate())}`;
-      }
-
-      function getTaipeiDateString(offsetDays = 0) {
-        const todayStr = getTaipeiDateFromMs(Date.now());
-        return offsetDays === 0 ? todayStr : addDaysToDateString(todayStr, offsetDays);
-      }
-
-      function getEventTaipeiDateString(isoStr) {
-        if (!isoStr) return "";
-        const ms = Date.parse(isoStr);
-        return isNaN(ms) ? "" : getTaipeiDateFromMs(ms);
+        const parts = String(dateStr || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return getTaipeiDateString(offsetDays);
+        const ms = Date.UTC(parts[0], parts[1] - 1, parts[2]) + offsetDays * DAY_MS;
+        const d = new Date(ms);
+        return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
       }
 
       function formatShortMD(dateStr) {
-        const p = dateStr.split("-");
-        return p.length === 3 ? `${p[1]}/${p[2]}` : dateStr;
+        const p = String(dateStr || "").split("-");
+        return p.length === 3 ? `${Number(p[1])}/${Number(p[2])}` : dateStr;
+      }
+
+      function getEventTaipeiDateString(isoStr) {
+        const ms = Date.parse(isoStr || "");
+        if (isNaN(ms)) return "";
+        const d = new Date(ms + TW_OFFSET_MS);
+        return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
       }
 
       function formatTaipeiMDHM(isoStr) {
-        if (!isoStr) return "時間未定";
-        const ms = Date.parse(isoStr);
-        if (isNaN(ms)) return isoStr;
+        const ms = Date.parse(isoStr || "");
+        if (isNaN(ms)) return "--";
         const d = new Date(ms + TW_OFFSET_MS);
         return `${pad2(d.getUTCMonth() + 1)}/${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
       }
 
       function formatTaipeiFull(isoStr) {
-        if (!isoStr) return "時間未定";
-        const ms = Date.parse(isoStr);
-        if (isNaN(ms)) return isoStr;
+        const ms = Date.parse(isoStr || "");
+        if (isNaN(ms)) return "--";
         const d = new Date(ms + TW_OFFSET_MS);
-        const wk = ["日", "一", "二", "三", "四", "五", "六"][d.getUTCDay()];
-        return `${d.getUTCFullYear()}/${pad2(d.getUTCMonth() + 1)}/${pad2(d.getUTCDate())} (${wk}) ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+        return `${d.getUTCFullYear()}/${pad2(d.getUTCMonth() + 1)}/${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+      }
+
+      function formatUtcMDHM(isoStr) {
+        const ms = Date.parse(isoStr || "");
+        if (isNaN(ms)) return "--";
+        const d = new Date(ms);
+        return `${pad2(d.getUTCMonth() + 1)}/${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
       }
 
       function formatEasternMDHM(isoStr) {
-        if (!isoStr) return "";
+        const ms = Date.parse(isoStr || "");
+        if (isNaN(ms)) return "";
         try {
-          return new Intl.DateTimeFormat("zh-TW", {
+          const fmt = new Intl.DateTimeFormat("en-US", {
             timeZone: "America/New_York",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          }).format(new Date(isoStr));
+            month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
+          });
+          const parts = {};
+          fmt.formatToParts(new Date(ms)).forEach(p => { parts[p.type] = p.value; });
+          const hr = parts.hour === "24" ? "00" : parts.hour;
+          return `${parts.month}/${parts.day} ${hr}:${parts.minute}`;
         } catch {
           return "";
         }
       }
 
-      function formatUtcMDHM(isoStr) {
-        if (!isoStr) return "";
-        const ms = Date.parse(isoStr);
-        if (isNaN(ms)) return "";
-        const d = new Date(ms);
-        return `${pad2(d.getUTCMonth() + 1)}/${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
-      }
-
-      function getTeamNameZh(sport, abbr, fallback) {
+      function getTeamNameZh(sport, abbr, fallbackName) {
         const map = sport === "nba" ? NBA_TEAMS_ZH : MLB_TEAMS_ZH;
-        return map[abbr] || fallback || abbr || "待定球隊";
+        const key = String(abbr || "").toUpperCase();
+        return map[key] || fallbackName || abbr || "球隊";
       }
 
       function updateLastUpdated() {
@@ -1258,20 +1395,23 @@
         el.textContent = `最後更新：${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())} (台灣時間)`;
       }
 
-      async function fetchWithTimeout(url, ms = 8000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), ms);
+      async function fetchWithTimeout(url, timeoutMs = 8000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
-          const res = await fetch(url, { signal: controller.signal });
+          const res = await fetch(url, { signal: ctrl.signal });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return await res.json();
+        } catch (err) {
+          if (err && err.name === "AbortError") throw new Error("連線逾時");
+          throw err;
         } finally {
           clearTimeout(timer);
         }
       }
 
       /* ========================================================================
-         4. 應用程式狀態
+         4. 應用程式全域狀態
          ======================================================================== */
       const state = {
         sport: "nba",
@@ -1280,7 +1420,10 @@
         autoRefresh: false,
         autoRefreshTimer: null,
         countdownTimer: null,
+        nbaStandingsConf: "east",
+        mlbStandingsLeague: "AL",
         f1StandingsMode: "drivers",
+        standingsCache: { nba: null, mlb: null },
         eventsCache: new Map()
       };
 
@@ -1398,12 +1541,12 @@
               <div class="state-icon">${sport === "mlb" ? "⚾" : "🏀"}</div>
               <div class="state-title">台灣時間 ${displayDate} 無 ${sport.toUpperCase()} 賽程</div>
               <div class="state-desc">
-                ${sport === "mlb" ? "今日可能處於休賽季或休兵日，您可切換前後一天或先瀏覽最新新聞。" : "今日沒有安排比賽，您可切換前後一天或查看最新新聞。"}
+                ${sport === "mlb" ? "今日可能處於休賽季或休兵日，您可切換前後一天、檢視戰績表或最新新聞。" : "今日沒有安排比賽，您可切換前後一天、檢視戰績表或最新新聞。"}
               </div>
               <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem;">
                 <button class="date-pill" type="button" data-action="shift-date" data-offset="-1">⬅ 查看前一天</button>
                 <button class="date-pill" type="button" data-action="shift-date" data-offset="1">查看後一天 ➡</button>
-                <button class="primary-btn" type="button" data-action="switch-subtab" data-subtab="news">📰 最新 ${sport.toUpperCase()} 新聞</button>
+                <button class="primary-btn" type="button" data-action="switch-subtab" data-subtab="standings">🏆 查看戰績表</button>
               </div>
             </div>`;
           return;
@@ -1541,7 +1684,7 @@
           : `https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary?event=${safeId}`;
 
         try {
-          const data = await fetchWithTimeout(url, 8000);
+          const data = await fetchWithTimeout(url, 10000);
           if (modalState.eventId !== String(eventId)) return;
           modalState.data = data;
           renderModalContent();
@@ -1695,6 +1838,7 @@
                       ${jersey ? `<span class="player-jersey">${escapeHtml(jersey)}</span>` : ""}
                       <span class="player-name">${escapeHtml(name)}</span>
                       ${pos ? `<span class="player-pos">${escapeHtml(pos)}</span>` : ""}
+                      ${a?.starter ? `<span class="starter-tag">先發</span>` : ""}
                     </div>
                   </td>
                   ${cols}
@@ -1720,7 +1864,7 @@
               : "";
 
             html += `
-              <div class="boxscore-scroll">
+              <div class="table-scroll">
                 <table class="boxscore-table">
                   <thead><tr><th>球員</th>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
                   <tbody>${bodyRows}${totalRow}</tbody>
@@ -1757,7 +1901,7 @@
 
           html += `
             <div class="mlb-group-title">${typeLabel}</div>
-            <div class="boxscore-scroll">
+            <div class="table-scroll">
               <table class="boxscore-table">
                 <thead><tr><th>球員</th>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
                 <tbody>${rows}${totalRow}</tbody>
@@ -1861,7 +2005,7 @@
                 <button class="modal-tab-btn ${activeTab === "boxscore" ? "active" : ""}" type="button" data-modal-action="switch-tab" data-tab="boxscore">📋 Box Score 球員數據</button>
                 <button class="modal-tab-btn ${activeTab === "teamstats" ? "active" : ""}" type="button" data-modal-action="switch-tab" data-tab="teamstats">📊 團隊數據比較</button>
               </div>
-              <a class="espn-ext-btn" href="${espnUrl}" target="_blank" rel="noopener noreferrer">ESPN 官網完整頁面 ↗</a>
+              <a class="espn-ext-btn" href="${espnUrl}" target="_blank" rel="noopener noreferrer">ESPN 官網 ↗</a>
             </div>`;
 
           html += activeTab === "boxscore"
@@ -1882,7 +2026,316 @@
       }
 
       /* ========================================================================
-         8. 新聞抓取 (NBA / MLB / F1)
+         8. NBA & MLB 戰績表 (Standings + 快取 + 休賽季自動降級)
+         ======================================================================== */
+      function getEntryStat(stats, keys, fallback = "-") {
+        if (!Array.isArray(stats)) return fallback;
+        for (const k of keys) {
+          const kl = String(k).toLowerCase();
+          const found = stats.find(s =>
+            String(s?.name || "").toLowerCase() === kl ||
+            String(s?.abbreviation || "").toLowerCase() === kl ||
+            String(s?.shortDisplayName || "").toLowerCase() === kl
+          );
+          if (found) {
+            if (found.displayValue !== undefined && found.displayValue !== "") return String(found.displayValue);
+            if (found.value !== undefined && found.value !== null) return String(found.value);
+          }
+        }
+        return fallback;
+      }
+
+      function getEntryStatNum(stats, keys, fallback = 0) {
+        if (!Array.isArray(stats)) return fallback;
+        for (const k of keys) {
+          const kl = String(k).toLowerCase();
+          const found = stats.find(s =>
+            String(s?.name || "").toLowerCase() === kl ||
+            String(s?.abbreviation || "").toLowerCase() === kl
+          );
+          if (found && found.value !== undefined && found.value !== null && !isNaN(Number(found.value))) {
+            return Number(found.value);
+          }
+        }
+        return fallback;
+      }
+
+      function formatStreakCell(strk) {
+        const s = String(strk || "-").trim();
+        if (/^W\d+/i.test(s)) return `<span class="text-win">${escapeHtml(s.toUpperCase())}</span>`;
+        if (/^L\d+/i.test(s)) return `<span class="text-loss">${escapeHtml(s.toUpperCase())}</span>`;
+        return escapeHtml(s);
+      }
+
+      function formatDiffCell(diff) {
+        const s = String(diff || "-").trim();
+        const num = parseFloat(s);
+        if (!isNaN(num) && num > 0) return `<span class="text-win">${s.startsWith("+") ? escapeHtml(s) : "+" + escapeHtml(s)}</span>`;
+        if (!isNaN(num) && num < 0) return `<span class="text-loss">${escapeHtml(s)}</span>`;
+        return escapeHtml(s);
+      }
+
+      function sortStandingsEntries(entries) {
+        return [...(entries || [])].sort((a, b) => {
+          const seedA = getEntryStatNum(a?.stats, ["playoffSeed"], 999);
+          const seedB = getEntryStatNum(b?.stats, ["playoffSeed"], 999);
+          if (seedA !== seedB) return seedA - seedB;
+          const pctA = getEntryStatNum(a?.stats, ["winPercent"], -1);
+          const pctB = getEntryStatNum(b?.stats, ["winPercent"], -1);
+          if (pctA !== pctB) return pctB - pctA;
+          return getEntryStatNum(b?.stats, ["wins"], 0) - getEntryStatNum(a?.stats, ["wins"], 0);
+        });
+      }
+
+      function buildStandingsTableHtml(sport, entries, mode = "nba") {
+        const sorted = sortStandingsEntries(entries);
+        const rows = sorted.map((entry, idx) => {
+          const rank = idx + 1;
+          const team = entry?.team || {};
+          const abbr = team.abbreviation || "TBD";
+          const zh = getTeamNameZh(sport, abbr, team.shortDisplayName || team.displayName);
+          const logo = team.logos?.[0]?.href || team.logo || "";
+          const stats = entry?.stats || [];
+
+          const w = getEntryStat(stats, ["wins", "W"]);
+          const l = getEntryStat(stats, ["losses", "L"]);
+          const pct = getEntryStat(stats, ["winPercent", "PCT"]);
+          const gb = getEntryStat(stats, ["gamesBehind", "GB"]);
+          const l10 = getEntryStat(stats, ["Last Ten Games", "L10", "last10"]);
+          const strk = getEntryStat(stats, ["streak", "STRK"]);
+          const home = getEntryStat(stats, ["Home", "HOME", "homeRecord"]);
+          const away = getEntryStat(stats, ["Road", "AWAY", "awayRecord"]);
+          const diff = getEntryStat(stats, ["differential", "pointDifferential", "DIFF", "avgPointsDiff"]);
+
+          let rowCls = "rank-normal";
+          let leaderTag = "";
+          if (mode === "nba") {
+            if (rank <= 6) rowCls = "rank-playoff";
+            else if (rank <= 10) rowCls = "rank-playin";
+          } else if (mode === "mlb" && rank === 1) {
+            rowCls = "rank-leader";
+            leaderTag = `<span class="leader-pill">領先</span>`;
+          }
+
+          return `
+            <tr class="${rowCls}">
+              <td>
+                <div class="standings-team-cell">
+                  <span class="standings-rank">${rank}</span>
+                  ${logo ? `<img class="standings-logo" src="${escapeHtml(logo)}" alt="${escapeHtml(zh)}" loading="lazy" />` : ""}
+                  <span class="standings-name">${escapeHtml(zh)}</span>
+                  ${leaderTag}
+                </div>
+              </td>
+              <td><strong>${escapeHtml(w)}</strong></td>
+              <td>${escapeHtml(l)}</td>
+              <td>${escapeHtml(pct)}</td>
+              <td>${escapeHtml(gb)}</td>
+              <td>${escapeHtml(l10)}</td>
+              <td>${formatStreakCell(strk)}</td>
+              <td>${escapeHtml(home)}</td>
+              <td>${escapeHtml(away)}</td>
+              <td>${formatDiffCell(diff)}</td>
+            </tr>`;
+        }).join("");
+
+        return `
+          <div class="standings-scroll">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>名次 / 球隊</th>
+                  <th>W</th>
+                  <th>L</th>
+                  <th>PCT</th>
+                  <th>GB</th>
+                  <th>L10</th>
+                  <th>STRK</th>
+                  <th>HOME</th>
+                  <th>AWAY</th>
+                  <th>DIFF</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }
+
+      async function fetchNBAStandings(force = false) {
+        if (!force && state.standingsCache.nba) {
+          renderNBAStandings(state.standingsCache.nba);
+          return;
+        }
+        renderSkeleton(4);
+        const urls = [
+          "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+          "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+        ];
+        let data = null;
+        let lastErr = null;
+        for (const u of urls) {
+          try {
+            data = await fetchWithTimeout(u, 8000);
+            if (data?.children?.length) break;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        if (!data?.children?.length) {
+          renderErrorBox(`取得 NBA 戰績表失敗 (${lastErr?.message || "無資料"})`);
+          return;
+        }
+        state.standingsCache.nba = data;
+        updateLastUpdated();
+        renderNBAStandings(data);
+      }
+
+      function renderNBAStandings(data) {
+        const area = document.getElementById("contentArea");
+        if (!area) return;
+
+        const confMode = state.nbaStandingsConf;
+        const children = Array.isArray(data?.children) ? data.children : [];
+        const east = children.find(c => /east/i.test(c?.name || "") || /east/i.test(c?.abbreviation || "")) || children[0];
+        const west = children.find(c => /west/i.test(c?.name || "") || /west/i.test(c?.abbreviation || "")) || children[1];
+
+        const groups = [];
+        if (confMode === "east" && east) groups.push({ title: "🏀 東區聯盟 (Eastern Conference)", entries: east?.standings?.entries || [] });
+        else if (confMode === "west" && west) groups.push({ title: "🏀 西區聯盟 (Western Conference)", entries: west?.standings?.entries || [] });
+        else {
+          if (east) groups.push({ title: "🏀 東區聯盟 (Eastern Conference)", entries: east?.standings?.entries || [] });
+          if (west) groups.push({ title: "🏀 西區聯盟 (Western Conference)", entries: west?.standings?.entries || [] });
+        }
+
+        const switcher = `
+          <div class="team-switcher" style="margin-bottom:1rem;">
+            <button class="team-pill-btn ${confMode === "east" ? "active" : ""}" type="button" data-action="nba-standings-conf" data-conf="east">東區 (Eastern)</button>
+            <button class="team-pill-btn ${confMode === "west" ? "active" : ""}" type="button" data-action="nba-standings-conf" data-conf="west">西區 (Western)</button>
+            <button class="team-pill-btn ${confMode === "all" ? "active" : ""}" type="button" data-action="nba-standings-conf" data-conf="all">全部</button>
+          </div>`;
+
+        const cards = groups.map(g => `
+          <div class="data-card">
+            <div class="data-card-header">
+              <span>${g.title}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">共 ${g.entries.length} 隊</span>
+            </div>
+            ${buildStandingsTableHtml("nba", g.entries, "nba")}
+            <div class="standings-legend">
+              <span class="legend-item"><span class="legend-bar" style="background:#16a34a;"></span>第 1–6 名：季後賽直接晉級區</span>
+              <span class="legend-item"><span class="legend-bar" style="background:#f59e0b;"></span>第 7–10 名：附加賽 (Play-In) 區</span>
+            </div>
+          </div>`).join("");
+
+        area.innerHTML = switcher + (cards || `<div class="state-box"><div class="state-title">暫無 NBA 戰績資料</div></div>`);
+      }
+
+      function hasNonZeroMLBRecords(data) {
+        const leagues = Array.isArray(data?.children) ? data.children : [];
+        for (const lg of leagues) {
+          const divs = Array.isArray(lg?.children) && lg.children.length ? lg.children : [lg];
+          for (const d of divs) {
+            for (const e of (d?.standings?.entries || [])) {
+              const w = getEntryStatNum(e?.stats, ["wins"], 0);
+              const l = getEntryStatNum(e?.stats, ["losses"], 0);
+              if (w > 0 || l > 0) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      async function fetchMLBStandings(force = false) {
+        if (!force && state.standingsCache.mlb) {
+          renderMLBStandings(state.standingsCache.mlb);
+          return;
+        }
+        renderSkeleton(4);
+        const currentYr = new Date(Date.now() + TW_OFFSET_MS).getUTCFullYear();
+        let data = null;
+        let seasonLabel = "";
+
+        try {
+          const primary = await fetchWithTimeout("https://site.api.espn.com/apis/v2/sports/baseball/mlb/standings?level=3", 8000);
+          if (primary?.children?.length && hasNonZeroMLBRecords(primary)) {
+            data = primary;
+          } else {
+            for (const yr of [currentYr, currentYr - 1, currentYr - 2]) {
+              try {
+                const fb = await fetchWithTimeout(`https://site.api.espn.com/apis/v2/sports/baseball/mlb/standings?season=${yr}&level=3`, 8000);
+                if (fb?.children?.length && hasNonZeroMLBRecords(fb)) {
+                  data = fb;
+                  seasonLabel = `${yr} 賽季戰績`;
+                  break;
+                }
+              } catch { /* try previous season */ }
+            }
+            if (!data && primary?.children?.length) data = primary;
+          }
+        } catch (err) {
+          renderErrorBox(`取得 MLB 戰績表失敗 (${err.message})`);
+          return;
+        }
+
+        if (!data?.children?.length) {
+          renderErrorBox("目前無法取得 MLB 戰績表資料，請稍後再試。");
+          return;
+        }
+        const payload = { data, seasonLabel };
+        state.standingsCache.mlb = payload;
+        updateLastUpdated();
+        renderMLBStandings(payload);
+      }
+
+      function renderMLBStandings(payload) {
+        const area = document.getElementById("contentArea");
+        if (!area) return;
+
+        const { data, seasonLabel } = payload;
+        const lgMode = state.mlbStandingsLeague;
+        const leagues = Array.isArray(data?.children) ? data.children : [];
+        const al = leagues.find(c => /american/i.test(c?.name || "") || /^AL$/i.test(c?.abbreviation || "")) || leagues[0];
+        const nl = leagues.find(c => /national/i.test(c?.name || "") || /^NL$/i.test(c?.abbreviation || "")) || leagues[1];
+
+        const selectedLeagues = [];
+        if (lgMode === "AL" && al) selectedLeagues.push(al);
+        else if (lgMode === "NL" && nl) selectedLeagues.push(nl);
+        else {
+          if (al) selectedLeagues.push(al);
+          if (nl) selectedLeagues.push(nl);
+        }
+
+        const switcher = `
+          <div class="team-switcher" style="margin-bottom:1rem;">
+            <button class="team-pill-btn ${lgMode === "AL" ? "active" : ""}" type="button" data-action="mlb-standings-league" data-league="AL">美聯 (AL)</button>
+            <button class="team-pill-btn ${lgMode === "NL" ? "active" : ""}" type="button" data-action="mlb-standings-league" data-league="NL">國聯 (NL)</button>
+            <button class="team-pill-btn ${lgMode === "all" ? "active" : ""}" type="button" data-action="mlb-standings-league" data-league="all">全部</button>
+          </div>`;
+
+        let cardsHtml = "";
+        selectedLeagues.forEach(lg => {
+          const divs = Array.isArray(lg?.children) && lg.children.length ? lg.children : [lg];
+          divs.forEach(div => {
+            const entries = div?.standings?.entries || [];
+            if (!entries.length) return;
+            const rawName = div?.name || lg?.name || "MLB 分區";
+            const zhTitle = MLB_DIVISION_ZH[rawName] || rawName;
+            cardsHtml += `
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span>⚾ ${escapeHtml(zhTitle)}</span>
+                  <span style="font-size:0.75rem; color:var(--text-muted);">${seasonLabel ? escapeHtml(seasonLabel) : `共 ${entries.length} 隊`}</span>
+                </div>
+                ${buildStandingsTableHtml("mlb", entries, "mlb")}
+              </div>`;
+          });
+        });
+
+        area.innerHTML = switcher + (cardsHtml || `<div class="state-box"><div class="state-title">暫無 MLB 戰績資料</div></div>`);
+      }
+
+      /* ========================================================================
+         9. 新聞抓取 (NBA / MLB / F1)
          ======================================================================== */
       async function fetchNews(sport) {
         renderSkeleton(6);
@@ -1926,7 +2379,7 @@
       }
 
       /* ========================================================================
-         9. F1 賽果、賽程倒數與積分榜 (Jolpica API)
+         10. F1 賽季總覽與積分榜 (Jolpica API)
          ======================================================================== */
       function clearCountdown() {
         if (state.countdownTimer) {
@@ -1951,13 +2404,19 @@
         state.countdownTimer = setInterval(tick, 1000);
       }
 
-      async function fetchF1Schedule() {
+      async function fetchF1Overview() {
         clearCountdown();
         renderSkeleton(4);
+        const isDriver = state.f1StandingsMode === "drivers";
+        const standingsUrl = isDriver
+          ? "https://api.jolpi.ca/ergast/f1/current/driverStandings.json"
+          : "https://api.jolpi.ca/ergast/f1/current/constructorStandings.json";
+
         try {
-          const [seasonRes, lastRes] = await Promise.allSettled([
+          const [seasonRes, lastRes, stRes] = await Promise.allSettled([
             fetchWithTimeout("https://api.jolpi.ca/ergast/f1/current.json", 8000),
-            fetchWithTimeout("https://api.jolpi.ca/ergast/f1/current/last/results.json", 8000)
+            fetchWithTimeout("https://api.jolpi.ca/ergast/f1/current/last/results.json", 8000),
+            fetchWithTimeout(standingsUrl, 8000)
           ]);
           updateLastUpdated();
           const area = document.getElementById("contentArea");
@@ -2031,6 +2490,41 @@
               </details>`;
           }
 
+          // 車手 / 車隊積分榜
+          const stList = stRes.status === "fulfilled" ? stRes.value?.MRData?.StandingsTable?.StandingsLists?.[0] : null;
+          const stItems = isDriver ? stList?.DriverStandings : stList?.ConstructorStandings;
+          html += `
+            <div class="team-switcher" style="margin-bottom:0.75rem;">
+              <button class="team-pill-btn ${isDriver ? "active" : ""}" type="button" data-action="f1-standings-mode" data-mode="drivers">🏎️ 車手積分榜</button>
+              <button class="team-pill-btn ${!isDriver ? "active" : ""}" type="button" data-action="f1-standings-mode" data-mode="constructors">🏆 車隊積分榜</button>
+            </div>`;
+
+          if (stItems?.length) {
+            const stRows = stItems.map(item => {
+              if (isDriver) {
+                const c = item.Constructors?.[0];
+                const color = F1_TEAM_COLORS[c?.constructorId] || "#64748b";
+                return `<tr><td><strong>${escapeHtml(item.position)}</strong></td><td><strong>${escapeHtml(item.Driver?.givenName)} ${escapeHtml(item.Driver?.familyName)}</strong></td><td><span class="team-dot" style="background:${color};"></span>${escapeHtml(c?.name || "-")}</td><td>${escapeHtml(item.wins)}</td><td><strong style="color:var(--accent);">${escapeHtml(item.points)}</strong></td></tr>`;
+              }
+              const color = F1_TEAM_COLORS[item.Constructor?.constructorId] || "#64748b";
+              return `<tr><td><strong>${escapeHtml(item.position)}</strong></td><td><span class="team-dot" style="background:${color};"></span><strong>${escapeHtml(item.Constructor?.name)}</strong></td><td>${escapeHtml(item.Constructor?.nationality || "-")}</td><td>${escapeHtml(item.wins)}</td><td><strong style="color:var(--accent);">${escapeHtml(item.points)}</strong></td></tr>`;
+            }).join("");
+
+            html += `
+              <div class="data-card">
+                <div class="data-card-header">
+                  <span>${isDriver ? "🏎️ F1 年度車手積分榜" : "🏆 F1 年度車隊積分榜"}</span>
+                  <span style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(stList?.season || "")} 賽季 · 第 ${escapeHtml(stList?.round || "-")} 站後</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead><tr><th>名次</th><th>${isDriver ? "車手" : "車隊"}</th><th>${isDriver ? "所屬車隊" : "國籍"}</th><th>冠軍</th><th>積分</th></tr></thead>
+                    <tbody>${stRows}</tbody>
+                  </table>
+                </div>
+              </div>`;
+          }
+
           if (races.length) {
             const rows = races.map(r => {
               const iso = `${r.date}T${r.time || "12:00:00Z"}`;
@@ -2046,7 +2540,7 @@
                 </tr>`;
             }).join("");
             html += `
-              <details class="data-card" open>
+              <details class="data-card">
                 <summary class="collapse-summary">
                   <span>📅 本季完整賽程表 (共 ${races.length} 站)</span>
                   <span style="font-size:0.75rem; color:var(--text-muted);">點擊展開 / 收合 ▾</span>
@@ -2060,70 +2554,15 @@
               </details>`;
           }
 
-          area.innerHTML = html || `<div class="state-box"><div class="state-title">暫無 F1 賽程資料</div></div>`;
+          area.innerHTML = html || `<div class="state-box"><div class="state-title">暫無 F1 賽季資料</div></div>`;
           if (nextRace) startCountdown(`${nextRace.date}T${nextRace.time || "12:00:00Z"}`);
         } catch (err) {
-          renderErrorBox(`取得 F1 賽程失敗 (${err.message})`);
-        }
-      }
-
-      async function fetchF1Standings() {
-        renderSkeleton(4);
-        const isDriver = state.f1StandingsMode === "drivers";
-        const url = isDriver
-          ? "https://api.jolpi.ca/ergast/f1/current/driverStandings.json"
-          : "https://api.jolpi.ca/ergast/f1/current/constructorStandings.json";
-
-        try {
-          const data = await fetchWithTimeout(url, 8000);
-          updateLastUpdated();
-          const list = data?.MRData?.StandingsTable?.StandingsLists?.[0];
-          const items = isDriver ? list?.DriverStandings : list?.ConstructorStandings;
-          const area = document.getElementById("contentArea");
-          if (!area) return;
-
-          const switcher = `
-            <div class="team-switcher" style="margin-bottom:1rem;">
-              <button class="team-pill-btn ${isDriver ? "active" : ""}" type="button" data-action="f1-standings-mode" data-mode="drivers">🏎️ 車手積分榜</button>
-              <button class="team-pill-btn ${!isDriver ? "active" : ""}" type="button" data-action="f1-standings-mode" data-mode="constructors">🏆 車隊積分榜</button>
-            </div>`;
-
-          if (!items?.length) {
-            area.innerHTML = switcher + `<div class="state-box"><div class="state-title">暫無積分榜資料</div></div>`;
-            return;
-          }
-
-          const rows = items.map(item => {
-            if (isDriver) {
-              const c = item.Constructors?.[0];
-              const color = F1_TEAM_COLORS[c?.constructorId] || "#64748b";
-              return `<tr><td><strong>${escapeHtml(item.position)}</strong></td><td><strong>${escapeHtml(item.Driver?.givenName)} ${escapeHtml(item.Driver?.familyName)}</strong></td><td><span class="team-dot" style="background:${color};"></span>${escapeHtml(c?.name || "-")}</td><td>${escapeHtml(item.wins)}</td><td><strong style="color:var(--accent);">${escapeHtml(item.points)}</strong></td></tr>`;
-            }
-            const color = F1_TEAM_COLORS[item.Constructor?.constructorId] || "#64748b";
-            return `<tr><td><strong>${escapeHtml(item.position)}</strong></td><td><span class="team-dot" style="background:${color};"></span><strong>${escapeHtml(item.Constructor?.name)}</strong></td><td>${escapeHtml(item.Constructor?.nationality || "-")}</td><td>${escapeHtml(item.wins)}</td><td><strong style="color:var(--accent);">${escapeHtml(item.points)}</strong></td></tr>`;
-          }).join("");
-
-          area.innerHTML = `
-            ${switcher}
-            <div class="data-card">
-              <div class="data-card-header">
-                <span>${isDriver ? "🏎️ F1 年度車手積分榜" : "🏆 F1 年度車隊積分榜"}</span>
-                <span style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(list?.season || "")} 賽季 · 第 ${escapeHtml(list?.round || "-")} 站後</span>
-              </div>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead><tr><th>名次</th><th>${isDriver ? "車手" : "車隊"}</th><th>${isDriver ? "所屬車隊" : "國籍"}</th><th>冠軍</th><th>積分</th></tr></thead>
-                  <tbody>${rows}</tbody>
-                </table>
-              </div>
-            </div>`;
-        } catch (err) {
-          renderErrorBox(`取得 F1 積分榜失敗 (${err.message})`);
+          renderErrorBox(`取得 F1 賽季總覽失敗 (${err.message})`);
         }
       }
 
       /* ========================================================================
-         10. F1 正賽回放動畫 (Top 10 精簡賽道 + 全車手即時排名追蹤)
+         11. F1 正賽回放動畫 (Top 10 精簡賽道 + 全車手即時排名追蹤)
          ======================================================================== */
       function stopF1Replay() {
         f1Replay.isPlaying = false;
@@ -2442,7 +2881,7 @@
             <canvas id="f1TrackCanvas"></canvas>
           </div>
 
-          <!-- 控制列 -->
+          <!-- 播放控制列 -->
           <div class="f1-controls-bar">
             <input type="range" id="f1Scrubber" class="f1-scrubber" data-action="f1-scrub" min="0" max="${Math.ceil(f1Replay.totalDurationSec)}" value="0" step="1" />
             <div class="f1-controls-row">
@@ -2526,7 +2965,6 @@
         const W = rect.width, H = rect.height;
         ctx.clearRect(0, 0, W, H);
 
-        // 四周保留安全邊距，避免車手標籤被裁切
         const pad = 42;
         const scale = Math.max(40, Math.min(W - pad * 2, H - pad * 2));
         const cx = W / 2, cy = H / 2;
@@ -2548,7 +2986,6 @@
           trace(); ctx.strokeStyle = "#263042"; ctx.lineWidth = 12; ctx.stroke();
           trace(); ctx.strokeStyle = "rgba(255, 255, 255, 0.28)"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
 
-          // 起終點方格線
           const sf = toScreen(pts[0]);
           ctx.fillStyle = "#ffffff"; ctx.fillRect(sf.x - 5, sf.y - 5, 10, 10);
           ctx.fillStyle = "#e10600"; ctx.fillRect(sf.x - 5, sf.y - 5, 5, 5); ctx.fillRect(sf.x, sf.y, 5, 5);
@@ -2562,17 +2999,15 @@
 
         const leadLap = ranked.length ? Math.max(1, ranked[0].st.lap) : 1;
 
-        // 找出被追蹤車手（無論是否在十名內）
         const trackedItem = f1Replay.trackedDriver != null
           ? ranked.find(item => String(item.drv.number) === String(f1Replay.trackedDriver))
           : null;
 
-        // 預設只繪製前 10 名 (P1–P10)，並排除已單獨置頂的追蹤車手
         const normalTop10 = ranked
           .slice(0, 10)
           .filter(item => !trackedItem || String(item.drv.number) !== String(trackedItem.drv.number));
 
-        // 1. P10 -> P1 反向繪製一般前 10 名車手
+        // P10 -> P1 反向繪製前 10 名
         for (let i = normalTop10.length - 1; i >= 0; i--) {
           const { drv, st } = normalTop10[i];
           if (st.status === "DNF") continue;
@@ -2591,7 +3026,7 @@
           ctx.fillText(drv.acronym, lx, ly + 1);
         }
 
-        // 2. 最後繪製被追蹤車手於最上層（含脈動光暈與 P名次 縮寫 標籤）
+        // 置頂繪製被追蹤車手（含十名外車手）
         if (trackedItem && trackedItem.st.status !== "DNF") {
           const { drv, st, rank } = trackedItem;
           const pos = toScreen(getTrackPoint(st.progress));
@@ -2744,7 +3179,7 @@
       }
 
       /* ========================================================================
-         11. 視圖切換、個人化設定與集中事件委派
+         12. 視圖切換、個人化設定與集中事件委派
          ======================================================================== */
       function syncDateUI() {
         const picker = document.getElementById("datePicker");
@@ -2775,205 +3210,221 @@
         const tabs = SUB_TABS_CONFIG[state.sport];
         const cur = state.subTab[state.sport];
         container.innerHTML = tabs.map(t => `<button class="sub-tab-btn ${t.id === cur ? "active" : ""}" type="button" data-action="switch-subtab" data-subtab="${t.id}">${t.label}</button>`).join("");
-        dateBar.style.display = (state.sport !== "f1" && cur === "schedule") ? "flex" : "none";
+        dateBar.style.display = (state.sport === "nba" || state.sport === "mlb") && cur === "schedule" ? "flex" : "none";
       }
 
-      function loadCurrentView() {
+      function loadCurrentView(forceRefresh = false) {
         stopF1Replay();
         clearCountdown();
         const sub = state.subTab[state.sport];
         if (state.sport === "nba" || state.sport === "mlb") {
           if (sub === "schedule") fetchScoreboard(state.sport);
-          else fetchNews(state.sport);
+          else if (sub === "standings") {
+            if (state.sport === "nba") fetchNBAStandings(forceRefresh);
+            else fetchMLBStandings(forceRefresh);
+          } else fetchNews(state.sport);
         } else {
           if (sub === "replay") fetchF1Replay();
-          else if (sub === "schedule") fetchF1Schedule();
-          else if (sub === "standings") fetchF1Standings();
+          else if (sub === "overview") fetchF1Overview();
           else fetchNews("f1");
         }
       }
 
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
-        try { localStorage.setItem("sports_theme", theme); } catch {}
+        safeStorage.set("sports_theme", theme);
         const icon = document.getElementById("themeIcon");
         if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
       }
 
       function applyFont(size) {
         document.documentElement.setAttribute("data-font", size);
-        try { localStorage.setItem("sports_font", size); } catch {}
+        safeStorage.set("sports_font", size);
         document.querySelectorAll("[data-action='set-font']").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.font === size);
         });
       }
 
       function init() {
-        let savedTheme = "light", savedFont = "medium";
         try {
-          savedTheme = localStorage.getItem("sports_theme") || "light";
-          savedFont = localStorage.getItem("sports_font") || "medium";
-        } catch {}
-        applyTheme(savedTheme);
-        applyFont(savedFont);
+          applyTheme(safeStorage.get("sports_theme", "light"));
+          applyFont(safeStorage.get("sports_font", "medium"));
 
-        document.getElementById("globalErrorClose")?.addEventListener("click", () => {
-          document.getElementById("globalErrorBanner")?.classList.remove("visible");
-        });
-        document.getElementById("globalErrorRetry")?.addEventListener("click", () => {
-          document.getElementById("globalErrorBanner")?.classList.remove("visible");
-          loadCurrentView();
-        });
+          document.getElementById("errorBannerClose")?.addEventListener("click", () => {
+            document.getElementById("errorBanner")?.classList.remove("visible");
+          });
+          document.getElementById("errorBannerRetry")?.addEventListener("click", () => {
+            document.getElementById("errorBanner")?.classList.remove("visible");
+            loadCurrentView(true);
+          });
 
-        const appEl = document.getElementById("app");
+          const appEl = document.getElementById("app");
 
-        // 集中事件委派：click
-        appEl?.addEventListener("click", (e) => {
-          const target = e.target.closest("[data-action]");
-          if (!target) return;
-          const action = target.dataset.action;
+          // 集中事件委派：click
+          appEl?.addEventListener("click", (e) => {
+            const target = e.target.closest("[data-action]");
+            if (!target) return;
+            const action = target.dataset.action;
 
-          if (action === "switch-sport") {
-            state.sport = target.dataset.sport;
-            document.documentElement.setAttribute("data-sport", state.sport);
-            document.querySelectorAll("[data-action='switch-sport']").forEach(b => b.classList.toggle("active", b.dataset.sport === state.sport));
-            renderSubTabs();
-            loadCurrentView();
-          } else if (action === "switch-subtab") {
-            state.subTab[state.sport] = target.dataset.subtab;
-            renderSubTabs();
-            loadCurrentView();
-          } else if (action === "quick-date") {
-            state.selectedDate = getTaipeiDateString(Number(target.dataset.offset));
-            syncDateUI();
-            loadCurrentView();
-          } else if (action === "shift-date") {
-            state.selectedDate = addDaysToDateString(state.selectedDate, Number(target.dataset.offset));
-            syncDateUI();
-            loadCurrentView();
-          } else if (action === "manual-refresh" || action === "reload") {
-            const icon = document.getElementById("refreshIcon");
-            icon?.classList.add("spin");
-            loadCurrentView();
-            setTimeout(() => icon?.classList.remove("spin"), 700);
-          } else if (action === "toggle-auto-refresh") {
-            state.autoRefresh = !state.autoRefresh;
-            document.getElementById("autoRefreshBtn")?.classList.toggle("active", state.autoRefresh);
-            const lbl = document.getElementById("autoRefreshLabel");
-            if (lbl) lbl.textContent = state.autoRefresh ? "自動更新: 開" : "自動更新: 關";
-            if (state.autoRefreshTimer) clearInterval(state.autoRefreshTimer);
-            if (state.autoRefresh) {
-              state.autoRefreshTimer = setInterval(() => {
-                if (state.subTab[state.sport] === "schedule") loadCurrentView();
-              }, 60000);
-            }
-          } else if (action === "toggle-theme") {
-            const cur = document.documentElement.getAttribute("data-theme");
-            applyTheme(cur === "dark" ? "light" : "dark");
-          } else if (action === "set-font") {
-            applyFont(target.dataset.font);
-          } else if (action === "open-game") {
-            openGameModal(target.dataset.sport, target.dataset.eventId);
-          } else if (action === "f1-standings-mode") {
-            state.f1StandingsMode = target.dataset.mode;
-            fetchF1Standings();
-          } else if (action === "f1-toggle-play") {
-            f1Replay.isPlaying = !f1Replay.isPlaying;
-            const btn = document.getElementById("f1PlayPauseBtn");
-            if (btn) {
-              btn.textContent = f1Replay.isPlaying ? "⏸ 暫停" : "▶ 播放";
-              btn.classList.toggle("active", f1Replay.isPlaying);
-            }
-            if (f1Replay.isPlaying) {
-              f1Replay.lastFrameTs = performance.now();
-              f1Replay.rafId = requestAnimationFrame(f1AnimationTick);
-            }
-          } else if (action === "f1-restart") {
-            f1Replay.currentTimeSec = 0;
-            if (!f1Replay.isPlaying) {
-              f1Replay.isPlaying = true;
+            if (action === "switch-sport") {
+              state.sport = target.dataset.sport;
+              document.documentElement.setAttribute("data-sport", state.sport);
+              document.querySelectorAll("[data-action='switch-sport']").forEach(b => b.classList.toggle("active", b.dataset.sport === state.sport));
+              renderSubTabs();
+              loadCurrentView();
+            } else if (action === "switch-subtab") {
+              state.subTab[state.sport] = target.dataset.subtab;
+              renderSubTabs();
+              loadCurrentView();
+            } else if (action === "quick-date") {
+              state.selectedDate = getTaipeiDateString(Number(target.dataset.offset));
+              syncDateUI();
+              loadCurrentView();
+            } else if (action === "shift-date") {
+              state.selectedDate = addDaysToDateString(state.selectedDate, Number(target.dataset.offset));
+              syncDateUI();
+              loadCurrentView();
+            } else if (action === "manual-refresh" || action === "reload") {
+              const icon = document.getElementById("refreshIcon");
+              icon?.classList.add("spin");
+              state.standingsCache.nba = null;
+              state.standingsCache.mlb = null;
+              loadCurrentView(true);
+              setTimeout(() => icon?.classList.remove("spin"), 700);
+            } else if (action === "nba-standings-conf") {
+              state.nbaStandingsConf = target.dataset.conf;
+              if (state.standingsCache.nba) renderNBAStandings(state.standingsCache.nba);
+              else fetchNBAStandings(false);
+            } else if (action === "mlb-standings-league") {
+              state.mlbStandingsLeague = target.dataset.league;
+              if (state.standingsCache.mlb) renderMLBStandings(state.standingsCache.mlb);
+              else fetchMLBStandings(false);
+            } else if (action === "toggle-auto-refresh") {
+              state.autoRefresh = !state.autoRefresh;
+              document.getElementById("autoRefreshBtn")?.classList.toggle("active", state.autoRefresh);
+              const lbl = document.getElementById("autoRefreshLabel");
+              if (lbl) lbl.textContent = state.autoRefresh ? "自動更新: 開" : "自動更新: 關";
+              if (state.autoRefreshTimer) clearInterval(state.autoRefreshTimer);
+              if (state.autoRefresh) {
+                state.autoRefreshTimer = setInterval(() => {
+                  if (state.subTab[state.sport] === "schedule") loadCurrentView();
+                }, 60000);
+              }
+            } else if (action === "toggle-theme") {
+              const cur = document.documentElement.getAttribute("data-theme");
+              applyTheme(cur === "dark" ? "light" : "dark");
+            } else if (action === "set-font") {
+              applyFont(target.dataset.font);
+            } else if (action === "open-game") {
+              openGameModal(target.dataset.sport, target.dataset.eventId);
+            } else if (action === "f1-standings-mode") {
+              state.f1StandingsMode = target.dataset.mode;
+              fetchF1Overview();
+            } else if (action === "f1-toggle-play") {
+              f1Replay.isPlaying = !f1Replay.isPlaying;
               const btn = document.getElementById("f1PlayPauseBtn");
-              if (btn) { btn.textContent = "⏸ 暫停"; btn.classList.add("active"); }
-              f1Replay.lastFrameTs = performance.now();
-              f1Replay.rafId = requestAnimationFrame(f1AnimationTick);
+              if (btn) {
+                btn.textContent = f1Replay.isPlaying ? "⏸ 暫停" : "▶ 播放";
+                btn.classList.toggle("active", f1Replay.isPlaying);
+              }
+              if (f1Replay.isPlaying) {
+                f1Replay.lastFrameTs = performance.now();
+                f1Replay.rafId = requestAnimationFrame(f1AnimationTick);
+              }
+            } else if (action === "f1-restart") {
+              f1Replay.currentTimeSec = 0;
+              if (!f1Replay.isPlaying) {
+                f1Replay.isPlaying = true;
+                const btn = document.getElementById("f1PlayPauseBtn");
+                if (btn) { btn.textContent = "⏸ 暫停"; btn.classList.add("active"); }
+                f1Replay.lastFrameTs = performance.now();
+                f1Replay.rafId = requestAnimationFrame(f1AnimationTick);
+              }
+              drawF1Frame();
+              updateF1Tower();
+            } else if (action === "f1-speed") {
+              f1Replay.speed = Number(target.dataset.speed);
+              document.querySelectorAll("[data-action='f1-speed']").forEach(b => b.classList.toggle("active", Number(b.dataset.speed) === f1Replay.speed));
+            } else if (action === "f1-track-driver") {
+              const num = target.dataset.driverNum;
+              f1Replay.trackedDriver = String(f1Replay.trackedDriver) === String(num) ? null : num;
+              drawF1Frame();
+              updateF1Tower();
+            } else if (action === "f1-clear-track") {
+              f1Replay.trackedDriver = null;
+              drawF1Frame();
+              updateF1Tower();
+            } else if (action === "f1-lap-mode") {
+              f1Replay.lapTableMode = target.dataset.mode;
+              document.getElementById("btnModeDriver")?.classList.toggle("active", f1Replay.lapTableMode === "driver");
+              document.getElementById("btnModeFastest")?.classList.toggle("active", f1Replay.lapTableMode === "fastest");
+              renderF1LapTable();
             }
-            drawF1Frame();
-            updateF1Tower();
-          } else if (action === "f1-speed") {
-            f1Replay.speed = Number(target.dataset.speed);
-            document.querySelectorAll("[data-action='f1-speed']").forEach(b => b.classList.toggle("active", Number(b.dataset.speed) === f1Replay.speed));
-          } else if (action === "f1-track-driver") {
-            const num = target.dataset.driverNum;
-            f1Replay.trackedDriver = String(f1Replay.trackedDriver) === String(num) ? null : num;
-            drawF1Frame();
-            updateF1Tower();
-          } else if (action === "f1-clear-track") {
-            f1Replay.trackedDriver = null;
-            drawF1Frame();
-            updateF1Tower();
-          } else if (action === "f1-lap-mode") {
-            f1Replay.lapTableMode = target.dataset.mode;
-            document.getElementById("btnModeDriver")?.classList.toggle("active", f1Replay.lapTableMode === "driver");
-            document.getElementById("btnModeFastest")?.classList.toggle("active", f1Replay.lapTableMode === "fastest");
-            renderF1LapTable();
-          }
-        });
+          });
 
-        // 集中事件委派：change
-        appEl?.addEventListener("change", (e) => {
-          const action = e.target?.dataset?.action;
-          if (action === "pick-date" && e.target.value) {
-            state.selectedDate = e.target.value;
-            syncDateUI();
-            loadCurrentView();
-          } else if (action === "f1-select-driver") {
-            f1Replay.selectedDriverNum = e.target.value;
-            f1Replay.lapTableMode = "driver";
-            document.getElementById("btnModeDriver")?.classList.add("active");
-            document.getElementById("btnModeFastest")?.classList.remove("active");
-            renderF1LapTable();
-          }
-        });
+          // 集中事件委派：change
+          appEl?.addEventListener("change", (e) => {
+            const action = e.target?.dataset?.action;
+            if (action === "pick-date" && e.target.value) {
+              state.selectedDate = e.target.value;
+              syncDateUI();
+              loadCurrentView();
+            } else if (action === "f1-select-driver") {
+              f1Replay.selectedDriverNum = e.target.value;
+              f1Replay.lapTableMode = "driver";
+              document.getElementById("btnModeDriver")?.classList.add("active");
+              document.getElementById("btnModeFastest")?.classList.remove("active");
+              renderF1LapTable();
+            }
+          });
 
-        // 集中事件委派：input
-        appEl?.addEventListener("input", (e) => {
-          if (e.target?.dataset?.action === "f1-scrub") {
-            f1Replay.currentTimeSec = Number(e.target.value);
-            drawF1Frame();
-            updateF1Tower();
-          }
-        });
+          // 集中事件委派：input
+          appEl?.addEventListener("input", (e) => {
+            if (e.target?.dataset?.action === "f1-scrub") {
+              f1Replay.currentTimeSec = Number(e.target.value);
+              drawF1Frame();
+              updateF1Tower();
+            }
+          });
 
-        // 集中事件委派：Modal 彈窗 (#modalBackdrop)
-        const backdrop = document.getElementById("modalBackdrop");
-        backdrop?.addEventListener("click", (e) => {
-          if (e.target === backdrop) { closeModal(); return; }
-          const target = e.target.closest("[data-modal-action]");
-          if (!target) return;
-          const act = target.dataset.modalAction;
-          if (act === "close-modal") {
-            closeModal();
-          } else if (act === "switch-tab") {
-            modalState.activeTab = target.dataset.tab;
-            renderModalContent();
-          } else if (act === "switch-team") {
-            modalState.selectedTeamIdx = Number(target.dataset.teamIdx) || 0;
-            renderModalContent();
-          } else if (act === "retry-modal") {
-            openGameModal(modalState.sport, modalState.eventId);
-          }
-        });
+          // 集中事件委派：Modal 彈窗 (#modalBackdrop)
+          const backdrop = document.getElementById("modalBackdrop");
+          backdrop?.addEventListener("click", (e) => {
+            if (e.target === backdrop) { closeModal(); return; }
+            const target = e.target.closest("[data-modal-action]");
+            if (!target) return;
+            const act = target.dataset.modalAction;
+            if (act === "close-modal") {
+              closeModal();
+            } else if (act === "switch-tab") {
+              modalState.activeTab = target.dataset.tab;
+              renderModalContent();
+            } else if (act === "switch-team") {
+              modalState.selectedTeamIdx = Number(target.dataset.teamIdx) || 0;
+              renderModalContent();
+            } else if (act === "retry-modal") {
+              openGameModal(modalState.sport, modalState.eventId);
+            }
+          });
 
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") closeModal();
-        });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+          });
 
-        syncDateUI();
-        renderSubTabs();
-        loadCurrentView();
+          syncDateUI();
+          renderSubTabs();
+          loadCurrentView();
+        } catch (err) {
+          console.error("Init Error:", err);
+          showErrorBanner(`初始化失敗：${err.message}`);
+        }
       }
 
-      window.addEventListener("DOMContentLoaded", init);
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
