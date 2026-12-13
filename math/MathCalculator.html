@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>互動數學計算機</title>
+
+  <!-- 字型與 KaTeX 樣式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+
+  <!-- MathLive 與 KaTeX 皆使用 defer 非阻塞載入（MathJax 改為點擊「圖檔」時才動態載入） -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.101.2/dist/mathlive.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* =========================================================================
+       1. 設計系統變數（純 CSS，支援淺色／深色主題，無外部 CSS 框架依賴）
+       ========================================================================= */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-sub: #f8fafc;
+      --bg-btn: #f1f5f9;
+      --bg-btn-hover: #e2e8f0;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --primary-text: #1d4ed8;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #047857;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+      --violet-text: #6d28d9;
+      --amber-soft: #fffbeb;
+      --amber-text: #b45309;
+      --rose-soft: #fff1f2;
+      --rose-text: #e11d48;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #4338ca;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html.dark {
+      --bg-page: #020617;
+      --bg-card: #0f172a;
+      --bg-card-sub: #1e293b;
+      --bg-btn: #1e293b;
+      --bg-btn-hover: #334155;
+      --bg-header: rgba(15, 23, 42, 0.94);
+      --border-color: #1e293b;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.2);
+      --primary-border: rgba(59, 130, 246, 0.38);
+      --primary-text: #93c5fd;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --emerald-text: #6ee7b7;
+      --violet-soft: rgba(139, 92, 246, 0.2);
+      --violet-border: rgba(139, 92, 246, 0.38);
+      --violet-text: #c4b5fd;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --amber-text: #fcd34d;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --rose-text: #fda4af;
+      --indigo-soft: rgba(99, 102, 241, 0.2);
+      --indigo-border: rgba(99, 102, 241, 0.38);
+      --indigo-text: #a5b4fc;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .calc-btn {
+      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .scroll-thin::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       2. 頂部導覽列
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 19px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hdr-pill {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--primary-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hdr-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-btn);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hdr-icon-btn:hover {
+      background: var(--bg-btn-hover);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 17px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       3. 主容器與上方算式卡片
+       ========================================================================= */
+    .app-main {
+      max-width: 620px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 10px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 12px;
+    }
+
+    .formula-top-bar {
+      padding: 10px 12px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-btn);
+      color: var(--text-sub);
+    }
+    .mode-badge.eq-mode {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+    .mode-badge.bool-mode {
+      background: var(--violet-soft);
+      color: var(--violet-text);
+    }
+    .mode-badge.formula-mode {
+      background: var(--indigo-soft);
+      color: var(--indigo-text);
+    }
+
+    .copy-toolbar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .copy-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: var(--bg-btn);
+      color: var(--text-main);
+    }
+    .copy-mini-btn:hover {
+      filter: brightness(0.96);
+    }
+    .copy-mini-btn.line {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+    }
+    .copy-mini-btn.word {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: var(--primary-border);
+    }
+    .copy-mini-btn.img {
+      background: var(--violet-soft);
+      color: var(--violet-text);
+      border-color: var(--violet-border);
+    }
+
+    .formula-input-wrap {
+      padding: 4px 12px 10px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    math-field {
+      width: 100%;
+      font-size: 1.65rem;
+      line-height: 1.5;
+      padding: 6px 2px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      --caret-color: #2563eb;
+      --selection-background-color: rgba(37, 99, 235, 0.2);
+      --selection-color: inherit;
+      --contains-highlight-background-color: rgba(37, 99, 235, 0.08);
+      --placeholder-color: var(--text-muted);
+    }
+
+    math-field::part(virtual-keyboard-toggle),
+    math-field::part(menu-toggle) {
+      display: none !important;
+    }
+
+    .fallback-input {
+      width: 100%;
+      font-size: 1.35rem;
+      font-family: 'Inter', monospace;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-border);
+      background: var(--bg-card-sub);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .result-bar {
+      padding: 10px 12px;
+      min-height: 50px;
+      background: var(--bg-card-sub);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-text {
+      flex: 1;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: right;
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+    .result-text .res-muted {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .result-text .res-err {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose-text);
+    }
+    .result-text .res-eq {
+      color: var(--emerald-text);
+    }
+    .result-text .res-frac {
+      color: var(--primary-text);
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--indigo-soft);
+      color: var(--indigo-text);
+      border: 1px solid var(--indigo-border);
+      flex-shrink: 0;
+    }
+
+    .edit-toolbar {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .edit-btn {
+      height: 38px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--bg-btn);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edit-btn:hover { background: var(--bg-btn-hover); }
+    .edit-btn.warn { background: var(--amber-soft); color: var(--amber-text); }
+    .edit-btn.danger { background: var(--rose-soft); color: var(--rose-text); font-weight: 700; }
+    .edit-btn.accent { background: var(--primary-soft); color: var(--primary-text); }
+
+    /* =========================================================================
+       4. 中間：數字與基本運算鍵盤（4 欄，位於符號面板上方）
+       ========================================================================= */
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .num-btn {
+      height: 50px;
+      border-radius: var(--radius-md);
+      font-size: 20px;
+      font-weight: 600;
+      background: var(--bg-btn);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num-btn:hover { background: var(--bg-btn-hover); }
+
+    .num-btn.op {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--primary-border);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .num-btn.var-x {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 21px;
+    }
+
+    .num-btn.eq-sign {
+      background: var(--violet-soft);
+      color: var(--violet-text);
+      border: 1px solid var(--violet-border);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .num-btn.solve-btn {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      padding: 0 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .num-btn.solve-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* =========================================================================
+       5. 下方：三合一互動面板（常用符號 / 進階函數 / 國高公式）
+       ========================================================================= */
+    .tabs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-btn);
+      border: 1px solid var(--border-color);
+      gap: 2px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--primary-text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 460px) {
+      .sym-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .sym-btn {
+      height: 48px;
+      border-radius: 11px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sym-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+    .sym-btn.indigo {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo-text);
+    }
+    .sym-btn.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    .math-box {
+      display: inline-block;
+      width: 10px;
+      height: 12px;
+      border: 1.5px dashed currentColor;
+      border-radius: 2px;
+      opacity: 0.75;
+    }
+    .math-box-sm {
+      display: inline-block;
+      width: 8px;
+      height: 9px;
+      border: 1.2px dashed currentColor;
+      border-radius: 1.5px;
+      opacity: 0.75;
+    }
+
+    /* 國高公式庫 */
+    .formula-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-sub);
+      color: var(--text-main);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .grade-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .grade-chip {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-btn);
+      color: var(--text-sub);
+    }
+    .grade-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .formula-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .formula-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .formula-card:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .formula-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .formula-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .grade-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .grade-tag.junior {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+    .grade-tag.senior {
+      background: var(--indigo-soft);
+      color: var(--indigo-text);
+    }
+
+    .formula-name {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .formula-card-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .fc-btn-info {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+    }
+    .fc-btn-apply {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .formula-katex-preview {
+      overflow-x: auto;
+      padding: 2px 0;
+      font-size: 15px;
+    }
+
+    /* =========================================================================
+       6. 彈窗與 Toast
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card-sub);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: var(--bg-btn);
+      color: var(--text-main);
+    }
+
+    .fm-katex-large {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      overflow-x: auto;
+      font-size: 18px;
+    }
+
+    .fm-sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .fm-example-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .btn-primary-full {
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+    }
+    .btn-secondary-full {
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .btn-emerald-full {
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #059669;
+      color: #ffffff;
+    }
+
+    /* 圖檔預覽視窗樣式 */
+    .img-status-bar {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+      line-height: 1.45;
+    }
+    .img-status-bar.warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .img-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .img-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .img-toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .img-preview-box {
+      padding: 16px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 96px;
+      overflow-x: auto;
+    }
+    .img-preview-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .img-meta-info {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .img-modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card-sub);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .example-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .example-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .history-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-item:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    html.dark .toast {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 頂部導覽列 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">∑</div>
+        <h1 class="brand-title">互動數學計算機</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="angleModeBtn" type="button" class="hdr-pill calc-btn" title="切換角度 (DEG) 與弧度 (RAD)">DEG</button>
+
+        <button id="historyOpenBtn" type="button" class="hdr-icon-btn calc-btn" title="計算紀錄與測試範例">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="historyCountBadge" class="badge-count hidden">0</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="hdr-icon-btn calc-btn" title="切換深色／淺色主題">
+          <svg id="iconSun" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 2. 算式顯示與三合一複製卡片 -->
+    <section class="card">
+      <div class="formula-top-bar">
+        <span id="modeBadge" class="mode-badge">即時計算</span>
+        <div class="copy-toolbar">
+          <button id="copyLineBtn" type="button" class="copy-mini-btn line calc-btn" title="複製為 LINE 美化純文字 (Unicode)">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+            </svg>
+            <span>LINE</span>
+          </button>
+          <button id="copyWordBtn" type="button" class="copy-mini-btn word calc-btn" title="複製為 Word 原生可編輯公式 (MathML)">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Word</span>
+          </button>
+          <button id="copyImgBtn" type="button" class="copy-mini-btn img calc-btn" title="產生並複製高清小巧 PNG 算式圖檔">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>圖檔</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="formula-input-wrap scroll-thin">
+        <math-field id="math-input" math-virtual-keyboard-policy="manual" placeholder="點擊下方按鈕輸入算式或方程式（如 x+3=2x）..."></math-field>
+        <input id="fallback-input" type="text" class="fallback-input hidden" placeholder="輸入算式或方程式（如 x+3=2x）..." autocomplete="off" spellcheck="false" />
+      </div>
+
+      <div class="result-bar">
+        <div id="resultDisplay" class="result-text scroll-thin">
+          <span class="res-muted">= 0</span>
+        </div>
+        <button id="formatToggleBtn" type="button" class="mini-btn calc-btn hidden" title="切換小數／分數顯示">分數</button>
+      </div>
+
+      <!-- 底部控制列：← → ⌫ AC Ans -->
+      <div class="edit-toolbar">
+        <button type="button" data-action="left" class="edit-btn calc-btn" title="游標左移">←</button>
+        <button type="button" data-action="right" class="edit-btn calc-btn" title="游標右移">→</button>
+        <button type="button" data-action="backspace" class="edit-btn warn calc-btn" title="退格刪除">⌫</button>
+        <button type="button" data-action="clear" class="edit-btn danger calc-btn" title="全部清除">AC</button>
+        <button type="button" data-action="ans" class="edit-btn accent calc-btn" title="插入上次結果">Ans</button>
+      </div>
+    </section>
+
+    <!-- 3. 中間：數字與四則運算鍵盤（位於符號面板上方） -->
+    <section class="card card-pad">
+      <div class="numpad-grid">
+        <button type="button" data-latex="7" class="num-btn calc-btn">7</button>
+        <button type="button" data-latex="8" class="num-btn calc-btn">8</button>
+        <button type="button" data-latex="9" class="num-btn calc-btn">9</button>
+        <button type="button" data-latex="\div" class="num-btn op calc-btn">÷</button>
+
+        <button type="button" data-latex="4" class="num-btn calc-btn">4</button>
+        <button type="button" data-latex="5" class="num-btn calc-btn">5</button>
+        <button type="button" data-latex="6" class="num-btn calc-btn">6</button>
+        <button type="button" data-latex="\times" class="num-btn op calc-btn">×</button>
+
+        <button type="button" data-latex="1" class="num-btn calc-btn">1</button>
+        <button type="button" data-latex="2" class="num-btn calc-btn">2</button>
+        <button type="button" data-latex="3" class="num-btn calc-btn">3</button>
+        <button type="button" data-latex="-" class="num-btn op calc-btn">−</button>
+
+        <button type="button" data-latex="0" class="num-btn calc-btn">0</button>
+        <button type="button" data-latex="." class="num-btn calc-btn">.</button>
+        <button type="button" data-latex="x" class="num-btn var-x calc-btn" title="插入未知數 x">x</button>
+        <button type="button" data-latex="+" class="num-btn op calc-btn">+</button>
+
+        <button type="button" data-latex="(" class="num-btn calc-btn">(</button>
+        <button type="button" data-latex=")" class="num-btn calc-btn">)</button>
+        <button type="button" data-latex="=" class="num-btn eq-sign calc-btn" title="輸入等號，用於列方程式">=</button>
+        <button type="button" data-action="equals" class="num-btn solve-btn calc-btn" title="計算結果或求解方程式">計算/求解</button>
+      </div>
+    </section>
+
+    <!-- 4. 下方：三合一擴充面板（常用符號 / 進階函數 / 國高公式） -->
+    <section class="card card-pad">
+      <div class="tabs-header">
+        <div class="tab-group">
+          <button id="tabCommon" type="button" class="tab-btn active">常用符號</button>
+          <button id="tabAdvanced" type="button" class="tab-btn">進階函數</button>
+          <button id="tabFormulas" type="button" class="tab-btn">國高公式</button>
+        </div>
+        <span id="panelHintText" class="tab-hint">點擊插入算式</span>
+      </div>
+
+      <!-- 分頁 1：常用符號 -->
+      <div id="panelCommon" class="sym-grid">
+        <button type="button" data-latex="\frac{#0}{#?}" class="sym-btn calc-btn" title="分數">
+          <span style="display:flex;flex-direction:column;align-items:center;line-height:1;">
+            <span class="math-box-sm"></span>
+            <span style="width:14px;height:1.5px;background:currentColor;margin:2px 0;"></span>
+            <span class="math-box-sm"></span>
+          </span>
+        </button>
+
+        <button type="button" data-latex="\sqrt{#0}" class="sym-btn calc-btn" title="開根號">
+          <svg width="26" height="22" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 13 L7 13 L10 20 L15 5 L29 5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="17" y="9" width="9" height="10" rx="1.5" stroke-dasharray="2 2" stroke-width="1.3"/>
+          </svg>
+        </button>
+
+        <button type="button" data-latex="\sqrt[#0]{#?}" class="sym-btn calc-btn" title="n 次根號">
+          <svg width="28" height="22" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="6" height="6.5" rx="1" stroke-dasharray="1.8 1.5" stroke-width="1.2"/>
+            <path d="M5 14 L9 14 L12 20 L17 5 L32 5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="19" y="9" width="9" height="10" rx="1.5" stroke-dasharray="2 2" stroke-width="1.3"/>
+          </svg>
+        </button>
+
+        <button type="button" data-latex="^{2}" class="sym-btn calc-btn" title="平方">
+          <span class="math-box" style="margin-right:2px;"></span><sup style="font-size:11px;font-weight:700;margin-top:-10px;">2</sup>
+        </button>
+
+        <button type="button" data-latex="^{#0}" class="sym-btn calc-btn" title="任意次方">
+          <span class="math-box" style="margin-right:2px;"></span><span class="math-box-sm" style="margin-top:-12px;"></span>
+        </button>
+
+        <button type="button" data-latex="\sum_{k=1}^{#0}{#?}" class="sym-btn indigo calc-btn" title="Sigma 連加">
+          <span style="display:flex;align-items:center;gap:2px;line-height:1;">
+            <span style="display:flex;flex-direction:column;align-items:center;">
+              <span style="font-size:8px;">n</span>
+              <span style="font-size:16px;font-family:Georgia,serif;margin:-2px 0;">∑</span>
+              <span style="font-size:7px;">k=1</span>
+            </span>
+            <span class="math-box-sm"></span>
+          </span>
+        </button>
+
+        <button type="button" data-latex="\left|#0\right|" class="sym-btn calc-btn" title="絕對值">
+          |<span class="math-box" style="margin:0 2px;"></span>|
+        </button>
+
+        <button type="button" data-latex="!" class="sym-btn calc-btn" title="階乘" style="font-family:Georgia,serif;font-style:italic;font-size:16px;">n!</button>
+        <button type="button" data-latex="\pi" class="sym-btn calc-btn" title="圓周率 π" style="font-family:Georgia,serif;font-size:18px;">π</button>
+        <button type="button" data-latex="e" class="sym-btn calc-btn" title="自然常數 e" style="font-family:Georgia,serif;font-style:italic;font-size:18px;">e</button>
+
+        <button type="button" data-latex="k" class="sym-btn emerald calc-btn" title="變數 k">k</button>
+        <button type="button" data-latex="y" class="sym-btn emerald calc-btn" title="變數 y">y</button>
+        <button type="button" data-latex="\pm" class="sym-btn calc-btn" title="正負號 ±" style="font-size:18px;">±</button>
+        <button type="button" data-latex="^{\circ}" class="sym-btn calc-btn" title="角度符號 °" style="font-size:18px;">°</button>
+        <button type="button" data-latex="\%" class="sym-btn calc-btn" title="百分比 %">%</button>
+        <button type="button" data-latex="\infty" class="sym-btn calc-btn" title="無窮大 ∞" style="font-size:19px;">∞</button>
+      </div>
+
+      <!-- 分頁 2：進階函數 -->
+      <div id="panelAdvanced" class="sym-grid hidden">
+        <button type="button" data-latex="\sin\left(#0\right)" class="sym-btn calc-btn" title="正弦 sin">sin</button>
+        <button type="button" data-latex="\cos\left(#0\right)" class="sym-btn calc-btn" title="餘弦 cos">cos</button>
+        <button type="button" data-latex="\tan\left(#0\right)" class="sym-btn calc-btn" title="正切 tan">tan</button>
+        <button type="button" data-latex="\arcsin\left(#0\right)" class="sym-btn calc-btn" title="反正弦 sin⁻¹" style="font-size:12px;">sin<sup>-1</sup></button>
+        <button type="button" data-latex="\arccos\left(#0\right)" class="sym-btn calc-btn" title="反餘弦 cos⁻¹" style="font-size:12px;">cos<sup>-1</sup></button>
+
+        <button type="button" data-latex="\arctan\left(#0\right)" class="sym-btn calc-btn" title="反正切 tan⁻¹" style="font-size:12px;">tan<sup>-1</sup></button>
+        <button type="button" data-latex="\log_{10}\left(#0\right)" class="sym-btn calc-btn" title="常用對數 log">log</button>
+        <button type="button" data-latex="\log_{#0}\left(#?\right)" class="sym-btn calc-btn" title="自訂底數對數" style="font-size:12px;">log<sub>a</sub></button>
+        <button type="button" data-latex="\ln\left(#0\right)" class="sym-btn calc-btn" title="自然對數 ln">ln</button>
+        <button type="button" data-latex="\prod_{k=1}^{#0}{#?}" class="sym-btn indigo calc-btn" title="連乘積">
+          <span style="display:flex;align-items:center;gap:2px;line-height:1;">
+            <span style="display:flex;flex-direction:column;align-items:center;">
+              <span style="font-size:8px;">n</span>
+              <span style="font-size:16px;font-family:Georgia,serif;margin:-2px 0;">∏</span>
+              <span style="font-size:7px;">k=1</span>
+            </span>
+            <span class="math-box-sm"></span>
+          </span>
+        </button>
+
+        <button type="button" data-latex="\binom{#0}{#?}" class="sym-btn calc-btn" title="組合數 C(n, k)" style="font-size:12px;">C(n,k)</button>
+        <button type="button" data-latex="\mathrm{P}\left(#0,#?\right)" class="sym-btn calc-btn" title="排列數 P(n, k)" style="font-size:12px;">P(n,k)</button>
+        <button type="button" data-latex="e^{#0}" class="sym-btn calc-btn" title="自然指數 eˣ" style="font-size:14px;font-family:Georgia,serif;font-style:italic;">e<sup style="font-size:10px;">x</sup></button>
+        <button type="button" data-latex="10^{#0}" class="sym-btn calc-btn" title="10 的次方" style="font-size:13px;">10<sup style="font-size:10px;">x</sup></button>
+      </div>
+
+      <!-- 分頁 3：國高公式（臺灣 108 課綱國一～高三） -->
+      <div id="panelFormulas" class="hidden">
+        <div class="formula-controls">
+          <div class="search-box">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="formulaSearchInput" type="search" class="search-input" placeholder="搜尋公式名稱、年級或單元（如：畢氏、二次、對數、微分）..." />
+          </div>
+
+          <div id="gradeFilterBar" class="grade-bar scroll-thin">
+            <button type="button" data-grade="全部" class="grade-chip active calc-btn">全部</button>
+            <button type="button" data-grade="國一" class="grade-chip calc-btn">國一</button>
+            <button type="button" data-grade="國二" class="grade-chip calc-btn">國二</button>
+            <button type="button" data-grade="國三" class="grade-chip calc-btn">國三</button>
+            <button type="button" data-grade="高一" class="grade-chip calc-btn">高一</button>
+            <button type="button" data-grade="高二" class="grade-chip calc-btn">高二</button>
+            <button type="button" data-grade="高三" class="grade-chip calc-btn">高三</button>
+          </div>
+        </div>
+
+        <div id="formulaList" class="formula-list scroll-thin"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 公式詳細說明彈窗 -->
+  <div id="formulaModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <span id="fmGradeBadge" class="grade-tag junior">國二</span>
+            <span id="fmUnitText" style="font-size:12px;color:var(--text-muted);">單元</span>
+          </div>
+          <h2 id="fmTitle" style="margin:0;font-size:16px;font-weight:700;">公式名稱</h2>
+        </div>
+        <button id="formulaModalCloseBtn" type="button" class="modal-close" title="關閉">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body scroll-thin">
+        <div id="fmKatexBox" class="fm-katex-large scroll-thin"></div>
+
+        <div>
+          <div class="fm-sec-label">公式說明與適用時機</div>
+          <p id="fmDescription" style="margin:0;font-size:13px;line-height:1.6;color:var(--text-sub);"></p>
+        </div>
+
+        <div>
+          <div class="fm-sec-label">符號／變數定義</div>
+          <ul id="fmVariables" style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--text-sub);"></ul>
+        </div>
+
+        <div class="fm-example-box">
+          <div class="fm-sec-label" style="color:var(--primary-text);">實際數字範例</div>
+          <div id="fmExample"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button id="fmInsertRawBtn" type="button" class="btn-primary-full calc-btn">完整代入公式</button>
+        <button id="fmInsertTemplateBtn" type="button" class="btn-secondary-full calc-btn">代入完整填空模板</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 計算紀錄與內建測試範例彈窗 -->
+  <div id="historyModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head" style="align-items:center;">
+        <h2 style="margin:0;font-size:15px;font-weight:700;">計算紀錄與內建範例</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="clearHistoryBtn" type="button" style="font-size:12px;font-weight:600;color:var(--rose-text);padding:4px 8px;border-radius:7px;">清空紀錄</button>
+          <button id="historyCloseBtn" type="button" class="modal-close" title="關閉">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="padding:12px 16px;background:var(--bg-card-sub);border-bottom:1px solid var(--border-color);">
+        <div style="font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:7px;">快速測試範例（點擊立即載入並計算）</div>
+        <div class="example-chips">
+          <button type="button" data-example="5^2\times 5^3=5^5" class="example-chip calc-btn">5² × 5³ = 5⁵</button>
+          <button type="button" data-example="\frac{7}{8}\times 2" class="example-chip calc-btn">7/8 × 2</button>
+          <button type="button" data-example="x+3=2x" class="example-chip calc-btn">x + 3 = 2x</button>
+          <button type="button" data-example="x^2-5x+6=0" class="example-chip calc-btn">x² − 5x + 6 = 0</button>
+          <button type="button" data-example="\sum_{k=1}^{10} k" class="example-chip calc-btn">∑(k=1..10) k</button>
+        </div>
+      </div>
+
+      <div id="historyList" class="modal-body scroll-thin" style="gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 算式圖檔預覽視窗 -->
+  <div id="imageModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head" style="align-items:center;">
+        <h2 style="margin:0;font-size:15px;font-weight:700;">算式圖檔預覽 (PNG)</h2>
+        <button id="imageModalCloseBtn" type="button" class="modal-close" title="關閉">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body scroll-thin">
+        <div id="imgClipboardStatus" class="img-status-bar">正在產生高清算式圖檔...</div>
+
+        <div class="img-toggle-row">
+          <label class="img-toggle-label">
+            <input id="imgIncludeResult" type="checkbox" />
+            <span>包含計算結果</span>
+          </label>
+          <span style="font-size:11px;color:var(--text-muted);">白底黑字・3x 高清</span>
+        </div>
+
+        <div class="img-preview-box scroll-thin">
+          <img id="imgPreviewEl" alt="算式預覽圖" />
+        </div>
+
+        <div id="imgMetaInfo" class="img-meta-info">尺寸計算中...</div>
+      </div>
+
+      <div class="img-modal-foot">
+        <button id="imgCopyBtn" type="button" class="btn-primary-full calc-btn" style="font-size:12px;padding:10px 6px;">複製圖檔</button>
+        <button id="imgDownloadBtn" type="button" class="btn-secondary-full calc-btn" style="font-size:12px;padding:10px 6px;">下載 PNG</button>
+        <button id="imgShareBtn" type="button" class="btn-emerald-full calc-btn">分享圖檔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量級提示訊息 (Toast) -->
+  <div id="toast" class="toast">提示訊息</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. 純 JS LaTeX 詞法分析器 (Tokenizer)
+         ======================================================================= */
+      function tokenizeLatex(input) {
+        var tokens = [];
+        var i = 0;
+        var len = input.length;
+
+        while (i < len) {
+          var ch = input[i];
+
+          if (/\s/.test(ch)) {
+            i++;
+            continue;
+          }
+
+          if (/[0-9]/.test(ch) || (ch === '.' && i + 1 < len && /[0-9]/.test(input[i + 1]))) {
+            var raw = '';
+            var hasDot = false;
+            while (i < len && (/[0-9]/.test(input[i]) || (input[i] === '.' && !hasDot))) {
+              if (input[i] === '.') hasDot = true;
+              raw += input[i++];
+            }
+            tokens.push({ type: 'NUMBER', value: parseFloat(raw), raw: raw });
+            continue;
+          }
+
+          if (ch === '\\') {
+            i++;
+            if (i >= len) break;
+            var nextCh = input[i];
+
+            if (!/[a-zA-Z]/.test(nextCh)) {
+              i++;
+              if (nextCh === '%') {
+                tokens.push({ type: 'PERCENT', value: '%' });
+              } else if (nextCh === '|') {
+                tokens.push({ type: 'BAR', value: '|' });
+              } else if (nextCh === '{') {
+                tokens.push({ type: 'LPAREN', value: '(' });
+              } else if (nextCh === '}') {
+                tokens.push({ type: 'RPAREN', value: ')' });
+              }
+              continue;
+            }
+
+            var cmd = '';
+            while (i < len && /[a-zA-Z]/.test(input[i])) {
+              cmd += input[i++];
+            }
+
+            if (cmd === 'placeholder') {
+              throw { type: 'INCOMPLETE', message: '請填寫算式中的空格...' };
+            }
+
+            if (
+              cmd === 'displaystyle' || cmd === 'textstyle' || cmd === 'scriptstyle' ||
+              cmd === 'scriptscriptstyle' || cmd === 'limits' || cmd === 'nolimits' ||
+              cmd === 'quad' || cmd === 'qquad' || cmd === 'enspace' || cmd === 'thinspace' ||
+              cmd === 'medspace' || cmd === 'thickspace' || cmd === 'mathrm' ||
+              cmd === 'mathit' || cmd === 'mathbf' || cmd === 'text'
+            ) {
+              continue;
+            }
+
+            if (cmd === 'circ') {
+              tokens.push({ type: 'DEGREE', value: '°' });
+              continue;
+            }
+            if (cmd === 'infty') {
+              tokens.push({ type: 'CONST', value: 'infty' });
+              continue;
+            }
+            if (cmd === 'pm') {
+              tokens.push({ type: 'PLUS', value: '+' });
+              continue;
+            }
+
+            if (cmd === 'left' || cmd === 'right') {
+              while (i < len && /\s/.test(input[i])) i++;
+              var delim = '';
+              if (i < len) {
+                if (input[i] === '\\') {
+                  i++;
+                  if (i < len && !/[a-zA-Z]/.test(input[i])) {
+                    delim = input[i++];
+                  } else {
+                    var dCmd = '';
+                    while (i < len && /[a-zA-Z]/.test(input[i])) dCmd += input[i++];
+                    delim = '\\' + dCmd;
+                  }
+                } else {
+                  delim = input[i++];
+                }
+              }
+              if (delim === '(' || delim === '[' || delim === '{') {
+                tokens.push({ type: 'LPAREN', value: '(' });
+              } else if (delim === ')' || delim === ']' || delim === '}') {
+                tokens.push({ type: 'RPAREN', value: ')' });
+              } else if (delim === '|' || delim === '\\lvert' || delim === '\\rvert') {
+                tokens.push({ type: cmd === 'left' ? 'ABS_OPEN' : 'ABS_CLOSE', value: '|' });
+              }
+              continue;
+            }
+
+            if (cmd === 'times' || cmd === 'cdot' || cmd === 'ast') {
+              tokens.push({ type: 'MUL', value: '*' });
+              continue;
+            }
+            if (cmd === 'div') {
+              tokens.push({ type: 'DIV', value: '/' });
+              continue;
+            }
+            if (cmd === 'dfrac' || cmd === 'tfrac' || cmd === 'frac') {
+              tokens.push({ type: 'COMMAND', value: '\\frac' });
+              continue;
+            }
+            if (cmd === 'exponentialE') {
+              tokens.push({ type: 'CONST', value: 'e' });
+              continue;
+            }
+            if (cmd === 'pi') {
+              tokens.push({ type: 'CONST', value: 'pi' });
+              continue;
+            }
+
+            tokens.push({ type: 'COMMAND', value: '\\' + cmd });
+            continue;
+          }
+
+          if (/[a-zA-Z]/.test(ch)) {
+            i++;
+            if (ch === 'e') {
+              tokens.push({ type: 'CONST', value: 'e' });
+            } else if (ch === 'P' && i < len && input[i] === '(') {
+              tokens.push({ type: 'COMMAND', value: '\\perm' });
+            } else {
+              tokens.push({ type: 'IDENT', value: ch });
+            }
+            continue;
+          }
+
+          var charMap = {
+            '+': 'PLUS',
+            '-': 'MINUS',
+            '−': 'MINUS',
+            '*': 'MUL',
+            '×': 'MUL',
+            '·': 'MUL',
+            '/': 'DIV',
+            '÷': 'DIV',
+            '^': 'CARET',
+            '_': 'UNDERSCORE',
+            '(': 'LPAREN',
+            ')': 'RPAREN',
+            '[': 'LBRACKET',
+            ']': 'RBRACKET',
+            '{': 'LBRACE',
+            '}': 'RBRACE',
+            '!': 'FACTORIAL',
+            '%': 'PERCENT',
+            '°': 'DEGREE',
+            '=': 'EQUALS',
+            '|': 'BAR',
+            ',': 'COMMA'
+          };
+
+          if (charMap[ch]) {
+            tokens.push({ type: charMap[ch], value: ch });
+            i++;
+            continue;
+          }
+
+          if (ch === 'π') {
+            tokens.push({ type: 'CONST', value: 'pi' });
+            i++;
+            continue;
+          }
+          if (ch === '∞') {
+            tokens.push({ type: 'CONST', value: 'infty' });
+            i++;
+            continue;
+          }
+
+          throw { type: 'SYNTAX', message: '無法識別的符號：' + ch };
+        }
+
+        return tokens;
+      }
+
+      /* =======================================================================
+         2. 遞迴下降語法分析器 (Recursive Descent Parser)
+         支援 \frac78, \sqrt2, x^2 等無大括號單字元 TeX 參數與隱含乘法
+         ======================================================================= */
+      function LatexParser(tokens) {
+        this.tokens = tokens;
+        this.pos = 0;
+      }
+
+      LatexParser.prototype.peek = function (offset) {
+        return this.tokens[this.pos + (offset || 0)] || null;
+      };
+
+      LatexParser.prototype.consume = function (expectedType) {
+        var tok = this.peek();
+        if (!tok) throw { type: 'INCOMPLETE', message: '算式尚未輸入完整...' };
+        if (expectedType && tok.type !== expectedType) {
+          throw { type: 'SYNTAX', message: '語法錯誤：非預期的「' + tok.value + '」' };
+        }
+        this.pos++;
+        return tok;
+      };
+
+      LatexParser.prototype.parse = function () {
+        if (this.tokens.length === 0) return null;
+        var left = this.parseExpression();
+
+        if (this.peek() && this.peek().type === 'EQUALS') {
+          this.consume('EQUALS');
+          if (!this.peek()) throw { type: 'INCOMPLETE', message: '請輸入等號右側的算式...' };
+          var right = this.parseExpression();
+          if (this.pos < this.tokens.length) {
+            throw { type: 'SYNTAX', message: '等式後方有多餘符號：' + this.peek().value };
+          }
+          return { type: 'Equation', left: left, right: right };
+        }
+
+        if (this.pos < this.tokens.length) {
+          throw { type: 'SYNTAX', message: '非預期的符號：' + this.peek().value };
+        }
+        return left;
+      };
+
+      LatexParser.prototype.parseExpression = function () {
+        var left = this.parseTerm();
+        while (this.peek() && (this.peek().type === 'PLUS' || this.peek().type === 'MINUS')) {
+          var op = this.consume().type === 'PLUS' ? '+' : '-';
+          var right = this.parseTerm();
+          left = { type: 'Binary', op: op, left: left, right: right };
+        }
+        return left;
+      };
+
+      LatexParser.prototype.parseTerm = function () {
+        var left = this.parseUnary();
+        while (this.peek()) {
+          var next = this.peek();
+          if (next.type === 'MUL' || next.type === 'DIV') {
+            var op = this.consume().type === 'MUL' ? '*' : '/';
+            var right = this.parseUnary();
+            left = { type: 'Binary', op: op, left: left, right: right };
+          } else if (this.canStartImplicitMul(next)) {
+            var r2 = this.parseUnary();
+            left = { type: 'Binary', op: '*', left: left, right: r2 };
+          } else {
+            break;
+          }
+        }
+        return left;
+      };
+
+      LatexParser.prototype.canStartImplicitMul = function (tok) {
+        if (!tok) return false;
+        if (
+          tok.type === 'LPAREN' || tok.type === 'LBRACE' || tok.type === 'ABS_OPEN' ||
+          tok.type === 'IDENT' || tok.type === 'CONST' || tok.type === 'NUMBER'
+        ) {
+          return true;
+        }
+        if (tok.type === 'COMMAND') {
+          return [
+            '\\frac', '\\sqrt', '\\binom', '\\perm', '\\sum', '\\prod',
+            '\\sin', '\\cos', '\\tan', '\\arcsin', '\\arccos', '\\arctan',
+            '\\log', '\\ln'
+          ].indexOf(tok.value) !== -1;
+        }
+        return false;
+      };
+
+      LatexParser.prototype.parseUnary = function () {
+        var tok = this.peek();
+        if (tok && (tok.type === 'PLUS' || tok.type === 'MINUS')) {
+          var op = this.consume().type === 'PLUS' ? '+' : '-';
+          var arg = this.parseUnary();
+          return { type: 'Unary', op: op, arg: arg };
+        }
+        return this.parsePower();
+      };
+
+      LatexParser.prototype.parsePower = function () {
+        var base = this.parsePostfix();
+        if (this.peek() && this.peek().type === 'CARET') {
+          if (
+            this.peek(1) && this.peek(1).type === 'LBRACE' &&
+            this.peek(2) && this.peek(2).type === 'DEGREE' &&
+            this.peek(3) && this.peek(3).type === 'RBRACE'
+          ) {
+            this.consume('CARET');
+            this.consume('LBRACE');
+            this.consume('DEGREE');
+            this.consume('RBRACE');
+            return { type: 'Postfix', op: 'deg', arg: base };
+          }
+          if (this.peek(1) && this.peek(1).type === 'DEGREE') {
+            this.consume('CARET');
+            this.consume('DEGREE');
+            return { type: 'Postfix', op: 'deg', arg: base };
+          }
+          this.consume('CARET');
+          var exponent = this.parseTeXArg(true);
+          return { type: 'Binary', op: '^', left: base, right: exponent };
+        }
+        return base;
+      };
+
+      LatexParser.prototype.parsePostfix = function () {
+        var node = this.parsePrimary();
+        while (
+          this.peek() &&
+          (this.peek().type === 'FACTORIAL' || this.peek().type === 'PERCENT' || this.peek().type === 'DEGREE')
+        ) {
+          var tok = this.consume();
+          var op = tok.type === 'FACTORIAL' ? '!' : (tok.type === 'PERCENT' ? '%' : 'deg');
+          node = { type: 'Postfix', op: op, arg: node };
+        }
+        return node;
+      };
+
+      LatexParser.prototype.parseTeXArg = function (allowUnary) {
+        var tok = this.peek();
+        if (!tok) throw { type: 'INCOMPLETE', message: '算式尚未輸入完整...' };
+
+        if (tok.type === 'LBRACE') {
+          this.consume('LBRACE');
+          if (this.peek() && this.peek().type === 'RBRACE') {
+            throw { type: 'INCOMPLETE', message: '請填寫算式中的空格...' };
+          }
+          var expr = this.parseExpression();
+          this.consume('RBRACE');
+          return expr;
+        }
+
+        if (allowUnary && (tok.type === 'PLUS' || tok.type === 'MINUS')) {
+          var op = this.consume().type === 'PLUS' ? '+' : '-';
+          var arg = this.parseTeXArg(true);
+          return { type: 'Unary', op: op, arg: arg };
+        }
+
+        if (tok.type === 'NUMBER' && tok.raw && tok.raw.length > 1 && tok.raw.indexOf('.') === -1) {
+          var firstDigit = tok.raw[0];
+          var rest = tok.raw.slice(1);
+          tok.raw = rest;
+          tok.value = parseFloat(rest);
+          return { type: 'Number', value: parseInt(firstDigit, 10) };
+        }
+
+        return this.parsePrimary();
+      };
+
+      LatexParser.prototype.parsePrimary = function () {
+        var tok = this.peek();
+        if (!tok) throw { type: 'INCOMPLETE', message: '算式尚未輸入完整...' };
+
+        if (tok.type === 'NUMBER') {
+          this.consume();
+          return { type: 'Number', value: tok.value };
+        }
+        if (tok.type === 'CONST') {
+          this.consume();
+          return { type: 'Const', name: tok.value };
+        }
+        if (tok.type === 'IDENT') {
+          this.consume();
+          return { type: 'Ident', name: tok.value };
+        }
+        if (tok.type === 'LPAREN') {
+          this.consume('LPAREN');
+          if (this.peek() && this.peek().type === 'RPAREN') {
+            throw { type: 'INCOMPLETE', message: '括號內不能為空...' };
+          }
+          var expr = this.parseExpression();
+          this.consume('RPAREN');
+          return expr;
+        }
+        if (tok.type === 'LBRACE') {
+          this.consume('LBRACE');
+          if (this.peek() && this.peek().type === 'RBRACE') {
+            throw { type: 'INCOMPLETE', message: '請填寫算式中的空格...' };
+          }
+          var expr2 = this.parseExpression();
+          this.consume('RBRACE');
+          return expr2;
+        }
+        if (tok.type === 'ABS_OPEN') {
+          this.consume('ABS_OPEN');
+          if (this.peek() && this.peek().type === 'ABS_CLOSE') {
+            throw { type: 'INCOMPLETE', message: '絕對值內不能為空...' };
+          }
+          var expr3 = this.parseExpression();
+          this.consume('ABS_CLOSE');
+          return { type: 'Func', name: 'abs', arg: expr3 };
+        }
+        if (tok.type === 'BAR') {
+          this.consume('BAR');
+          var expr4 = this.parseExpression();
+          this.consume('BAR');
+          return { type: 'Func', name: 'abs', arg: expr4 };
+        }
+        if (tok.type === 'COMMAND') {
+          this.consume();
+          var cmd = tok.value;
+
+          if (cmd === '\\frac') {
+            var num = this.parseTeXArg(false);
+            var den = this.parseTeXArg(false);
+            return { type: 'Binary', op: '/', left: num, right: den };
+          }
+          if (cmd === '\\sqrt') {
+            var indexNode = null;
+            if (this.peek() && this.peek().type === 'LBRACKET') {
+              this.consume('LBRACKET');
+              indexNode = this.parseExpression();
+              this.consume('RBRACKET');
+            }
+            var radicand = this.parseTeXArg(false);
+            return { type: 'Root', index: indexNode, radicand: radicand };
+          }
+          if (cmd === '\\binom') {
+            var n = this.parseTeXArg(false);
+            var k = this.parseTeXArg(false);
+            return { type: 'Binom', n: n, k: k };
+          }
+          if (cmd === '\\perm') {
+            this.consume('LPAREN');
+            var pn = this.parseExpression();
+            this.consume('COMMA');
+            var pk = this.parseExpression();
+            this.consume('RPAREN');
+            return { type: 'Perm', n: pn, k: pk };
+          }
+          if (cmd === '\\sum' || cmd === '\\prod') {
+            return this.parseBigOp(cmd === '\\sum' ? 'sum' : 'prod');
+          }
+          if (['\\sin', '\\cos', '\\tan', '\\arcsin', '\\arccos', '\\arctan', '\\ln'].indexOf(cmd) !== -1) {
+            var fnName = cmd.slice(1);
+            var powerNode = null;
+            if (this.peek() && this.peek().type === 'CARET') {
+              this.consume('CARET');
+              powerNode = this.parseTeXArg(true);
+            }
+            var fArg = this.parseFuncArg();
+            if (
+              powerNode && powerNode.type === 'Unary' && powerNode.op === '-' &&
+              powerNode.arg.type === 'Number' && powerNode.arg.value === 1 &&
+              ['sin', 'cos', 'tan'].indexOf(fnName) !== -1
+            ) {
+              return { type: 'Func', name: 'arc' + fnName, arg: fArg };
+            }
+            var callNode = { type: 'Func', name: fnName, arg: fArg };
+            return powerNode ? { type: 'Binary', op: '^', left: callNode, right: powerNode } : callNode;
+          }
+          if (cmd === '\\log') {
+            var baseNode = null;
+            if (this.peek() && this.peek().type === 'UNDERSCORE') {
+              this.consume('UNDERSCORE');
+              baseNode = this.parseTeXArg(false);
+            }
+            var lArg = this.parseFuncArg();
+            return { type: 'Log', base: baseNode, arg: lArg };
+          }
+          throw { type: 'SYNTAX', message: '不支援的指令：' + cmd };
+        }
+
+        throw { type: 'SYNTAX', message: '非預期的符號：' + tok.value };
+      };
+
+      LatexParser.prototype.parseFuncArg = function () {
+        var tok = this.peek();
+        if (!tok) throw { type: 'INCOMPLETE', message: '請輸入函數參數...' };
+        if (tok.type === 'LPAREN') {
+          this.consume('LPAREN');
+          var expr = this.parseExpression();
+          this.consume('RPAREN');
+          return expr;
+        }
+        if (tok.type === 'LBRACE') {
+          this.consume('LBRACE');
+          var expr2 = this.parseExpression();
+          this.consume('RBRACE');
+          return expr2;
+        }
+        return this.parsePower();
+      };
+
+      LatexParser.prototype.parseBigOp = function (kind) {
+        var varName = 'k';
+        var startNode = null;
+        var endNode = null;
+
+        for (var step = 0; step < 2; step++) {
+          var tok = this.peek();
+          if (tok && tok.type === 'UNDERSCORE' && !startNode) {
+            this.consume('UNDERSCORE');
+            if (this.peek() && this.peek().type === 'LBRACE') {
+              this.consume('LBRACE');
+              if (this.peek() && this.peek().type === 'IDENT' && this.peek(1) && this.peek(1).type === 'EQUALS') {
+                varName = this.consume('IDENT').value;
+                this.consume('EQUALS');
+              }
+              startNode = this.parseExpression();
+              this.consume('RBRACE');
+            } else {
+              startNode = this.parseTeXArg(false);
+            }
+          } else if (tok && tok.type === 'CARET' && !endNode) {
+            this.consume('CARET');
+            endNode = this.parseTeXArg(true);
+          }
+        }
+
+        if (!startNode || !endNode) {
+          throw { type: 'INCOMPLETE', message: '請填寫連加／連乘的上下限...' };
+        }
+        var body = this.parseTerm();
+        return { type: 'BigOp', kind: kind, varName: varName, start: startNode, end: endNode, body: body };
+      };
+
+      /* =======================================================================
+         3. AST 求值與自由變數分析
+         ======================================================================= */
+      function collectFreeVars(node, bound, out) {
+        bound = bound || {};
+        out = out || {};
+        if (!node) return out;
+        switch (node.type) {
+          case 'Ident':
+            if (!bound[node.name]) out[node.name] = true;
+            break;
+          case 'Unary':
+          case 'Postfix':
+          case 'Func':
+            collectFreeVars(node.arg, bound, out);
+            break;
+          case 'Binary':
+          case 'Equation':
+            collectFreeVars(node.left, bound, out);
+            collectFreeVars(node.right, bound, out);
+            break;
+          case 'Root':
+            collectFreeVars(node.index, bound, out);
+            collectFreeVars(node.radicand, bound, out);
+            break;
+          case 'Binom':
+          case 'Perm':
+            collectFreeVars(node.n, bound, out);
+            collectFreeVars(node.k, bound, out);
+            break;
+          case 'Log':
+            collectFreeVars(node.base, bound, out);
+            collectFreeVars(node.arg, bound, out);
+            break;
+          case 'BigOp': {
+            collectFreeVars(node.start, bound, out);
+            collectFreeVars(node.end, bound, out);
+            var nextBound = Object.assign({}, bound);
+            nextBound[node.varName] = true;
+            collectFreeVars(node.body, nextBound, out);
+            break;
+          }
+        }
+        return out;
+      }
+
+      function factorial(n) {
+        if (n < 0 || Math.abs(n - Math.round(n)) > 1e-10) {
+          throw { type: 'MATH', message: '階乘僅支援非負整數' };
+        }
+        var intN = Math.round(n);
+        if (intN > 170) throw { type: 'MATH', message: '數值過大 (溢位)' };
+        var res = 1;
+        for (var i = 2; i <= intN; i++) res *= i;
+        return res;
+      }
+
+      function binomial(n, k) {
+        if (Math.abs(n - Math.round(n)) > 1e-10 || Math.abs(k - Math.round(k)) > 1e-10) {
+          throw { type: 'MATH', message: '組合數僅支援整數' };
+        }
+        var intN = Math.round(n);
+        var intK = Math.round(k);
+        if (intN < 0 || intK < 0 || intK > intN) return 0;
+        var r = Math.min(intK, intN - intK);
+        var res = 1;
+        for (var i = 1; i <= r; i++) res = (res * (intN - r + i)) / i;
+        return Math.round(res);
+      }
+
+      function permutation(n, k) {
+        if (Math.abs(n - Math.round(n)) > 1e-10 || Math.abs(k - Math.round(k)) > 1e-10) {
+          throw { type: 'MATH', message: '排列數僅支援整數' };
+        }
+        var intN = Math.round(n);
+        var intK = Math.round(k);
+        if (intN < 0 || intK < 0 || intK > intN) return 0;
+        var res = 1;
+        for (var i = 0; i < intK; i++) res *= (intN - i);
+        return Math.round(res);
+      }
+
+      function evalAST(node, env, angleMode) {
+        if (!node) return NaN;
+        switch (node.type) {
+          case 'Number': return node.value;
+          case 'Const':
+            if (node.name === 'pi') return Math.PI;
+            if (node.name === 'e') return Math.E;
+            if (node.name === 'infty') return Infinity;
+            throw { type: 'MATH', message: '未知常數：' + node.name };
+          case 'Ident':
+            if (Object.prototype.hasOwnProperty.call(env, node.name)) return env[node.name];
+            throw { type: 'MATH', message: '未定義變數：' + node.name };
+          case 'Unary': {
+            var v = evalAST(node.arg, env, angleMode);
+            return node.op === '-' ? -v : v;
+          }
+          case 'Postfix': {
+            var pv = evalAST(node.arg, env, angleMode);
+            if (node.op === '!') return factorial(pv);
+            if (node.op === '%') return pv / 100;
+            if (node.op === 'deg') return angleMode === 'RAD' ? (pv * Math.PI) / 180 : pv;
+            throw { type: 'MATH', message: '未知運算子：' + node.op };
+          }
+          case 'Binary': {
+            var l = evalAST(node.left, env, angleMode);
+            var r = evalAST(node.right, env, angleMode);
+            if (node.op === '+') return l + r;
+            if (node.op === '-') return l - r;
+            if (node.op === '*') return l * r;
+            if (node.op === '/') {
+              if (r === 0) throw { type: 'MATH', message: '除數不能為 0' };
+              return l / r;
+            }
+            if (node.op === '^') {
+              var pw = Math.pow(l, r);
+              if (isNaN(pw)) throw { type: 'MATH', message: '無法計算此實數次方' };
+              return pw;
+            }
+            break;
+          }
+          case 'Root': {
+            var rad = evalAST(node.radicand, env, angleMode);
+            if (!node.index) {
+              if (rad < 0) throw { type: 'MATH', message: '負數無法開平方根' };
+              return Math.sqrt(rad);
+            }
+            var idx = evalAST(node.index, env, angleMode);
+            if (idx === 0) throw { type: 'MATH', message: '根號次數不能為 0' };
+            if (rad < 0) {
+              if (Math.abs(idx - Math.round(idx)) < 1e-10 && Math.abs(Math.round(idx)) % 2 === 1) {
+                return -Math.pow(-rad, 1 / idx);
+              }
+              throw { type: 'MATH', message: '負數無法開偶數次根號' };
+            }
+            return Math.pow(rad, 1 / idx);
+          }
+          case 'Binom':
+            return binomial(evalAST(node.n, env, angleMode), evalAST(node.k, env, angleMode));
+          case 'Perm':
+            return permutation(evalAST(node.n, env, angleMode), evalAST(node.k, env, angleMode));
+          case 'Log': {
+            var larg = evalAST(node.arg, env, angleMode);
+            if (larg <= 0) throw { type: 'MATH', message: '對數真數必須大於 0' };
+            if (!node.base) return Math.log10 ? Math.log10(larg) : Math.log(larg) / Math.LN10;
+            var base = evalAST(node.base, env, angleMode);
+            if (base <= 0 || base === 1) throw { type: 'MATH', message: '對數底數須大於 0 且不等於 1' };
+            return Math.log(larg) / Math.log(base);
+          }
+          case 'Func': {
+            var farg = evalAST(node.arg, env, angleMode);
+            var isDegAnnotated = node.arg && node.arg.type === 'Postfix' && node.arg.op === 'deg';
+            var angleRad = (angleMode === 'DEG' && !isDegAnnotated) ? (farg * Math.PI) / 180 : farg;
+            if (node.name === 'abs') return Math.abs(farg);
+            if (node.name === 'ln') {
+              if (farg <= 0) throw { type: 'MATH', message: '自然對數真數必須大於 0' };
+              return Math.log(farg);
+            }
+            if (node.name === 'sin') {
+              var s = Math.sin(angleRad);
+              return Math.abs(s) < 1e-15 ? 0 : s;
+            }
+            if (node.name === 'cos') {
+              var c = Math.cos(angleRad);
+              return Math.abs(c) < 1e-15 ? 0 : c;
+            }
+            if (node.name === 'tan') {
+              if (Math.abs(Math.cos(angleRad)) < 1e-14) throw { type: 'MATH', message: 'tan 值未定義' };
+              var t = Math.tan(angleRad);
+              return Math.abs(t) < 1e-15 ? 0 : t;
+            }
+            if (node.name === 'arcsin') {
+              if (farg < -1 || farg > 1) throw { type: 'MATH', message: 'arcsin 參數須介於 -1 與 1' };
+              var as = Math.asin(farg);
+              return angleMode === 'DEG' ? (as * 180) / Math.PI : as;
+            }
+            if (node.name === 'arccos') {
+              if (farg < -1 || farg > 1) throw { type: 'MATH', message: 'arccos 參數須介於 -1 與 1' };
+              var ac = Math.acos(farg);
+              return angleMode === 'DEG' ? (ac * 180) / Math.PI : ac;
+            }
+            if (node.name === 'arctan') {
+              var at = Math.atan(farg);
+              return angleMode === 'DEG' ? (at * 180) / Math.PI : at;
+            }
+            break;
+          }
+          case 'BigOp': {
+            var sVal = evalAST(node.start, env, angleMode);
+            var eVal = evalAST(node.end, env, angleMode);
+            if (!isFinite(sVal) || !isFinite(eVal)) throw { type: 'MATH', message: '上下限須為有限數值' };
+            var sInt = Math.ceil(sVal - 1e-10);
+            var eInt = Math.floor(eVal + 1e-10);
+            if (eInt - sInt > 100000) throw { type: 'MATH', message: '計算區間過大（上限 100,000 項）' };
+            var acc = node.kind === 'sum' ? 0 : 1;
+            var nextEnv = Object.assign({}, env);
+            for (var k = sInt; k <= eInt; k++) {
+              nextEnv[node.varName] = k;
+              var term = evalAST(node.body, nextEnv, angleMode);
+              acc = node.kind === 'sum' ? acc + term : acc * term;
+              if (!isFinite(acc)) throw { type: 'MATH', message: '計算結果溢位' };
+            }
+            return acc;
+          }
+        }
+        throw { type: 'SYNTAX', message: '無法解析此算式' };
+      }
+
+      /* =======================================================================
+         4. 一元方程式求解引擎（一次、二次含複數解、一般非線性數值解）
+         ======================================================================= */
+      function safeEvalDiff(eqNode, varName, x, angleMode) {
+        try {
+          var env = {};
+          env[varName] = x;
+          var l = evalAST(eqNode.left, env, angleMode);
+          var r = evalAST(eqNode.right, env, angleMode);
+          if (!isFinite(l) || !isFinite(r)) return NaN;
+          return l - r;
+        } catch (e) {
+          return NaN;
+        }
+      }
+
+      function solveEquation(eqNode, varName, angleMode) {
+        function f(x) { return safeEvalDiff(eqNode, varName, x, angleMode); }
+
+        var y0 = f(0), y1 = f(1), ym1 = f(-1);
+        if (isFinite(y0) && isFinite(y1) && isFinite(ym1)) {
+          var c = y0;
+          var a = (y1 + ym1 - 2 * y0) / 2;
+          var b = (y1 - ym1) / 2;
+          var testPts = [2, -2, 0.5, -0.5, 3.14159, -4.2];
+          var isPoly = true;
+          for (var ti = 0; ti < testPts.length; ti++) {
+            var tp = testPts[ti];
+            var actual = f(tp);
+            var pred = a * tp * tp + b * tp + c;
+            if (!isFinite(actual) || Math.abs(actual - pred) > 1e-7 * (1 + Math.abs(pred))) {
+              isPoly = false;
+              break;
+            }
+          }
+
+          if (isPoly) {
+            if (Math.abs(a) < 1e-11) {
+              if (Math.abs(b) < 1e-11) {
+                if (Math.abs(c) < 1e-10) {
+                  return { status: 'equation', varName: varName, kind: 'infinite', text: '無限多組解（恆等式）' };
+                }
+                return { status: 'equation', varName: varName, kind: 'none', text: '無解' };
+              }
+              return { status: 'equation', varName: varName, kind: 'roots', roots: [-c / b] };
+            } else {
+              var disc = b * b - 4 * a * c;
+              if (disc > 1e-11) {
+                var sq = Math.sqrt(disc);
+                var r1 = (-b - sq) / (2 * a);
+                var r2 = (-b + sq) / (2 * a);
+                var sorted = [r1, r2].sort(function (u, v) { return u - v; });
+                return { status: 'equation', varName: varName, kind: 'roots', roots: sorted };
+              } else if (Math.abs(disc) <= 1e-11) {
+                return { status: 'equation', varName: varName, kind: 'roots', roots: [-b / (2 * a)], note: '重根' };
+              } else {
+                var realPart = -b / (2 * a);
+                var imagPart = Math.sqrt(-disc) / (2 * Math.abs(a));
+                var rStr = Math.abs(realPart) < 1e-12 ? '' : formatNumber(realPart) + ' ';
+                var iStr = Math.abs(imagPart - 1) < 1e-10 ? 'i' : formatNumber(imagPart) + 'i';
+                return { status: 'equation', varName: varName, kind: 'complex', text: varName + ' = ' + rStr + '± ' + iStr };
+              }
+            }
+          }
+        }
+
+        // 一般非線性方程式多起點數值求根
+        var roots = [];
+        function addRoot(r) {
+          if (!isFinite(r)) return;
+          var snapped = Math.abs(r - Math.round(r)) < 1e-8 ? Math.round(r) : r;
+          var target = (isFinite(f(snapped)) && Math.abs(f(snapped)) < 1e-7) ? snapped : r;
+          var checkVal = f(target);
+          if (!isFinite(checkVal) || Math.abs(checkVal) > 1e-7) return;
+          for (var j = 0; j < roots.length; j++) {
+            if (Math.abs(roots[j] - target) < 1e-5) return;
+          }
+          roots.push(target);
+        }
+
+        function newtonPolish(x0) {
+          var x = x0;
+          for (var iter = 0; iter < 30; iter++) {
+            var fx = f(x);
+            if (!isFinite(fx)) return NaN;
+            if (Math.abs(fx) < 1e-12) return x;
+            var h = 1e-7 * (1 + Math.abs(x));
+            var f1 = f(x + h), f2 = f(x - h);
+            if (!isFinite(f1) || !isFinite(f2)) return NaN;
+            var df = (f1 - f2) / (2 * h);
+            if (Math.abs(df) < 1e-14) break;
+            var nx = x - fx / df;
+            if (!isFinite(nx) || Math.abs(nx - x) > 1e4) break;
+            x = nx;
+          }
+          return x;
+        }
+
+        function bisect(lo, hi, flo) {
+          for (var iter = 0; iter < 60; iter++) {
+            var mid = (lo + hi) / 2;
+            var fmid = f(mid);
+            if (!isFinite(fmid)) return NaN;
+            if (Math.abs(fmid) < 1e-12 || Math.abs(hi - lo) < 1e-13) return mid;
+            if ((flo > 0 && fmid > 0) || (flo < 0 && fmid < 0)) {
+              lo = mid; flo = fmid;
+            } else {
+              hi = mid;
+            }
+          }
+          return (lo + hi) / 2;
+        }
+
+        var grid = [];
+        var gx;
+        for (gx = -500; gx < -50; gx += 5) grid.push(gx);
+        for (gx = -50; gx < -10; gx += 0.5) grid.push(gx);
+        for (gx = -10; gx <= 10; gx += 0.05) grid.push(Number(gx.toFixed(4)));
+        for (gx = 10.5; gx <= 50; gx += 0.5) grid.push(gx);
+        for (gx = 55; gx <= 500; gx += 5) grid.push(gx);
+
+        var prevX = grid[0], prevY = f(prevX), prevPrevY = NaN;
+        for (var idx = 1; idx < grid.length; idx++) {
+          var curX = grid[idx], curY = f(curX);
+          if (isFinite(curY) && Math.abs(curY) < 1e-9) {
+            addRoot(curX);
+          } else if (isFinite(prevY) && isFinite(curY)) {
+            if ((prevY < 0 && curY > 0) || (prevY > 0 && curY < 0)) {
+              var bRoot = bisect(prevX, curX, prevY);
+              var pRoot = newtonPolish(bRoot);
+              addRoot(isFinite(pRoot) ? pRoot : bRoot);
+            } else if (isFinite(prevPrevY) && Math.abs(prevY) < Math.abs(prevPrevY) && Math.abs(prevY) < Math.abs(curY) && Math.abs(prevY) < 1) {
+              addRoot(newtonPolish(prevX));
+            }
+          }
+          prevPrevY = prevY;
+          prevX = curX;
+          prevY = curY;
+        }
+
+        if (roots.length === 0) {
+          return { status: 'equation', varName: varName, kind: 'none', text: '在實數範圍內找不到解' };
+        }
+        roots.sort(function (u, v) { return u - v; });
+        return { status: 'equation', varName: varName, kind: 'roots', roots: roots };
+      }
+
+      function evaluateInput(latex, angleMode) {
+        var trimmed = (latex || '').trim();
+        if (!trimmed) return { status: 'empty' };
+
+        // 若包含純符號公式常見指令（如 ±、⇔、≥、向量、積分、希臘字母或多個等號），直接進入友善的「公式編輯」模式
+        var eqCount = (trimmed.match(/=/g) || []).length;
+        if (
+          eqCount > 1 ||
+          /\\(pm|iff|ge|le|vec|int|alpha|beta|theta|quad|cdot)/.test(trimmed) ||
+          /\\frac\{d\}\{dx\}/.test(trimmed)
+        ) {
+          return { status: 'formula', message: '公式模式（可直接編輯、刪減或複製輸出）' };
+        }
+
+        try {
+          var tokens = tokenizeLatex(trimmed);
+          var parser = new LatexParser(tokens);
+          var ast = parser.parse();
+          if (!ast) return { status: 'empty' };
+
+          var freeVars = Object.keys(collectFreeVars(ast));
+
+          if (ast.type === 'Equation') {
+            if (freeVars.length === 0) {
+              var l = evalAST(ast.left, {}, angleMode);
+              var r = evalAST(ast.right, {}, angleMode);
+              var isTrue = Math.abs(l - r) < 1e-9 * (1 + Math.max(Math.abs(l), Math.abs(r)));
+              return { status: 'boolean', isTrue: isTrue, text: isTrue ? '等式成立 (True)' : '等式不成立 (False)', ast: ast };
+            }
+            if (freeVars.length > 1) {
+              return { status: 'formula', message: '公式模式（可直接編輯、刪減或複製輸出）', ast: ast };
+            }
+            var sol = solveEquation(ast, freeVars[0], angleMode);
+            sol.ast = ast;
+            return sol;
+          }
+
+          if (freeVars.length > 1) {
+            return { status: 'formula', message: '公式模式（可直接編輯、刪減或複製輸出）', ast: ast };
+          }
+
+          if (freeVars.length === 1) {
+            return { status: 'incomplete', message: '偵測到未知數 ' + freeVars[0] + '，請輸入「=」以求解方程式', ast: ast };
+          }
+
+          var value = evalAST(ast, {}, angleMode);
+          if (value === Infinity) return { status: 'ok', value: Infinity, ast: ast };
+          if (value === -Infinity) return { status: 'ok', value: -Infinity, ast: ast };
+          if (!isFinite(value)) return { status: 'error', message: '計算結果超出範圍', ast: ast };
+          return { status: 'ok', value: value, ast: ast };
+        } catch (err) {
+          if (err && err.type === 'INCOMPLETE') {
+            return { status: 'incomplete', message: err.message };
+          }
+          return { status: 'error', message: (err && err.message) || '算式格式有誤' };
+        }
+      }
+
+      /* =======================================================================
+         5. 格式化與三合一智慧複製引擎（LINE Unicode / Word MathML / PNG 圖檔）
+         ======================================================================= */
+      function toFraction(num, maxDenom, tol) {
+        maxDenom = maxDenom || 10000;
+        tol = tol || 1e-9;
+        if (!isFinite(num) || Math.abs(num - Math.round(num)) < tol) return null;
+
+        var sign = num < 0 ? -1 : 1;
+        var x = Math.abs(num);
+        var h1 = 1, h2 = 0, k1 = 0, k2 = 1, b = x;
+
+        for (var iter = 0; iter < 30; iter++) {
+          var a = Math.floor(b);
+          var h = a * h1 + h2;
+          var k = a * k1 + k2;
+          if (k > maxDenom) break;
+          h2 = h1; h1 = h;
+          k2 = k1; k1 = k;
+          if (Math.abs(x - h1 / k1) <= tol * Math.max(1, x)) {
+            return { num: sign * h1, den: k1 };
+          }
+          var frac = b - a;
+          if (frac < 1e-12) break;
+          b = 1 / frac;
+        }
+        return null;
+      }
+
+      function formatNumber(num) {
+        if (num === Infinity) return '∞';
+        if (num === -Infinity) return '-∞';
+        if (Math.abs(num) < 1e-12) return '0';
+        if (Math.abs(num) >= 1e12 || (Math.abs(num) > 0 && Math.abs(num) < 1e-7)) {
+          return num.toExponential(6).replace(/\.?0+e/, 'e');
+        }
+        return String(Number(num.toPrecision(12)));
+      }
+
+      function formatVal(val, useFrac) {
+        if (useFrac) {
+          var frac = toFraction(val);
+          if (frac) return frac.num + '/' + frac.den;
+        }
+        return formatNumber(val);
+      }
+
+      var SUP_MAP = {
+        '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+        '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+        '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾',
+        'n': 'ⁿ', 'x': 'ˣ', 'y': 'ʸ', 'i': 'ⁱ', 'k': 'ᵏ'
+      };
+
+      var SUB_MAP = {
+        '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
+        '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+        '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎',
+        'n': 'ₙ', 'k': 'ₖ', 'i': 'ᵢ', 'x': 'ₓ'
+      };
+
+      var COMMON_FRACS = {
+        '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾',
+        '1/5': '⅕', '2/5': '⅖', '3/5': '⅗', '4/5': '⅘', '1/6': '⅙',
+        '5/6': '⅚', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞'
+      };
+
+      function toUnicodeMap(str, map) {
+        var clean = String(str || '').replace(/\s+/g, '');
+        if (!clean) return null;
+        var out = '';
+        for (var i = 0; i < clean.length; i++) {
+          if (!map[clean[i]]) return null;
+          out += map[clean[i]];
+        }
+        return out;
+      }
+
+      function formatUnicodeFraction(numStr, denStr) {
+        var n = String(numStr || '').trim();
+        var d = String(denStr || '').trim();
+        var key = n + '/' + d;
+        if (COMMON_FRACS[key]) return COMMON_FRACS[key];
+        if (/^[0-9]+$/.test(n) && /^[0-9]+$/.test(d)) {
+          var supN = toUnicodeMap(n, SUP_MAP);
+          var subD = toUnicodeMap(d, SUB_MAP);
+          if (supN && subD) return supN + '⁄' + subD;
+        }
+        var ns = /[+\-−×÷\s]/.test(n) ? '(' + n + ')' : n;
+        var ds = /[+\-−×÷\s]/.test(d) ? '(' + d + ')' : d;
+        return ns + '/' + ds;
+      }
+
+      function astToLineUnicode(node) {
+        if (!node) return '';
+        switch (node.type) {
+          case 'Number': return String(node.value);
+          case 'Const':
+            if (node.name === 'pi') return 'π';
+            if (node.name === 'infty') return '∞';
+            return 'e';
+          case 'Ident': return node.name;
+          case 'Unary': return (node.op === '-' ? '−' : '+') + astToLineUnicode(node.arg);
+          case 'Postfix': return astToLineUnicode(node.arg) + (node.op === 'deg' ? '°' : node.op);
+          case 'Equation': return astToLineUnicode(node.left) + ' = ' + astToLineUnicode(node.right);
+          case 'Binary': {
+            var l = astToLineUnicode(node.left);
+            var r = astToLineUnicode(node.right);
+            if (node.op === '/') {
+              return formatUnicodeFraction(l, r);
+            }
+            if (node.op === '^') {
+              var baseStr = (node.left.type === 'Binary' || node.left.type === 'Unary') ? '(' + l + ')' : l;
+              var supStr = toUnicodeMap(r, SUP_MAP);
+              if (supStr) return baseStr + supStr;
+              var expStr = (node.right.type === 'Binary' || node.right.type === 'Unary') ? '(' + r + ')' : r;
+              return baseStr + '^' + expStr;
+            }
+            if (node.op === '*') {
+              if (node.left.type === 'Number' && (node.right.type === 'Ident' || node.right.type === 'Const')) {
+                return l + r;
+              }
+              return l + ' × ' + r;
+            }
+            if (node.op === '+') return l + ' + ' + r;
+            if (node.op === '-') return l + ' − ' + r;
+            return l + ' ' + node.op + ' ' + r;
+          }
+          case 'Root': {
+            var rad = astToLineUnicode(node.radicand);
+            var radFormatted = rad.length > 1 ? '(' + rad + ')' : rad;
+            if (!node.index) return '√' + radFormatted;
+            var idxStr = astToLineUnicode(node.index);
+            var supIdx = toUnicodeMap(idxStr, SUP_MAP);
+            return (supIdx ? supIdx : idxStr) + '√' + radFormatted;
+          }
+          case 'Binom':
+            return 'C(' + astToLineUnicode(node.n) + ', ' + astToLineUnicode(node.k) + ')';
+          case 'Perm':
+            return 'P(' + astToLineUnicode(node.n) + ', ' + astToLineUnicode(node.k) + ')';
+          case 'Log': {
+            var arg = astToLineUnicode(node.arg);
+            if (!node.base) return 'log(' + arg + ')';
+            var bStr = astToLineUnicode(node.base);
+            var subB = toUnicodeMap(bStr, SUB_MAP);
+            return 'log' + (subB ? subB : '_' + bStr) + '(' + arg + ')';
+          }
+          case 'Func':
+            return node.name === 'abs'
+              ? '|' + astToLineUnicode(node.arg) + '|'
+              : node.name + '(' + astToLineUnicode(node.arg) + ')';
+          case 'BigOp':
+            return (node.kind === 'sum' ? '∑' : '∏') + '(' + node.varName + '=' + astToLineUnicode(node.start) + '..' + astToLineUnicode(node.end) + ', ' + astToLineUnicode(node.body) + ')';
+        }
+        return '';
+      }
+
+      function latexToLineUnicode(latex, ast) {
+        if (ast) {
+          var fromAst = astToLineUnicode(ast);
+          if (fromAst) return fromAst;
+        }
+        var s = (latex || '')
+          .replace(/\\left|\\right|\\displaystyle|\\textstyle|\\mathrm/g, '')
+          .replace(/\\times/g, ' × ')
+          .replace(/\\div/g, ' ÷ ')
+          .replace(/\\cdot/g, '·')
+          .replace(/\\pm/g, '±')
+          .replace(/\\le/g, '≤')
+          .replace(/\\ge/g, '≥')
+          .replace(/\\neq/g, '≠')
+          .replace(/\\pi/g, 'π')
+          .replace(/\\infty/g, '∞')
+          .replace(/\\sum/g, '∑')
+          .replace(/\\prod/g, '∏')
+          .replace(/\\exponentialE/g, 'e');
+
+        s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, function (_, n, d) {
+          return formatUnicodeFraction(n, d);
+        });
+        s = s.replace(/\\sqrt\{([^{}]+)\}/g, function (_, inner) {
+          return inner.length > 1 ? '√(' + inner + ')' : '√' + inner;
+        });
+        s = s.replace(/\^\{([^{}]+)\}/g, function (_, exp) {
+          var sup = toUnicodeMap(exp, SUP_MAP);
+          return sup ? sup : '^(' + exp + ')';
+        });
+        s = s.replace(/\^([0-9nxyik])/g, function (_, ch) {
+          return SUP_MAP[ch] || ('^' + ch);
+        });
+        s = s.replace(/_\{([^{}]+)\}/g, function (_, sub) {
+          var mapped = toUnicodeMap(sub, SUB_MAP);
+          return mapped ? mapped : '_' + sub;
+        });
+        s = s.replace(/_([0-9nkix])/g, function (_, ch) {
+          return SUB_MAP[ch] || ('_' + ch);
+        });
+
+        return s.replace(/\s+/g, ' ').trim();
+      }
+
+      function latexToWordMathML(latex) {
+        if (!window.katex || typeof window.katex.renderToString !== 'function') {
+          return null;
+        }
+        try {
+          var html = window.katex.renderToString(latex, {
+            output: 'mathml',
+            throwOnError: false,
+            strict: false
+          });
+          var temp = document.createElement('div');
+          temp.innerHTML = html;
+          var mathEl = temp.querySelector('math');
+          if (!mathEl) return null;
+          var annotations = mathEl.querySelectorAll('annotation, annotation-xml');
+          for (var i = 0; i < annotations.length; i++) {
+            annotations[i].parentNode.removeChild(annotations[i]);
+          }
+          mathEl.setAttribute('xmlns', 'http://www.w3.org/1998/Math/MathML');
+          return mathEl.outerHTML;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // 動態延遲載入 MathJax 3 SVG（6 秒逾時保護，絕不阻塞主畫面）
+      var mathJaxLoaderPromise = null;
+      function loadMathJaxLazy() {
+        if (window.MathJax && typeof window.MathJax.tex2svg === 'function') {
+          return Promise.resolve(true);
+        }
+        if (mathJaxLoaderPromise) return mathJaxLoaderPromise;
+
+        mathJaxLoaderPromise = new Promise(function (resolve) {
+          var done = false;
+          function finish(ok) {
+            if (done) return;
+            done = true;
+            resolve(ok);
+          }
+
+          var timer = setTimeout(function () {
+            finish(false);
+          }, 6000);
+
+          window.MathJax = {
+            startup: {
+              typeset: false,
+              ready: function () {
+                try {
+                  window.MathJax.startup.defaultReady();
+                  clearTimeout(timer);
+                  finish(typeof window.MathJax.tex2svg === 'function');
+                } catch (e) {
+                  clearTimeout(timer);
+                  finish(false);
+                }
+              }
+            },
+            svg: { fontCache: 'local' }
+          };
+
+          var script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+          script.async = true;
+          script.onerror = function () {
+            clearTimeout(timer);
+            finish(false);
+          };
+          document.head.appendChild(script);
+        });
+
+        return mathJaxLoaderPromise;
+      }
+
+      // 備用 Canvas Unicode 算式繪圖（當 MathJax 逾時或離線時自動啟用）
+      function renderUnicodeFallbackPng(text) {
+        return new Promise(function (resolve, reject) {
+          try {
+            var scale = 3;
+            var fontSize = 30;
+            var padX = 24;
+            var padY = 20;
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+            var fontStr = '600 ' + (fontSize * scale) + 'px "Cambria Math", "Times New Roman", "Noto Sans TC", serif';
+            ctx.font = fontStr;
+            var metrics = ctx.measureText(text);
+            var textW = Math.ceil(metrics.width);
+            var textH = Math.ceil(fontSize * scale * 1.4);
+
+            canvas.width = Math.max(160, textW + padX * 2 * scale);
+            canvas.height = textH + padY * 2 * scale;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontStr;
+            ctx.fillStyle = '#111827';
+            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'center';
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                reject(new Error('PNG 轉換失敗'));
+                return;
+              }
+              resolve({
+                blob: blob,
+                dataUrl: canvas.toDataURL('image/png'),
+                width: canvas.width,
+                height: canvas.height,
+                sizeKB: (blob.size / 1024).toFixed(1),
+                engine: 'canvas-fallback'
+              });
+            }, 'image/png');
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function renderLatexToPng(latex, fallbackText) {
+        return loadMathJaxLazy().then(function (ok) {
+          if (!ok || !window.MathJax || typeof window.MathJax.tex2svg !== 'function') {
+            return renderUnicodeFallbackPng(fallbackText || latex);
+          }
+          return new Promise(function (resolve) {
+            try {
+              var wrapper = window.MathJax.tex2svg(latex, { display: true });
+              var svgEl = wrapper.querySelector('svg');
+              if (!svgEl) {
+                resolve(renderUnicodeFallbackPng(fallbackText || latex));
+                return;
+              }
+              var clone = svgEl.cloneNode(true);
+              clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+              clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+              clone.style.color = '#111827';
+
+              var vb = (clone.getAttribute('viewBox') || '').trim().split(/\s+/).map(Number);
+              var svgW = 160;
+              var svgH = 46;
+              if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+                svgH = Math.max(36, Math.min(140, (vb[3] / 1000) * 32));
+                svgW = svgH * (vb[2] / vb[3]);
+              }
+
+              var scale = 3;
+              var pad = 20;
+              var drawW = Math.ceil(svgW * scale);
+              var drawH = Math.ceil(svgH * scale);
+              clone.setAttribute('width', drawW + 'px');
+              clone.setAttribute('height', drawH + 'px');
+
+              var svgString = new XMLSerializer().serializeToString(clone);
+              var svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+              var url = URL.createObjectURL(svgBlob);
+
+              var img = new Image();
+              img.onload = function () {
+                try {
+                  var canvas = document.createElement('canvas');
+                  canvas.width = drawW + pad * 2;
+                  canvas.height = drawH + pad * 2;
+                  var ctx = canvas.getContext('2d');
+                  ctx.fillStyle = '#ffffff';
+                  ctx.fillRect(0, 0, canvas.width, canvas.height);
+                  ctx.drawImage(img, pad, pad, drawW, drawH);
+                  URL.revokeObjectURL(url);
+
+                  canvas.toBlob(function (blob) {
+                    if (!blob) {
+                      resolve(renderUnicodeFallbackPng(fallbackText || latex));
+                      return;
+                    }
+                    resolve({
+                      blob: blob,
+                      dataUrl: canvas.toDataURL('image/png'),
+                      width: canvas.width,
+                      height: canvas.height,
+                      sizeKB: (blob.size / 1024).toFixed(1),
+                      engine: 'mathjax'
+                    });
+                  }, 'image/png');
+                } catch (e) {
+                  URL.revokeObjectURL(url);
+                  resolve(renderUnicodeFallbackPng(fallbackText || latex));
+                }
+              };
+              img.onerror = function () {
+                URL.revokeObjectURL(url);
+                resolve(renderUnicodeFallbackPng(fallbackText || latex));
+              };
+              img.src = url;
+            } catch (e) {
+              resolve(renderUnicodeFallbackPng(fallbackText || latex));
+            }
+          });
+        });
+      }
+
+      /* =======================================================================
+         6. 臺灣 108 課綱國一～高三常用數學公式庫（24 個經典公式）
+         ======================================================================= */
+      var TW_FORMULAS = [
+        // 國一
+        {
+          grade: '國一', level: 'junior', unit: '指數律',
+          name: '指數律（同底數相乘）',
+          latex: 'a^m \\times a^n = a^{m+n}',
+          templateLatex: '{#0}^{#?}\\times {#?}^{#?}={#?}^{{#?}+{#?}}',
+          description: '同底數的次方相乘時，底數不變、指數相加；相除時則指數相減。',
+          variables: ['a：底數', 'm, n：指數'],
+          example: '2³ × 2⁴ = 2^(3+4) = 2⁷ = 128'
+        },
+        {
+          grade: '國一', level: 'junior', unit: '比與比例式',
+          name: '比例式（內項積＝外項積）',
+          latex: '\\frac{a}{b} = \\frac{c}{d} \\iff ad = bc',
+          templateLatex: '\\frac{#0}{#?}=\\frac{#?}{#?}\\iff {#?}\\times {#?}={#?}\\times {#?}',
+          description: '若 a:b = c:d，則兩內項乘積等於兩外項乘積。輸入未知數 x 可直接求解！',
+          variables: ['a, d：外項', 'b, c：內項 (b, d ≠ 0)'],
+          example: '若 x/6 = 4/3，則 3x = 24 ⇒ x = 8'
+        },
+        {
+          grade: '國一', level: 'junior', unit: '一元一次方程式',
+          name: '一元一次方程式標準式',
+          latex: 'ax + b = c',
+          templateLatex: '{#0}x+{#?}={#?}',
+          description: '只含一個未知數且最高次方為 1 的方程式，移項後可得 x = (c - b)/a。',
+          variables: ['x：未知數', 'a：係數 (a ≠ 0)', 'b, c：常數'],
+          example: '3x + 5 = 17 ⇒ x = 4'
+        },
+
+        // 國二
+        {
+          grade: '國二', level: 'junior', unit: '乘法公式',
+          name: '和的平方公式',
+          latex: '(a + b)^2 = a^2 + 2ab + b^2',
+          templateLatex: '\\left({#0}+{#?}\\right)^{2}={#?}^{2}+2\\times {#?}\\times {#?}+{#?}^{2}',
+          description: '兩數之和的平方等於各自平方和加上兩數乘積的 2 倍。',
+          variables: ['a, b：任意實數或代數式'],
+          example: '103² = (100 + 3)² = 10000 + 600 + 9 = 10609'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '乘法公式',
+          name: '差的平方公式',
+          latex: '(a - b)^2 = a^2 - 2ab + b^2',
+          templateLatex: '\\left({#0}-{#?}\\right)^{2}={#?}^{2}-2\\times {#?}\\times {#?}+{#?}^{2}',
+          description: '兩數之差的平方等於各自平方和減去兩數乘積的 2 倍。',
+          variables: ['a, b：任意實數或代數式'],
+          example: '98² = (100 - 2)² = 10000 - 400 + 4 = 9604'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '乘法公式',
+          name: '平方差公式',
+          latex: 'a^2 - b^2 = (a + b)(a - b)',
+          templateLatex: '{#0}^{2}-{#?}^{2}=\\left({#?}+{#?}\\right)\\left({#?}-{#?}\\right)',
+          description: '兩數平方相減可分解為和與差的乘積，常用於因式分解與速算。',
+          variables: ['a, b：任意實數或代數式'],
+          example: '55² - 45² = (55 + 45)(55 - 45) = 1000'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '畢氏定理',
+          name: '畢氏定理（勾股定理）',
+          latex: 'c = \\sqrt{a^2 + b^2}',
+          templateLatex: '{#0}=\\sqrt{{#?}^{2}+{#?}^{2}}',
+          description: '直角三角形兩股平方和等於斜邊平方（a² + b² = c²）。',
+          variables: ['a, b：兩股長', 'c：斜邊長'],
+          example: '兩股長 3 與 4，斜邊 c = √(3² + 4²) = 5'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '一元二次方程式',
+          name: '一元二次方程式公式解',
+          latex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}',
+          templateLatex: 'x=\\frac{-{#0}\\pm\\sqrt{{#?}^{2}-4\\times {#?}\\times {#?}}}{2\\times {#?}}',
+          description: '解 ax² + bx + c = 0 的萬用公式。亦可直接輸入 ax²+bx+c=0 讓本機自動求解！',
+          variables: ['a, b, c：二次方程式係數 (a ≠ 0)'],
+          example: 'x² - 5x + 6 = 0 ⇒ x = (5 ± 1)/2 = 3 或 2'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '一元二次方程式',
+          name: '根與係數關係（韋達定理）',
+          latex: '\\alpha + \\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}',
+          templateLatex: '{#0}+{#?}=-\\frac{#?}{#?},\\quad {#?}\\times {#?}=\\frac{#?}{#?}',
+          description: '若 α, β 為 ax² + bx + c = 0 的兩根，不需先解根即可求兩根和與兩根積。',
+          variables: ['α, β：方程式的兩根', 'a, b, c：係數'],
+          example: 'x² - 5x + 6 = 0 ⇒ 兩根和 = 5，兩根積 = 6'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '等差級數',
+          name: '等差級數前 n 項和',
+          latex: 'S_n = \\frac{n(a_1 + a_n)}{2}',
+          templateLatex: 'S_{#0}=\\frac{{#?}\\left({#?}+{#?}\\right)}{2}',
+          description: '（首項加末項）乘以項數除以 2，即為等差級數總和。',
+          variables: ['n：項數', 'a₁：首項', 'aₙ：末項'],
+          example: '1 + 2 + ... + 100 = 100×(1+100)/2 = 5050'
+        },
+        {
+          grade: '國二', level: 'junior', unit: '等比級數',
+          name: '等比級數前 n 項和',
+          latex: 'S_n = \\frac{a_1(r^n - 1)}{r - 1}',
+          templateLatex: 'S_{#0}=\\frac{{#?}\\left({#?}^{#?}-1\\right)}{{#?}-1}',
+          description: '公比 r ≠ 1 時，等比級數前 n 項和公式。',
+          variables: ['a₁：首項', 'r：公比 (r ≠ 1)', 'n：項數'],
+          example: '1 + 2 + 4 + 8 = 1×(2⁴ - 1)/(2 - 1) = 15'
+        },
+
+        // 國三
+        {
+          grade: '國三', level: 'junior', unit: '二次函數',
+          name: '二次函數頂點式',
+          latex: 'y = a(x - h)^2 + k',
+          templateLatex: 'y={#0}\\left(x-{#?}\\right)^{2}+{#?}',
+          description: '可由頂點式直接讀出拋物線頂點 (h, k)、對稱軸 x = h 與極值 k。',
+          variables: ['a：開口方向與大小', '(h, k)：頂點坐標'],
+          example: 'y = 2(x - 3)² + 5 的頂點為 (3, 5)，最小值 5'
+        },
+        {
+          grade: '國三', level: 'junior', unit: '圓與扇形',
+          name: '圓面積與扇形弧長',
+          latex: 'A = \\pi r^2,\\quad s = 2\\pi r \\times \\frac{\\theta}{360}',
+          templateLatex: 'A=\\pi {#0}^{2},\\quad s=2\\pi {#?}\\times \\frac{#?}{360}',
+          description: '圓面積為 πr²，圓心角 θ 度的扇形弧長為圓周長乘以 θ/360。',
+          variables: ['r：半徑', 'θ：圓心角（度）'],
+          example: '半徑 6、圓心角 60° 弧長 = 2π×6×(60/360) = 2π'
+        },
+        {
+          grade: '國三', level: 'junior', unit: '相似形',
+          name: '相似三角形面積比',
+          latex: '\\frac{A_1}{A_2} = \\left(\\frac{l_1}{l_2}\\right)^2',
+          templateLatex: '\\frac{#0}{#?}=\\left(\\frac{#?}{#?}\\right)^{2}',
+          description: '兩相似多邊形的面積比，等於對應邊長的平方比。',
+          variables: ['l₁, l₂：對應邊長', 'A₁, A₂：面積'],
+          example: '邊長比 2:3，則面積比為 2²:3² = 4:9'
+        },
+
+        // 高一
+        {
+          grade: '高一', level: 'senior', unit: '實數與不等式',
+          name: '算幾不等式',
+          latex: '\\frac{a + b}{2} \\ge \\sqrt{ab}',
+          templateLatex: '\\frac{{#0}+{#?}}{2}\\ge \\sqrt{{#?}\\times {#?}}',
+          description: '兩正數的算術平均數大於等於幾何平均數，等號成立於 a = b。',
+          variables: ['a, b：正實數 (a > 0, b > 0)'],
+          example: 'a = 4, b = 9 時，(4+9)/2 = 6.5 ≥ √(4×9) = 6'
+        },
+        {
+          grade: '高一', level: 'senior', unit: '直線與圓',
+          name: '點到直線距離公式',
+          latex: 'd = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}',
+          templateLatex: 'd=\\frac{\\left|{#0}\\times {#?}+{#?}\\times {#?}+{#?}\\right|}{\\sqrt{{#?}^{2}+{#?}^{2}}}',
+          description: '計算點 (x₀, y₀) 到直線 ax + by + c = 0 的最短垂直距離。',
+          variables: ['(x₀, y₀)：點坐標', 'a, b, c：直線一般式係數'],
+          example: '點 (1, 2) 到 3x + 4y - 1 = 0 距離 = |3+8-1|/5 = 2'
+        },
+        {
+          grade: '高一', level: 'senior', unit: '指數與對數',
+          name: '對數律與換底公式',
+          latex: '\\log_a(xy) = \\log_a x + \\log_a y,\\quad \\log_a b = \\frac{\\log b}{\\log a}',
+          templateLatex: '\\log_{#0}\\left({#?}\\right)=\\frac{\\log_{10}\\left({#?}\\right)}{\\log_{10}\\left({#?}\\right)}',
+          description: '真數相乘等於對數相加；換底公式可將任意底數轉為 log₁₀ 計算。',
+          variables: ['a：底數 (a > 0, a ≠ 1)', 'b, x, y：正實數'],
+          example: 'log₂(8) = log(8) / log(2) = 3'
+        },
+        {
+          grade: '高一', level: 'senior', unit: '排列組合',
+          name: '排列數與組合數',
+          latex: 'P^n_k = \\frac{n!}{(n-k)!},\\quad C^n_k = \\binom{n}{k} = \\frac{n!}{k!(n-k)!}',
+          templateLatex: '\\binom{#0}{#?}=\\frac{{#?}!}{{#?}!( {#?}-{#?} )!}',
+          description: '排列 P 計較順序，組合 C 不計較順序。',
+          variables: ['n：總數', 'k：選取個數 (0 ≤ k ≤ n)'],
+          example: 'C(5, 2) = 10，P(5, 2) = 20'
+        },
+
+        // 高二
+        {
+          grade: '高二', level: 'senior', unit: '三角函數',
+          name: '正弦定理',
+          latex: '\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R',
+          templateLatex: '\\frac{#0}{\\sin\\left({#?}\\right)}=\\frac{#?}{\\sin\\left({#?}\\right)}=2{#?}',
+          description: '三角形各邊長與其對角正弦值之比皆相等，且等於外接圓直徑 2R。',
+          variables: ['a, b, c：三角形三邊', 'A, B, C：對應內角', 'R：外接圓半徑'],
+          example: 'a = 10, A = 30° 時，外接圓直徑 2R = 10 / sin(30°) = 20'
+        },
+        {
+          grade: '高二', level: 'senior', unit: '三角函數',
+          name: '餘弦定理',
+          latex: 'c = \\sqrt{a^2 + b^2 - 2ab\\cos C}',
+          templateLatex: '{#0}=\\sqrt{{#?}^{2}+{#?}^{2}-2\\times {#?}\\times {#?}\\times \\cos\\left({#?}\\right)}',
+          description: '已知兩邊與夾角求第三邊，或已知三邊求任意內角。',
+          variables: ['a, b：已知兩邊', 'C：兩邊夾角'],
+          example: 'a = 3, b = 5, C = 60° ⇒ c = √(9 + 25 - 15) = √19 ≈ 4.359'
+        },
+        {
+          grade: '高二', level: 'senior', unit: '平面向量',
+          name: '向量內積與夾角',
+          latex: '\\vec{u}\\cdot\\vec{v} = x_1 x_2 + y_1 y_2 = |\\vec{u}||\\vec{v}|\\cos\\theta',
+          templateLatex: '\\vec{u}\\cdot\\vec{v}={#0}\\times {#?}+{#?}\\times {#?}=\\left|{#?}\\right|\\left|{#?}\\right|\\cos\\left({#?}\\right)',
+          description: '計算兩向量內積與夾角，內積為 0 代表兩向量互相垂直。',
+          variables: ['(x₁, y₁), (x₂, y₂)：向量分量', 'θ：兩向量夾角'],
+          example: '(2, 3) · (4, -1) = 2×4 + 3×(-1) = 5'
+        },
+
+        // 高三
+        {
+          grade: '高三', level: 'senior', unit: '機率與統計',
+          name: '期望值與二項分布',
+          latex: 'E(X) = \\sum x_i p_i,\\quad E(X) = np',
+          templateLatex: 'E(X)={#0}\\times {#?}',
+          description: '離散隨機變數的加權平均；二項分布進行 n 次試驗、每次成功機率 p 時期望值為 np。',
+          variables: ['xᵢ：可能數值', 'pᵢ：對應機率', 'n：試驗次數', 'p：成功機率'],
+          example: '擲公正硬幣 100 次，正面次數期望值 E(X) = 100 × 0.5 = 50'
+        },
+        {
+          grade: '高三', level: 'senior', unit: '微積分',
+          name: '多項式微分基本公式',
+          latex: '\\frac{d}{dx}(x^n) = n x^{n-1}',
+          templateLatex: '\\frac{d}{dx}\\left(x^{#0}\\right)={#?}x^{{#?}-1}',
+          description: '冪函數的導數公式：將次方 n 移至前面作係數，原次方減 1。',
+          variables: ['n：次方數', 'x：變數'],
+          example: 'f(x) = x³ 的導函數為 f\'(x) = 3x²；在 x = 2 處切線斜率為 12'
+        },
+        {
+          grade: '高三', level: 'senior', unit: '微積分',
+          name: '多項式定積分基本公式',
+          latex: '\\int_a^b x^n\\,dx = \\frac{b^{n+1} - a^{n+1}}{n+1}',
+          templateLatex: '\\int_{#0}^{#?} x^{#?}\\,dx=\\frac{{#?}^{{#?}+1}-{#?}^{{#?}+1}}{{#?}+1}',
+          description: '求曲線 y = xⁿ 在區間 [a, b] 與 x 軸所圍的有向面積。',
+          variables: ['a, b：積分上下限', 'n：次方 (n ≠ -1)'],
+          example: '∫₀² x² dx = (2³ - 0³) / 3 = 8/3 ≈ 2.667'
+        }
+      ];
+
+      /* =======================================================================
+         7. 應用程式狀態與 UI 互動（完整容錯，絕不阻塞）
+         ======================================================================= */
+      var STORAGE_KEYS = {
+        HISTORY: 'imc_history_v5',
+        THEME: 'imc_theme_v5',
+        ANGLE: 'imc_angle_v5'
+      };
+
+      var state = {
+        angleMode: 'DEG',
+        showFraction: false,
+        currentEval: null,
+        lastResultText: '',
+        lastAns: null,
+        history: [],
+        selectedGrade: '全部',
+        activeModalFormula: null,
+        usingFallback: false,
+        currentPngBlob: null,
+        currentPngDataUrl: ''
+      };
+
+      try {
+        state.angleMode = localStorage.getItem(STORAGE_KEYS.ANGLE) || 'DEG';
+      } catch (e) {}
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var mf = document.getElementById('math-input');
+        var fallbackInput = document.getElementById('fallback-input');
+        var modeBadge = document.getElementById('modeBadge');
+        var resultDisplay = document.getElementById('resultDisplay');
+        var formatToggleBtn = document.getElementById('formatToggleBtn');
+        var copyLineBtn = document.getElementById('copyLineBtn');
+        var copyWordBtn = document.getElementById('copyWordBtn');
+        var copyImgBtn = document.getElementById('copyImgBtn');
+        var imageModal = document.getElementById('imageModal');
+        var imageModalCloseBtn = document.getElementById('imageModalCloseBtn');
+        var imgClipboardStatus = document.getElementById('imgClipboardStatus');
+        var imgIncludeResult = document.getElementById('imgIncludeResult');
+        var imgPreviewEl = document.getElementById('imgPreviewEl');
+        var imgMetaInfo = document.getElementById('imgMetaInfo');
+        var imgCopyBtn = document.getElementById('imgCopyBtn');
+        var imgDownloadBtn = document.getElementById('imgDownloadBtn');
+        var imgShareBtn = document.getElementById('imgShareBtn');
+        var angleModeBtn = document.getElementById('angleModeBtn');
+        var themeToggleBtn = document.getElementById('themeToggleBtn');
+        var iconSun = document.getElementById('iconSun');
+        var iconMoon = document.getElementById('iconMoon');
+        var historyOpenBtn = document.getElementById('historyOpenBtn');
+        var historyCloseBtn = document.getElementById('historyCloseBtn');
+        var historyModal = document.getElementById('historyModal');
+        var historyList = document.getElementById('historyList');
+        var historyCountBadge = document.getElementById('historyCountBadge');
+        var clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        var tabCommon = document.getElementById('tabCommon');
+        var tabAdvanced = document.getElementById('tabAdvanced');
+        var tabFormulas = document.getElementById('tabFormulas');
+        var panelCommon = document.getElementById('panelCommon');
+        var panelAdvanced = document.getElementById('panelAdvanced');
+        var panelFormulas = document.getElementById('panelFormulas');
+        var panelHintText = document.getElementById('panelHintText');
+        var formulaSearchInput = document.getElementById('formulaSearchInput');
+        var gradeFilterBar = document.getElementById('gradeFilterBar');
+        var formulaList = document.getElementById('formulaList');
+        var formulaModal = document.getElementById('formulaModal');
+        var formulaModalCloseBtn = document.getElementById('formulaModalCloseBtn');
+        var fmGradeBadge = document.getElementById('fmGradeBadge');
+        var fmUnitText = document.getElementById('fmUnitText');
+        var fmTitle = document.getElementById('fmTitle');
+        var fmKatexBox = document.getElementById('fmKatexBox');
+        var fmDescription = document.getElementById('fmDescription');
+        var fmVariables = document.getElementById('fmVariables');
+        var fmExample = document.getElementById('fmExample');
+        var fmInsertTemplateBtn = document.getElementById('fmInsertTemplateBtn');
+        var fmInsertRawBtn = document.getElementById('fmInsertRawBtn');
+        var toastEl = document.getElementById('toast');
+
+        function activateFallback() {
+          if (state.usingFallback) return;
+          state.usingFallback = true;
+          if (mf) mf.classList.add('hidden');
+          if (fallbackInput) fallbackInput.classList.remove('hidden');
+        }
+
+        function deactivateFallback() {
+          if (!state.usingFallback) return;
+          var prevVal = fallbackInput ? fallbackInput.value : '';
+          state.usingFallback = false;
+          if (fallbackInput) fallbackInput.classList.add('hidden');
+          if (mf) {
+            mf.classList.remove('hidden');
+            if (prevVal) {
+              try { mf.setValue(prevVal); } catch (e) {}
+            }
+          }
+        }
+
+        function isMathLiveReady() {
+          return !state.usingFallback && mf && typeof mf.insert === 'function';
+        }
+
+        function getCurrentLatex() {
+          if (isMathLiveReady()) {
+            try {
+              return typeof mf.getValue === 'function' ? (mf.getValue('latex') || '') : (mf.value || '');
+            } catch (e) {
+              return mf.value || '';
+            }
+          }
+          return fallbackInput ? fallbackInput.value : '';
+        }
+
+        function setCurrentLatex(val) {
+          var str = val || '';
+          if (isMathLiveReady()) {
+            try {
+              if (typeof mf.setValue === 'function') {
+                mf.setValue(str);
+              } else {
+                mf.value = str;
+              }
+            } catch (e) {
+              activateFallback();
+              if (fallbackInput) fallbackInput.value = str;
+            }
+          } else if (fallbackInput) {
+            fallbackInput.value = str;
+          }
+          evaluateCurrentExpression();
+        }
+
+        function insertLatex(latex) {
+          if (isMathLiveReady()) {
+            try {
+              mf.focus();
+              mf.insert(latex, {
+                insertionMode: 'replaceSelection',
+                selectionMode: 'placeholder',
+                focus: true
+              });
+              evaluateCurrentExpression();
+              return;
+            } catch (err) {
+              activateFallback();
+            }
+          } else {
+            activateFallback();
+          }
+
+          if (fallbackInput) {
+            var clean = latex.replace(/#[@?0]/g, '');
+            var start = fallbackInput.selectionStart || fallbackInput.value.length;
+            var end = fallbackInput.selectionEnd || fallbackInput.value.length;
+            var cur = fallbackInput.value;
+            fallbackInput.value = cur.slice(0, start) + clean + cur.slice(end);
+            var nextPos = start + clean.length;
+            fallbackInput.focus();
+            try {
+              fallbackInput.setSelectionRange(nextPos, nextPos);
+            } catch (e) {}
+          }
+          evaluateCurrentExpression();
+        }
+
+        function execEditorCommand(cmd) {
+          if (isMathLiveReady()) {
+            try {
+              mf.focus();
+              mf.executeCommand(cmd);
+              evaluateCurrentExpression();
+              return;
+            } catch (err) {
+              activateFallback();
+            }
+          }
+
+          if (fallbackInput) {
+            fallbackInput.focus();
+            var pos = fallbackInput.selectionStart || 0;
+            if (cmd === 'moveToPreviousChar') {
+              var p1 = Math.max(0, pos - 1);
+              fallbackInput.setSelectionRange(p1, p1);
+            } else if (cmd === 'moveToNextChar') {
+              var p2 = Math.min(fallbackInput.value.length, pos + 1);
+              fallbackInput.setSelectionRange(p2, p2);
+            } else if (cmd === 'deleteBackward') {
+              var end = fallbackInput.selectionEnd || pos;
+              if (pos !== end) {
+                fallbackInput.value = fallbackInput.value.slice(0, pos) + fallbackInput.value.slice(end);
+                fallbackInput.setSelectionRange(pos, pos);
+              } else if (pos > 0) {
+                fallbackInput.value = fallbackInput.value.slice(0, pos - 1) + fallbackInput.value.slice(pos);
+                fallbackInput.setSelectionRange(pos - 1, pos - 1);
+              }
+            }
+          }
+          evaluateCurrentExpression();
+        }
+
+        // 若 MathLive 尚未就緒先啟用備用輸入框，載入完成後無縫切換回 <math-field>
+        if (!isMathLiveReady()) {
+          activateFallback();
+        }
+        if (window.customElements && typeof window.customElements.whenDefined === 'function') {
+          window.customElements.whenDefined('math-field').then(function () {
+            if (!mf) return;
+            try {
+              mf.mathVirtualKeyboardPolicy = 'manual';
+              mf.smartFence = true;
+            } catch (e) {}
+            deactivateFallback();
+            mf.addEventListener('input', evaluateCurrentExpression);
+            mf.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                var eqBtn = document.querySelector('button[data-action="equals"]');
+                if (eqBtn) eqBtn.click();
+              }
+            });
+          });
+        }
+
+        if (fallbackInput) {
+          fallbackInput.addEventListener('input', evaluateCurrentExpression);
+          fallbackInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              var eqBtn = document.querySelector('button[data-action="equals"]');
+              if (eqBtn) eqBtn.click();
+            }
+          });
+        }
+
+        // Toast 提示
+        var toastTimer = null;
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('show');
+          }, 2200);
+        }
+
+        // 剪貼簿純文字複製（使用 document.execCommand('copy') 確保 iFrame 相容）
+        function copyText(text, label, customMsg) {
+          if (!text) {
+            showToast('目前沒有內容可複製');
+            return;
+          }
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(customMsg || ('已複製' + label + '：' + text));
+          } catch (e) {
+            showToast('複製失敗，請手動選取');
+          }
+          document.body.removeChild(ta);
+        }
+
+        // 安全 KaTeX 渲染
+        function renderKaTeX(el, latex, displayMode) {
+          if (!el) return;
+          try {
+            if (window.katex && typeof window.katex.render === 'function') {
+              window.katex.render(latex, el, {
+                displayMode: !!displayMode,
+                throwOnError: false,
+                strict: false
+              });
+              return;
+            }
+          } catch (e) {}
+          el.textContent = latexToLineUnicode(latex, null);
+        }
+
+        // KaTeX 載入完成後自動重繪公式庫
+        window.addEventListener('load', function () {
+          if (window.katex) {
+            renderFormulaList();
+          }
+        });
+
+        // 主題初始化與切換
+        function applyTheme(isDark) {
+          document.documentElement.classList.toggle('dark', isDark);
+          iconSun.classList.toggle('hidden', !isDark);
+          iconMoon.classList.toggle('hidden', isDark);
+        }
+        try {
+          var savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+        } catch (e) {
+          applyTheme(false);
+        }
+
+        themeToggleBtn.addEventListener('click', function () {
+          var nextDark = !document.documentElement.classList.contains('dark');
+          applyTheme(nextDark);
+          try { localStorage.setItem(STORAGE_KEYS.THEME, nextDark ? 'dark' : 'light'); } catch (e) {}
+        });
+
+        // DEG / RAD 切換
+        function updateAngleUI() {
+          angleModeBtn.textContent = state.angleMode;
+        }
+        updateAngleUI();
+        angleModeBtn.addEventListener('click', function () {
+          state.angleMode = state.angleMode === 'DEG' ? 'RAD' : 'DEG';
+          try { localStorage.setItem(STORAGE_KEYS.ANGLE, state.angleMode); } catch (e) {}
+          updateAngleUI();
+          evaluateCurrentExpression();
+          showToast('已切換為 ' + (state.angleMode === 'DEG' ? '角度 (DEG)' : '弧度 (RAD)'));
+        });
+
+        // 計算與顯示結果
+        function renderNumericResult(val) {
+          var frac = toFraction(val);
+          if (frac) {
+            formatToggleBtn.classList.remove('hidden');
+            formatToggleBtn.textContent = state.showFraction ? '小數' : '分數';
+          } else {
+            formatToggleBtn.classList.add('hidden');
+          }
+          var display = (frac && state.showFraction) ? (frac.num + '/' + frac.den) : formatNumber(val);
+          state.lastResultText = display;
+          var cls = (frac && state.showFraction) ? 'res-frac' : '';
+          resultDisplay.innerHTML = '<span class="' + cls + '">= ' + display + '</span>';
+        }
+
+        function renderEquationResult(res) {
+          if (res.kind === 'roots') {
+            var hasFrac = res.roots.some(function (r) { return toFraction(r) !== null; });
+            if (hasFrac) {
+              formatToggleBtn.classList.remove('hidden');
+              formatToggleBtn.textContent = state.showFraction ? '小數' : '分數';
+            } else {
+              formatToggleBtn.classList.add('hidden');
+            }
+            var parts = res.roots.map(function (r) { return formatVal(r, state.showFraction); }).join(', ');
+            var text = res.varName + ' = ' + parts + (res.note ? ' (' + res.note + ')' : '');
+            state.lastResultText = text;
+            resultDisplay.innerHTML = '<span class="res-eq">' + text + '</span>';
+          } else {
+            formatToggleBtn.classList.add('hidden');
+            state.lastResultText = res.text;
+            resultDisplay.innerHTML = '<span class="res-eq" style="font-size:16px;">' + res.text + '</span>';
+          }
+        }
+
+        function evaluateCurrentExpression() {
+          var latex = getCurrentLatex();
+          var res = evaluateInput(latex, state.angleMode);
+          state.currentEval = res;
+
+          if (res.status === 'equation') {
+            modeBadge.textContent = '方程式求解 (' + res.varName + ')';
+            modeBadge.className = 'mode-badge eq-mode';
+          } else if (res.status === 'boolean') {
+            modeBadge.textContent = '等式驗證';
+            modeBadge.className = 'mode-badge bool-mode';
+          } else if (res.status === 'formula') {
+            modeBadge.textContent = '公式編輯';
+            modeBadge.className = 'mode-badge formula-mode';
+          } else {
+            modeBadge.textContent = '即時計算';
+            modeBadge.className = 'mode-badge';
+          }
+
+          if (res.status === 'empty') {
+            state.lastResultText = '';
+            formatToggleBtn.classList.add('hidden');
+            resultDisplay.innerHTML = '<span class="res-muted">= 0</span>';
+            return;
+          }
+          if (res.status === 'formula' || res.status === 'incomplete') {
+            state.lastResultText = '';
+            formatToggleBtn.classList.add('hidden');
+            resultDisplay.innerHTML = '<span class="res-muted">' + res.message + '</span>';
+            return;
+          }
+          if (res.status === 'error') {
+            state.lastResultText = '';
+            formatToggleBtn.classList.add('hidden');
+            resultDisplay.innerHTML = '<span class="res-err">' + res.message + '</span>';
+            return;
+          }
+          if (res.status === 'boolean') {
+            state.lastResultText = res.text;
+            formatToggleBtn.classList.add('hidden');
+            resultDisplay.innerHTML = '<span class="' + (res.isTrue ? 'res-eq' : 'res-err') + '" style="font-size:16px;">' + res.text + '</span>';
+            return;
+          }
+          if (res.status === 'equation') {
+            renderEquationResult(res);
+            return;
+          }
+          if (res.status === 'ok') {
+            renderNumericResult(res.value);
+          }
+        }
+
+        formatToggleBtn.addEventListener('click', function () {
+          state.showFraction = !state.showFraction;
+          if (state.currentEval && state.currentEval.status === 'ok') {
+            renderNumericResult(state.currentEval.value);
+          } else if (state.currentEval && state.currentEval.status === 'equation') {
+            renderEquationResult(state.currentEval);
+          }
+        });
+
+        // 1. LINE 美化純文字複製 (Unicode)
+        copyLineBtn.addEventListener('click', function () {
+          var latex = getCurrentLatex().trim();
+          if (!latex) {
+            showToast('算式為空，無內容可複製');
+            return;
+          }
+          var pretty = latexToLineUnicode(latex, state.currentEval && state.currentEval.ast);
+          copyText(pretty, ' LINE 文字');
+        });
+
+        // 2. Word 原生可編輯公式複製 (MathML)
+        copyWordBtn.addEventListener('click', function () {
+          var latex = getCurrentLatex().trim();
+          if (!latex) {
+            showToast('算式為空，無內容可複製');
+            return;
+          }
+          var mathml = latexToWordMathML(latex);
+          if (!mathml) {
+            showToast('KaTeX 尚未就緒，改複製美化純文字');
+            copyText(latexToLineUnicode(latex, state.currentEval && state.currentEval.ast), '算式');
+            return;
+          }
+          copyText(mathml, ' Word 公式', '已複製 Word 公式 (MathML)！在 Word 直接貼上即可編輯');
+        });
+
+        // 3. 高清小巧 PNG 圖檔生成與預覽視窗
+        function buildPngLatex() {
+          var latex = getCurrentLatex().trim();
+          if (!imgIncludeResult.checked || !state.currentEval) return latex;
+          if (state.currentEval.status === 'ok' && state.lastResultText) {
+            return latex + ' = ' + state.lastResultText;
+          }
+          if (state.currentEval.status === 'equation' && state.lastResultText) {
+            return latex + '\\;\\Rightarrow\\;' + state.lastResultText;
+          }
+          return latex;
+        }
+
+        function buildPngFallbackText() {
+          var latex = getCurrentLatex().trim();
+          var base = latexToLineUnicode(latex, state.currentEval && state.currentEval.ast);
+          if (!imgIncludeResult.checked || !state.currentEval) return base;
+          if (state.currentEval.status === 'ok' && state.lastResultText) {
+            return base + ' = ' + state.lastResultText;
+          }
+          if (state.currentEval.status === 'equation' && state.lastResultText) {
+            return base + '  ⇒  ' + state.lastResultText;
+          }
+          return base;
+        }
+
+        function tryCopyPngBlob(blob, showFeedbackToast) {
+          if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && window.ClipboardItem) {
+            return navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+              imgClipboardStatus.className = 'img-status-bar';
+              imgClipboardStatus.textContent = '✓ 已複製高清 PNG 圖檔到剪貼簿！可直接貼到 LINE 或文件。';
+              if (showFeedbackToast) showToast('已複製高清算式圖檔！');
+              return true;
+            }).catch(function () {
+              imgClipboardStatus.className = 'img-status-bar warn';
+              imgClipboardStatus.textContent = '瀏覽器限制直接寫入圖片剪貼簿，請點擊「分享圖檔」傳到 LINE、「下載 PNG」或長按圖片複製。';
+              if (showFeedbackToast) showToast('請使用「分享圖檔」或「下載 PNG」');
+              return false;
+            });
+          }
+          imgClipboardStatus.className = 'img-status-bar warn';
+          imgClipboardStatus.textContent = '目前環境不支援直接複製圖片，請點擊「分享圖檔」、「下載 PNG」或長按圖片保存。';
+          if (showFeedbackToast) showToast('請使用「分享圖檔」或「下載 PNG」');
+          return Promise.resolve(false);
+        }
+
+        function generateAndPreviewPng(autoCopy) {
+          var targetLatex = buildPngLatex();
+          if (!targetLatex) return;
+          imgClipboardStatus.className = 'img-status-bar';
+          imgClipboardStatus.textContent = '正在產生高清算式圖檔...';
+          imgMetaInfo.textContent = '渲染中...';
+
+          renderLatexToPng(targetLatex, buildPngFallbackText()).then(function (info) {
+            state.currentPngBlob = info.blob;
+            state.currentPngDataUrl = info.dataUrl;
+            imgPreviewEl.src = info.dataUrl;
+            var modeLabel = info.engine === 'mathjax' ? 'MathJax 向量渲染' : 'Canvas 備用渲染';
+            imgMetaInfo.textContent = info.width + ' × ' + info.height + ' px ｜ ' + info.sizeKB + ' KB ｜ ' + modeLabel;
+            if (autoCopy) {
+              tryCopyPngBlob(info.blob, false);
+            } else {
+              imgClipboardStatus.className = 'img-status-bar';
+              imgClipboardStatus.textContent = '圖檔已更新，點擊下方按鈕即可複製、下載或分享。';
+            }
+          }).catch(function (err) {
+            imgClipboardStatus.className = 'img-status-bar warn';
+            imgClipboardStatus.textContent = (err && err.message) || '圖檔產生失敗，請稍後再試';
+            imgMetaInfo.textContent = '';
+          });
+        }
+
+        copyImgBtn.addEventListener('click', function () {
+          var latex = getCurrentLatex().trim();
+          if (!latex) {
+            showToast('算式為空，無法產生圖檔');
+            return;
+          }
+          imageModal.classList.remove('hidden');
+          generateAndPreviewPng(true);
+        });
+
+        imgIncludeResult.addEventListener('change', function () {
+          generateAndPreviewPng(false);
+        });
+
+        imageModalCloseBtn.addEventListener('click', function () {
+          imageModal.classList.add('hidden');
+        });
+        imageModal.addEventListener('click', function (e) {
+          if (e.target === imageModal) imageModal.classList.add('hidden');
+        });
+
+        imgCopyBtn.addEventListener('click', function () {
+          if (!state.currentPngBlob) return;
+          tryCopyPngBlob(state.currentPngBlob, true);
+        });
+
+        imgDownloadBtn.addEventListener('click', function () {
+          if (!state.currentPngDataUrl) return;
+          var a = document.createElement('a');
+          a.href = state.currentPngDataUrl;
+          a.download = 'math-formula.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('已開始下載 math-formula.png');
+        });
+
+        imgShareBtn.addEventListener('click', function () {
+          if (!state.currentPngBlob) return;
+          try {
+            var file = new File([state.currentPngBlob], 'math-formula.png', { type: 'image/png' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({
+                files: [file],
+                title: '數學算式圖檔'
+              }).catch(function () {});
+              return;
+            }
+          } catch (e) {}
+          showToast('此瀏覽器不支援直接分享，請點「下載 PNG」或「複製圖檔」');
+        });
+
+        // 三合一分頁切換
+        function switchTab(tab) {
+          panelCommon.classList.toggle('hidden', tab !== 'common');
+          panelAdvanced.classList.toggle('hidden', tab !== 'advanced');
+          panelFormulas.classList.toggle('hidden', tab !== 'formulas');
+
+          tabCommon.classList.toggle('active', tab === 'common');
+          tabAdvanced.classList.toggle('active', tab === 'advanced');
+          tabFormulas.classList.toggle('active', tab === 'formulas');
+
+          panelHintText.textContent = tab === 'formulas' ? '點卡片看說明' : '點擊插入算式';
+          if (tab === 'formulas') renderFormulaList();
+        }
+
+        tabCommon.addEventListener('click', function () { switchTab('common'); });
+        tabAdvanced.addEventListener('click', function () { switchTab('advanced'); });
+        tabFormulas.addEventListener('click', function () { switchTab('formulas'); });
+
+        // 國高公式庫與詳解彈窗
+        function openFormulaModal(f) {
+          state.activeModalFormula = f;
+          fmGradeBadge.textContent = f.grade;
+          fmGradeBadge.className = 'grade-tag ' + f.level;
+          fmUnitText.textContent = f.unit;
+          fmTitle.textContent = f.name;
+          renderKaTeX(fmKatexBox, f.latex, true);
+          fmDescription.textContent = f.description;
+          fmVariables.innerHTML = f.variables.map(function (v) { return '<li>' + v + '</li>'; }).join('');
+          fmExample.textContent = f.example;
+          formulaModal.classList.remove('hidden');
+        }
+
+        function closeFormulaModal() {
+          formulaModal.classList.add('hidden');
+          state.activeModalFormula = null;
+        }
+
+        function applyFormulaToField(latexStr, label) {
+          insertLatex(latexStr);
+          closeFormulaModal();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('已' + label);
+        }
+
+        function renderFormulaList() {
+          var kw = (formulaSearchInput.value || '').trim().toLowerCase();
+          var filtered = TW_FORMULAS.filter(function (f) {
+            var matchGrade = state.selectedGrade === '全部' || f.grade === state.selectedGrade;
+            var matchKw = !kw ||
+              f.name.toLowerCase().indexOf(kw) !== -1 ||
+              f.unit.toLowerCase().indexOf(kw) !== -1 ||
+              f.grade.indexOf(kw) !== -1 ||
+              f.description.toLowerCase().indexOf(kw) !== -1;
+            return matchGrade && matchKw;
+          });
+
+          if (filtered.length === 0) {
+            formulaList.innerHTML = '<div style="padding:28px 0;text-align:center;font-size:13px;color:var(--text-muted);">找不到符合的公式，請換個關鍵字試試</div>';
+            return;
+          }
+
+          formulaList.innerHTML = '';
+          filtered.forEach(function (f) {
+            var card = document.createElement('div');
+            card.className = 'formula-card';
+
+            var top = document.createElement('div');
+            top.className = 'formula-card-top';
+            top.innerHTML =
+              '<div class="formula-card-title">' +
+                '<span class="grade-tag ' + f.level + '">' + f.grade + '</span>' +
+                '<span class="formula-name">' + f.name + '</span>' +
+              '</div>' +
+              '<div class="formula-card-btns">' +
+                '<button type="button" class="fc-btn-info calc-btn">說明</button>' +
+                '<button type="button" class="fc-btn-apply calc-btn">＋代入</button>' +
+              '</div>';
+
+            var preview = document.createElement('div');
+            preview.className = 'formula-katex-preview scroll-thin';
+            renderKaTeX(preview, f.latex, false);
+
+            card.appendChild(top);
+            card.appendChild(preview);
+
+            card.addEventListener('click', function (e) {
+              if (e.target.closest('.fc-btn-apply')) {
+                e.stopPropagation();
+                applyFormulaToField(f.latex, '完整代入「' + f.name + '」');
+                return;
+              }
+              openFormulaModal(f);
+            });
+
+            formulaList.appendChild(card);
+          });
+        }
+
+        formulaSearchInput.addEventListener('input', renderFormulaList);
+
+        gradeFilterBar.addEventListener('click', function (e) {
+          var btn = e.target.closest('.grade-chip');
+          if (!btn) return;
+          state.selectedGrade = btn.getAttribute('data-grade');
+          var chips = gradeFilterBar.querySelectorAll('.grade-chip');
+          for (var ci = 0; ci < chips.length; ci++) {
+            chips[ci].classList.toggle('active', chips[ci] === btn);
+          }
+          renderFormulaList();
+        });
+
+        formulaModalCloseBtn.addEventListener('click', closeFormulaModal);
+        formulaModal.addEventListener('click', function (e) {
+          if (e.target === formulaModal) closeFormulaModal();
+        });
+        fmInsertTemplateBtn.addEventListener('click', function () {
+          if (state.activeModalFormula) {
+            applyFormulaToField(state.activeModalFormula.templateLatex, '代入「' + state.activeModalFormula.name + '」模板');
+          }
+        });
+        fmInsertRawBtn.addEventListener('click', function () {
+          if (state.activeModalFormula) {
+            applyFormulaToField(state.activeModalFormula.latex, '完整代入「' + state.activeModalFormula.name + '」');
+          }
+        });
+        fmInsertTemplateBtn.addEventListener('click', function () {
+          if (state.activeModalFormula) {
+            applyFormulaToField(state.activeModalFormula.templateLatex, '代入「' + state.activeModalFormula.name + '」完整填空模板');
+          }
+        });
+
+        // 歷史紀錄
+        function renderHistory() {
+          var count = state.history.length;
+          historyCountBadge.textContent = count;
+          historyCountBadge.classList.toggle('hidden', count === 0);
+
+          if (count === 0) {
+            historyList.innerHTML = '<div style="padding:26px 0;text-align:center;font-size:13px;color:var(--text-muted);">尚無計算紀錄<br>按下「計算/求解」後會自動保存在這裡</div>';
+            return;
+          }
+
+          historyList.innerHTML = '';
+          state.history.forEach(function (item) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'history-item calc-btn';
+            btn.innerHTML =
+              '<div style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (item.readable || item.latex) + '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--bg-btn);color:var(--text-sub);">' + (item.angleMode || 'DEG') + '</span>' +
+                '<span style="font-size:15px;font-weight:700;color:var(--text-main);">' + item.display + '</span>' +
+              '</div>';
+            btn.addEventListener('click', function () {
+              setCurrentLatex(item.latex);
+              historyModal.classList.add('hidden');
+              showToast('已載入算式');
+            });
+            historyList.appendChild(btn);
+          });
+        }
+
+        function saveHistory(latex, readable, displayStr, rawVal) {
+          if (state.history.length > 0 && state.history[0].latex === latex && state.history[0].display === displayStr) {
+            return;
+          }
+          state.history.unshift({
+            latex: latex,
+            readable: readable,
+            display: displayStr,
+            rawValue: rawVal,
+            angleMode: state.angleMode
+          });
+          if (state.history.length > 40) state.history.pop();
+          try { localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history)); } catch (e) {}
+          renderHistory();
+        }
+
+        try {
+          var rawHist = localStorage.getItem(STORAGE_KEYS.HISTORY);
+          state.history = rawHist ? JSON.parse(rawHist) : [];
+          if (state.history.length > 0 && state.history[0].rawValue !== null && state.history[0].rawValue !== undefined) {
+            state.lastAns = state.history[0].rawValue;
+          }
+        } catch (e) {
+          state.history = [];
+        }
+        renderHistory();
+
+        historyOpenBtn.addEventListener('click', function () { historyModal.classList.remove('hidden'); });
+        historyCloseBtn.addEventListener('click', function () { historyModal.classList.add('hidden'); });
+        historyModal.addEventListener('click', function (e) {
+          if (e.target === historyModal) historyModal.classList.add('hidden');
+        });
+        clearHistoryBtn.addEventListener('click', function () {
+          state.history = [];
+          try { localStorage.removeItem(STORAGE_KEYS.HISTORY); } catch (e) {}
+          renderHistory();
+          showToast('已清空計算紀錄');
+        });
+
+        // 統一標準 click 事件委派（絕不使用阻斷手機點擊的 mousedown preventDefault）
+        document.addEventListener('click', function (e) {
+          var exampleBtn = e.target.closest('button[data-example]');
+          if (exampleBtn) {
+            setCurrentLatex(exampleBtn.getAttribute('data-example'));
+            historyModal.classList.add('hidden');
+            showToast('已載入範例');
+            return;
+          }
+
+          var latexBtn = e.target.closest('button[data-latex]');
+          if (latexBtn) {
+            insertLatex(latexBtn.getAttribute('data-latex'));
+            return;
+          }
+
+          var actionBtn = e.target.closest('button[data-action]');
+          if (!actionBtn) return;
+          var action = actionBtn.getAttribute('data-action');
+
+          if (action === 'left') {
+            execEditorCommand('moveToPreviousChar');
+          } else if (action === 'right') {
+            execEditorCommand('moveToNextChar');
+          } else if (action === 'backspace') {
+            execEditorCommand('deleteBackward');
+          } else if (action === 'clear') {
+            setCurrentLatex('');
+          } else if (action === 'ans') {
+            if (state.lastAns !== null) {
+              insertLatex(formatNumber(state.lastAns));
+            } else {
+              showToast('尚無上次計算結果');
+            }
+          } else if (action === 'equals') {
+            evaluateCurrentExpression();
+            var res = state.currentEval;
+            if (!res || res.status === 'empty' || res.status === 'incomplete' || res.status === 'error') {
+              showToast('請先輸入完整的算式或方程式');
+              return;
+            }
+            var curLatex = getCurrentLatex();
+            var readable = latexToLineUnicode(curLatex, res.ast);
+            if (res.status === 'ok') {
+              state.lastAns = res.value;
+              saveHistory(curLatex, readable, '= ' + state.lastResultText, res.value);
+              showToast('計算完成：= ' + state.lastResultText);
+            } else if (res.status === 'equation') {
+              var firstRoot = (res.kind === 'roots' && res.roots.length > 0) ? res.roots[0] : null;
+              if (firstRoot !== null) state.lastAns = firstRoot;
+              saveHistory(curLatex, readable, state.lastResultText, firstRoot);
+              showToast('求解完成：' + state.lastResultText);
+            } else if (res.status === 'boolean') {
+              saveHistory(curLatex, readable, state.lastResultText, null);
+              showToast(state.lastResultText);
+            }
+          }
+        });
+
+        // 初始渲染公式庫
+        renderFormulaList();
+      });
+    })();
+  </script>
+</body>
+</html>
