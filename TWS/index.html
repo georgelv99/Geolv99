@@ -48,12 +48,11 @@
     h2 { margin: 0 0 12px; font-size: 1.05rem; color: #1e293b; border-left: 4px solid var(--primary); padding-left: 8px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .card-header h2 { margin: 0; }
-    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .top-bar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
 
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    input[type="text"], input[type="number"], input[type="password"], textarea {
+    input[type="text"], input[type="number"], textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
@@ -82,8 +81,6 @@
     .btn-sell:hover:not(:disabled) { background: #b45309; }
     .btn-danger { background: #fee2e2; color: #b91c1c; padding: 5px 9px; font-size: 0.82rem; }
     .btn-danger:hover:not(:disabled) { background: #fecaca; }
-    .btn-token { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 4px 10px; font-size: 0.8rem; }
-    .btn-token:hover { background: #e2e8f0; }
 
     /* 查股區 */
     .search-grid { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: stretch; }
@@ -189,31 +186,6 @@
     .checkbox-label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.85rem; cursor: pointer; }
     .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }
 
-    /* 密碼驗證彈窗 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #fff;
-      border-radius: 14px;
-      padding: 22px;
-      width: 100%;
-      max-width: 380px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    }
-    .modal-box h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .modal-desc { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
-    .modal-error { color: var(--up); font-size: 0.84rem; margin: 8px 0 0; min-height: 20px; font-weight: 600; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-
     @media (max-width: 820px) {
       .top-bar, .search-grid, .bottom-grid { grid-template-columns: 1fr; }
     }
@@ -225,10 +197,7 @@
     <div class="card">
       <h1>
         <span>台股持股快速觀察板</span>
-        <div class="header-right">
-          <span class="badge" id="statusBadge">即時報價已連線</span>
-          <button class="btn-token" id="resetTokenBtn" title="重新輸入或更改 GAS 存取密碼">🔑 重設密碼</button>
-        </div>
+        <span class="badge">即時報價已連線</span>
       </h1>
       <div class="top-bar">
         <div>
@@ -341,65 +310,12 @@
     </div>
   </div>
 
-  <!-- GAS 存取密碼輸入彈窗 -->
-  <div class="modal-backdrop" id="tokenModal">
-    <div class="modal-box">
-      <h3>🔐 輸入 GAS 存取密碼</h3>
-      <p class="modal-desc">請輸入你在 GAS 設定的 <code>API_TOKEN</code> 密碼。密碼僅儲存在本機瀏覽器，之後開啟將自動帶入。</p>
-      <input type="password" id="tokenInput" placeholder="請輸入存取密碼" autocomplete="current-password" />
-      <div class="modal-error" id="tokenError"></div>
-      <div class="modal-actions">
-        <button class="btn-outline" id="cancelTokenBtn">取消</button>
-        <button class="btn-primary" id="saveTokenBtn">儲存並連線</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = "tw_stock_tracker_v1";
-    const TOKEN_STORAGE_KEY = "tw_stock_api_token_v1";
     const _ENDPOINT_B64 = "aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3Qld5cFpoWGttT2tjQUljalpOMnRIV3NKOFhzRUtVMklGYjE2VG1GOHEwbW1rSHIzN3AxQ0RGa2ZycEN1ZkFERS9leGVj";
 
     function getApiUrl() {
       return atob(_ENDPOINT_B64);
-    }
-
-    function getApiToken() {
-      return (localStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
-    }
-
-    // 防 XSS：將外部文字安全跳脫後再寫入 innerHTML
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    // 密碼彈窗控制
-    function openTokenModal(errorMsg = "") {
-      const modal = document.getElementById("tokenModal");
-      const input = document.getElementById("tokenInput");
-      const errEl = document.getElementById("tokenError");
-      input.value = getApiToken();
-      errEl.textContent = errorMsg;
-      modal.classList.add("open");
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeTokenModal() {
-      document.getElementById("tokenModal").classList.remove("open");
-    }
-
-    function checkAuthFailure(message) {
-      const msg = String(message || "");
-      if (msg.includes("未授權") || msg.includes("密碼錯誤")) {
-        openTokenModal("密碼驗證失敗，請重新輸入與 GAS 相符的密碼。");
-        return true;
-      }
-      return false;
     }
 
     let state = {
@@ -421,14 +337,7 @@
       document.getElementById("totalCapital").value = state.totalCapital;
       document.getElementById("strategyNotes").value = state.notes;
       renderAll();
-
-      if (!getApiToken()) {
-        document.getElementById("historyBody").innerHTML =
-          `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:20px;">請先輸入 GAS 存取密碼以載入紀錄。</td></tr>`;
-        openTokenModal();
-      } else {
-        loadTradeHistory();
-      }
+      loadTradeHistory();
     }
 
     function saveState() {
@@ -436,21 +345,11 @@
     }
 
     async function fetchQuotes(codes) {
-      const token = getApiToken();
-      if (!token) {
-        openTokenModal("請先輸入存取密碼。");
-        throw new Error("尚未設定存取密碼");
-      }
       const url = getApiUrl();
       const sep = url.includes("?") ? "&" : "?";
-      const res = await fetch(
-        `${url}${sep}action=quotes&codes=${encodeURIComponent(codes.join(","))}&token=${encodeURIComponent(token)}`
-      );
+      const res = await fetch(`${url}${sep}action=quotes&codes=${encodeURIComponent(codes.join(","))}`);
       const json = await res.json();
-      if (json.status !== "ok") {
-        checkAuthFailure(json.message);
-        throw new Error(json.message || "查詢失敗");
-      }
+      if (json.status !== "ok") throw new Error(json.message || "查詢失敗");
       return json.data || {};
     }
 
@@ -467,33 +366,33 @@
       if (!code) return;
 
       const preview = document.getElementById("quotePreview");
-      preview.innerHTML = `<span class="quote-meta">查詢 ${escapeHtml(code)} 中...</span>`;
+      preview.innerHTML = `<span class="quote-meta">查詢 ${code} 中...</span>`;
 
       try {
         const dataMap = await fetchQuotes([code]);
         const q = dataMap[code];
         if (!q) {
           currentQuote = null;
-          preview.innerHTML = `<span class="quote-meta" style="color:var(--up);">查無股號 ${escapeHtml(code)}，請確認是否輸入正確。</span>`;
+          preview.innerHTML = `<span class="quote-meta" style="color:var(--up);">查無股號 ${code}，請確認是否輸入正確。</span>`;
           return;
         }
         currentQuote = q;
         preview.innerHTML = `
           <div class="quote-info">
-            <span class="quote-name">${escapeHtml(q.code)} ${escapeHtml(q.name)}</span>
-            <span class="quote-price ${q.change > 0 ? "up" : q.change < 0 ? "down" : "flat"}">${Number(q.price).toFixed(2)}</span>
-            <span>${formatChangeHtml(Number(q.change) || 0, Number(q.changePct) || 0)}</span>
-            <span class="quote-meta">量：${(Number(q.volume) || 0).toLocaleString()} 張</span>
+            <span class="quote-name">${q.code} ${q.name}</span>
+            <span class="quote-price ${q.change > 0 ? "up" : q.change < 0 ? "down" : "flat"}">${q.price.toFixed(2)}</span>
+            <span>${formatChangeHtml(q.change, q.changePct)}</span>
+            <span class="quote-meta">量：${q.volume.toLocaleString()} 張</span>
           </div>
           <div class="add-controls">
             <input type="number" id="addShares" placeholder="張數" step="0.001" min="0" value="1" title="持股張數" />
-            <input type="number" id="addCost" placeholder="成本價" step="0.01" min="0" value="${Number(q.price)}" title="買進成本" />
+            <input type="number" id="addCost" placeholder="成本價" step="0.01" min="0" value="${q.price}" title="買進成本" />
             <button class="btn-primary" id="addHoldingBtn">＋加入持股</button>
           </div>
         `;
         document.getElementById("addHoldingBtn").addEventListener("click", addCurrentToHoldings);
       } catch (err) {
-        preview.innerHTML = `<span class="quote-meta" style="color:var(--up);">查詢錯誤：${escapeHtml(err.message)}</span>`;
+        preview.innerHTML = `<span class="quote-meta" style="color:var(--up);">查詢錯誤：${err.message}</span>`;
       }
     }
 
@@ -573,28 +472,26 @@
 
           const profitClass = profit > 0 ? "up" : profit < 0 ? "down" : "flat";
           const profitSign = profit > 0 ? "+" : "";
-          const safeCode = escapeHtml(h.code);
-          const safeName = escapeHtml(h.name);
 
           return `
             <tr>
-              <td><strong>${safeCode}</strong></td>
-              <td>${safeName}</td>
-              <td class="${h.change > 0 ? "up" : h.change < 0 ? "down" : "flat"}">${Number(h.price).toFixed(2)}</td>
-              <td>${formatChangeHtml(Number(h.change) || 0, Number(h.changePct) || 0)}</td>
-              <td>${(Number(h.volume) || 0).toLocaleString()}</td>
-              <td><input type="number" class="inline-edit" step="0.001" min="0" value="${Number(h.shares)}" onchange="updateHolding(${idx}, 'shares', this.value)" /></td>
+              <td><strong>${h.code}</strong></td>
+              <td>${h.name}</td>
+              <td class="${h.change > 0 ? "up" : h.change < 0 ? "down" : "flat"}">${h.price.toFixed(2)}</td>
+              <td>${formatChangeHtml(h.change, h.changePct)}</td>
+              <td>${(h.volume || 0).toLocaleString()}</td>
+              <td><input type="number" class="inline-edit" step="0.001" min="0" value="${h.shares}" onchange="updateHolding(${idx}, 'shares', this.value)" /></td>
               <td><strong>${weightPct.toFixed(1)}%</strong></td>
-              <td><input type="number" class="inline-edit" step="0.01" min="0" value="${Number(h.cost)}" onchange="updateHolding(${idx}, 'cost', this.value)" /></td>
+              <td><input type="number" class="inline-edit" step="0.01" min="0" value="${h.cost}" onchange="updateHolding(${idx}, 'cost', this.value)" /></td>
               <td class="${profitClass}">${profitSign}${Math.round(profit).toLocaleString()} (${profitSign}${profitPct.toFixed(2)}%)</td>
               <td><button class="btn-danger" onclick="removeHolding(${idx})">刪除</button></td>
             </tr>
             <tr class="sell-subrow">
               <td colspan="10">
                 <div class="sell-bar">
-                  <strong>↳ 賣出 ${safeCode}：</strong>
-                  <label>賣出張數 <input type="number" id="sell-shares-${idx}" step="0.001" min="0" value="${Number(h.shares)}" oninput="updateInlineSellPreview(${idx})" /></label>
-                  <label>賣出價格 <input type="number" id="sell-price-${idx}" step="0.01" min="0" value="${Number(h.price)}" oninput="updateInlineSellPreview(${idx})" /></label>
+                  <strong>↳ 賣出 ${h.code}：</strong>
+                  <label>賣出張數 <input type="number" id="sell-shares-${idx}" step="0.001" min="0" value="${h.shares}" oninput="updateInlineSellPreview(${idx})" /></label>
+                  <label>賣出價格 <input type="number" id="sell-price-${idx}" step="0.01" min="0" value="${h.price}" oninput="updateInlineSellPreview(${idx})" /></label>
                   <span id="sell-preview-${idx}">預估損益：<strong class="${profitClass}">${profitSign}${Math.round(profit).toLocaleString()} 元 (${profitSign}${profitPct.toFixed(2)}%)</strong></span>
                   <button class="btn-sell" id="sell-btn-${idx}" onclick="executeSell(${idx})">確認賣出並存入試算表</button>
                 </div>
@@ -618,6 +515,19 @@
         <span>未實現損益：<strong class="${profitClass}">${sign}${Math.round(totalProfit).toLocaleString()} 元 (${sign}${totalProfitPct.toFixed(2)}%)</strong></span>
       `;
 
+      renderSummary();
+    }
+
+    // 4. 產生持股狀況摘要 + 近三日成交紀錄
+    function renderSummary() {
+      const capital = Number(state.totalCapital) || 0;
+      let totalInvested = 0;
+      state.holdings.forEach(h => {
+        totalInvested += h.cost * h.shares * 1000;
+      });
+      const usedPct = capital > 0 ? (totalInvested / capital) * 100 : 0;
+      const cashPct = Math.max(0, 100 - usedPct);
+
       let summary = "";
       if (state.holdings.length === 0) {
         summary = "目前現金100%。";
@@ -631,6 +541,27 @@
         const cashStr = Number.isInteger(+cashPct.toFixed(1)) ? Math.round(cashPct) : cashPct.toFixed(1);
         summary = `${parts.join("；")}，目前現金${cashStr}%。`;
       }
+
+      // 篩選三天內的賣出成交紀錄
+      const threeDaysAgo = new Date();
+      threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+      threeDaysAgo.setHours(0, 0, 0, 0);
+
+      const recentTrades = allHistoryRecords.filter(r => {
+        const d = new Date(r.date + "T00:00:00");
+        return !isNaN(d) && d >= threeDaysAgo;
+      });
+
+      if (recentTrades.length > 0) {
+        const tradeParts = recentTrades.map(r => {
+          const invested = r.cost * r.shares * 1000;
+          const pct = capital > 0 ? (invested / capital) * 100 : 0;
+          const pctStr = Number.isInteger(+pct.toFixed(1)) ? Math.round(pct) : pct.toFixed(1);
+          return `${pctStr}%資金的${r.code}賣在${r.sellPrice}，成本${r.cost}`;
+        });
+        summary += `\n近三日成交：${tradeParts.join("；")}。`;
+      }
+
       document.getElementById("summaryText").textContent = summary;
     }
 
@@ -650,12 +581,6 @@
 
     // 執行賣出並寫入試算表
     window.executeSell = async function(idx) {
-      const token = getApiToken();
-      if (!token) {
-        openTokenModal("請先輸入存取密碼。");
-        return;
-      }
-
       const h = state.holdings[idx];
       const shares = parseFloat(document.getElementById(`sell-shares-${idx}`).value) || 0;
       const sellPrice = parseFloat(document.getElementById(`sell-price-${idx}`).value) || 0;
@@ -673,7 +598,6 @@
           method: "POST",
           body: JSON.stringify({
             action: "sell",
-            token: token,
             code: h.code,
             name: h.name,
             shares: shares,
@@ -682,10 +606,7 @@
           })
         });
         const json = await res.json();
-        if (json.status !== "ok") {
-          checkAuthFailure(json.message);
-          throw new Error(json.message || "寫入失敗");
-        }
+        if (json.status !== "ok") throw new Error(json.message || "寫入失敗");
 
         if (shares >= h.shares) {
           state.holdings.splice(idx, 1);
@@ -705,25 +626,17 @@
     // 3. 讀取與篩選近期損益表
     async function loadTradeHistory() {
       const tbody = document.getElementById("historyBody");
-      const token = getApiToken();
-      if (!token) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:20px;">請先輸入 GAS 存取密碼以載入紀錄。</td></tr>`;
-        return;
-      }
-
       try {
         const url = getApiUrl();
         const sep = url.includes("?") ? "&" : "?";
-        const res = await fetch(`${url}${sep}action=history&token=${encodeURIComponent(token)}`);
+        const res = await fetch(`${url}${sep}action=history`);
         const json = await res.json();
-        if (json.status !== "ok") {
-          checkAuthFailure(json.message);
-          throw new Error(json.message || "讀取失敗");
-        }
+        if (json.status !== "ok") throw new Error(json.message || "讀取失敗");
         allHistoryRecords = json.data || [];
         renderHistory();
+        renderSummary();
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--up); padding:18px;">無法讀取試算表紀錄：${escapeHtml(err.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--up); padding:18px;">無法讀取試算表紀錄：${err.message}</td></tr>`;
         document.getElementById("historyStats").innerHTML = "";
       }
     }
@@ -749,28 +662,20 @@
       let winCount = 0;
 
       tbody.innerHTML = filtered.map(r => {
-        const profit = Number(r.profit) || 0;
-        const profitPct = Number(r.profitPct) || 0;
-        totalProfit += profit;
-        if (profit > 0) winCount++;
-        const cls = profit > 0 ? "up" : profit < 0 ? "down" : "flat";
-        const sign = profit > 0 ? "+" : "";
-        const safeCode = escapeHtml(r.code);
-        const safeName = escapeHtml(r.name);
-        const safeDate = escapeHtml(r.date);
-
+        totalProfit += r.profit;
+        if (r.profit > 0) winCount++;
+        const cls = r.profit > 0 ? "up" : r.profit < 0 ? "down" : "flat";
+        const sign = r.profit > 0 ? "+" : "";
         return `
           <tr>
-            <td>${safeDate}</td>
-            <td><strong>${safeCode}</strong> ${safeName}</td>
-            <td>${Number(r.shares) || 0}</td>
-            <td>${(Number(r.cost) || 0).toFixed(2)}</td>
-            <td>${(Number(r.sellPrice) || 0).toFixed(2)}</td>
-            <td class="${cls}">${sign}${Math.round(profit).toLocaleString()}</td>
-            <td class="${cls}">${sign}${profitPct.toFixed(2)}%</td>
-            <td>
-              <button class="btn-danger" data-row="${Number(r.row)}" data-code="${safeCode}" onclick="deleteHistoryRecord(this)">刪除</button>
-            </td>
+            <td>${r.date}</td>
+            <td><strong>${r.code}</strong> ${r.name}</td>
+            <td>${r.shares}</td>
+            <td>${r.cost.toFixed(2)}</td>
+            <td>${r.sellPrice.toFixed(2)}</td>
+            <td class="${cls}">${sign}${Math.round(r.profit).toLocaleString()}</td>
+            <td class="${cls}">${sign}${r.profitPct.toFixed(2)}%</td>
+            <td><button class="btn-danger" onclick="deleteHistoryRecord(${r.row}, this)">刪除</button></td>
           </tr>
         `;
       }).join("");
@@ -786,34 +691,18 @@
       `;
     }
 
-    // 刪除試算表中的交易紀錄（帶入股號防誤刪）
-    window.deleteHistoryRecord = async function(btn) {
-      const token = getApiToken();
-      if (!token) {
-        openTokenModal("請先輸入存取密碼。");
-        return;
-      }
-      const row = Number(btn.dataset.row);
-      const code = btn.dataset.code || "";
-
-      if (!confirm(`確定要從試算表永久刪除這筆 ${code} 交易紀錄嗎？`)) return;
+    // 刪除試算表中的交易紀錄
+    window.deleteHistoryRecord = async function(row, btn) {
+      if (!confirm("確定要從試算表永久刪除這筆交易紀錄嗎？")) return;
       btn.textContent = "刪除中...";
       btn.disabled = true;
       try {
         const res = await fetch(getApiUrl(), {
           method: "POST",
-          body: JSON.stringify({
-            action: "deleteHistory",
-            token: token,
-            row: row,
-            code: code
-          })
+          body: JSON.stringify({ action: "deleteHistory", row: row })
         });
         const json = await res.json();
-        if (json.status !== "ok") {
-          checkAuthFailure(json.message);
-          throw new Error(json.message || "刪除失敗");
-        }
+        if (json.status !== "ok") throw new Error(json.message || "刪除失敗");
         await loadTradeHistory();
       } catch (err) {
         alert("刪除紀錄失敗：" + err.message);
@@ -834,26 +723,7 @@
       renderAll();
     };
 
-    // 密碼彈窗事件綁定
-    function submitTokenModal() {
-      const val = document.getElementById("tokenInput").value.trim();
-      if (!val) {
-        document.getElementById("tokenError").textContent = "密碼不可為空白。";
-        return;
-      }
-      localStorage.setItem(TOKEN_STORAGE_KEY, val);
-      closeTokenModal();
-      loadTradeHistory();
-    }
-
-    document.getElementById("resetTokenBtn").addEventListener("click", () => openTokenModal());
-    document.getElementById("cancelTokenBtn").addEventListener("click", closeTokenModal);
-    document.getElementById("saveTokenBtn").addEventListener("click", submitTokenModal);
-    document.getElementById("tokenInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") submitTokenModal();
-    });
-
-    // 一般事件綁定
+    // 事件綁定
     document.getElementById("searchBtn").addEventListener("click", handleSearch);
     document.getElementById("stockCodeInput").addEventListener("keydown", e => {
       if (e.key === "Enter") handleSearch();
