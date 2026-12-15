@@ -329,12 +329,12 @@
 
     function getAuthQuery() {
       const p = encodeURIComponent(state.password || "");
-      return `&pwd=${p}&password=${p}&pin=${p}`;
+      return `&token=${p}&api_token=${p}&API_TOKEN=${p}&pwd=${p}&password=${p}`;
     }
 
     function getAuthBody() {
       const p = state.password || "";
-      return { pwd: p, password: p, pin: p };
+      return { token: p, api_token: p, API_TOKEN: p, pwd: p, password: p };
     }
 
     let state = {
