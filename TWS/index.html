@@ -49,10 +49,11 @@
     .card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .card-header h2 { margin: 0; }
 
-    .top-bar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+    .top-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+    .pwd-row { display: flex; gap: 6px; }
 
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    input[type="text"], input[type="number"], textarea {
+    input[type="text"], input[type="number"], input[type="password"], textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
@@ -71,6 +72,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, opacity 0.15s;
+      white-space: nowrap;
     }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -205,6 +207,13 @@
           <input type="number" id="totalCapital" min="0" step="10000" value="1000000" />
         </div>
         <div>
+          <label for="apiPassword">存取密碼（GAS 驗證用，自動記住）</label>
+          <div class="pwd-row">
+            <input type="password" id="apiPassword" placeholder="請輸入密碼後按套用" />
+            <button class="btn-outline" id="applyPwdBtn">套用</button>
+          </div>
+        </div>
+        <div>
           <button class="btn-primary" id="refreshAllBtn" style="width: 100%; padding: 9px 20px;">更新全部報價</button>
         </div>
       </div>
@@ -318,8 +327,19 @@
       return atob(_ENDPOINT_B64);
     }
 
+    function getAuthQuery() {
+      const p = encodeURIComponent(state.password || "");
+      return `&pwd=${p}&password=${p}&pin=${p}`;
+    }
+
+    function getAuthBody() {
+      const p = state.password || "";
+      return { pwd: p, password: p, pin: p };
+    }
+
     let state = {
       totalCapital: 1000000,
+      password: "",
       holdings: [],
       notes: "以18日線跟50日線，輔以MACD判斷多空。"
     };
@@ -335,6 +355,7 @@
       } catch (e) { console.error(e); }
 
       document.getElementById("totalCapital").value = state.totalCapital;
+      document.getElementById("apiPassword").value = state.password || "";
       document.getElementById("strategyNotes").value = state.notes;
       renderAll();
       loadTradeHistory();
@@ -347,7 +368,7 @@
     async function fetchQuotes(codes) {
       const url = getApiUrl();
       const sep = url.includes("?") ? "&" : "?";
-      const res = await fetch(`${url}${sep}action=quotes&codes=${encodeURIComponent(codes.join(","))}`);
+      const res = await fetch(`${url}${sep}action=quotes&codes=${encodeURIComponent(codes.join(","))}${getAuthQuery()}`);
       const json = await res.json();
       if (json.status !== "ok") throw new Error(json.message || "查詢失敗");
       return json.data || {};
@@ -542,7 +563,6 @@
         summary = `${parts.join("；")}，目前現金${cashStr}%。`;
       }
 
-      // 篩選三天內的賣出成交紀錄
       const threeDaysAgo = new Date();
       threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
       threeDaysAgo.setHours(0, 0, 0, 0);
@@ -597,6 +617,7 @@
         const res = await fetch(getApiUrl(), {
           method: "POST",
           body: JSON.stringify({
+            ...getAuthBody(),
             action: "sell",
             code: h.code,
             name: h.name,
@@ -629,7 +650,7 @@
       try {
         const url = getApiUrl();
         const sep = url.includes("?") ? "&" : "?";
-        const res = await fetch(`${url}${sep}action=history`);
+        const res = await fetch(`${url}${sep}action=history${getAuthQuery()}`);
         const json = await res.json();
         if (json.status !== "ok") throw new Error(json.message || "讀取失敗");
         allHistoryRecords = json.data || [];
@@ -699,7 +720,7 @@
       try {
         const res = await fetch(getApiUrl(), {
           method: "POST",
-          body: JSON.stringify({ action: "deleteHistory", row: row })
+          body: JSON.stringify({ ...getAuthBody(), action: "deleteHistory", row: row })
         });
         const json = await res.json();
         if (json.status !== "ok") throw new Error(json.message || "刪除失敗");
@@ -723,7 +744,20 @@
       renderAll();
     };
 
+    // 儲存密碼並重新讀取
+    function applyPassword() {
+      state.password = document.getElementById("apiPassword").value.trim();
+      saveState();
+      loadTradeHistory();
+      if (state.holdings.length > 0) refreshAllQuotes();
+    }
+
     // 事件綁定
+    document.getElementById("applyPwdBtn").addEventListener("click", applyPassword);
+    document.getElementById("apiPassword").addEventListener("keydown", e => {
+      if (e.key === "Enter") applyPassword();
+    });
+
     document.getElementById("searchBtn").addEventListener("click", handleSearch);
     document.getElementById("stockCodeInput").addEventListener("keydown", e => {
       if (e.key === "Enter") handleSearch();
