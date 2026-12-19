@@ -535,7 +535,17 @@
     .news-img-wrap { width: 100%; aspect-ratio: 16 / 9; background: var(--surface-alt); overflow: hidden; }
     .news-img { width: 100%; height: 100%; object-fit: cover; }
     .news-body { padding: 0.95rem; display: flex; flex-direction: column; flex: 1; gap: 0.45rem; }
-    .news-title { font-size: 0.96rem; font-weight: 700; line-height: 1.4; }
+    .news-source-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .news-title { font-size: 0.96rem; font-weight: 700; line-height: 1.45; }
     .news-desc {
       font-size: 0.82rem;
       color: var(--text-secondary);
@@ -1410,6 +1420,21 @@
         }
       }
 
+      async function fetchTextWithTimeout(url, timeoutMs = 8000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.text();
+        } catch (err) {
+          if (err && err.name === "AbortError") throw new Error("連線逾時");
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       /* ========================================================================
          4. 應用程式全域狀態
          ======================================================================== */
@@ -1433,7 +1458,8 @@
         eventData: null,
         data: null,
         activeTab: "boxscore",
-        selectedTeamIdx: 0
+        selectedTeamIdx: 0,
+        hasHistoryState: false
       };
 
       const f1Replay = {
@@ -1651,10 +1677,21 @@
       }
 
       /* ========================================================================
-         7. NBA & MLB 官網級 Box Score 詳情彈窗
+         7. NBA & MLB 官網級 Box Score 詳情彈窗 (支援瀏覽器上一頁關閉)
          ======================================================================== */
-      function closeModal() {
-        document.getElementById("modalBackdrop")?.classList.remove("open");
+      function closeModal(fromPopState = false) {
+        const backdrop = document.getElementById("modalBackdrop");
+        if (!backdrop || !backdrop.classList.contains("open")) return;
+        backdrop.classList.remove("open");
+
+        if (!fromPopState && modalState.hasHistoryState) {
+          modalState.hasHistoryState = false;
+          try {
+            window.history.back();
+          } catch { /* ignore */ }
+        } else {
+          modalState.hasHistoryState = false;
+        }
       }
 
       async function openGameModal(sport, eventId) {
@@ -1662,6 +1699,8 @@
         const titleEl = document.getElementById("modalTitle");
         const bodyEl = document.getElementById("modalBody");
         if (!backdrop || !titleEl || !bodyEl) return;
+
+        const wasOpen = backdrop.classList.contains("open");
 
         modalState.sport = sport;
         modalState.eventId = String(eventId);
@@ -1677,6 +1716,13 @@
             <div style="font-weight:700;">載入官方 Box Score 與詳細數據中...</div>
           </div>`;
         backdrop.classList.add("open");
+
+        if (!wasOpen && !modalState.hasHistoryState) {
+          try {
+            window.history.pushState({ modalOpen: true, sport, eventId: String(eventId) }, "");
+            modalState.hasHistoryState = true;
+          } catch { /* ignore in restricted environments */ }
+        }
 
         const safeId = encodeURIComponent(eventId);
         const url = sport === "nba"
@@ -2335,47 +2381,175 @@
       }
 
       /* ========================================================================
-         9. 新聞抓取 (NBA / MLB / F1)
+         9. 中文最新新聞抓取 (NBA / MLB / F1 — Google 新聞台灣繁中 + 多層備援)
          ======================================================================== */
+      function normalizeNewsDate(dateStr) {
+        if (!dateStr) return "";
+        const s = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) {
+          return s.replace(" ", "T") + "Z";
+        }
+        return s;
+      }
+
+      function stripHtmlTags(html) {
+        if (!html) return "";
+        try {
+          const doc = new DOMParser().parseFromString(String(html), "text/html");
+          return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+        } catch {
+          return String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        }
+      }
+
+      function parseZhNewsTitle(rawTitle, fallbackSource = "") {
+        const clean = String(rawTitle || "").trim();
+        const idx = clean.lastIndexOf(" - ");
+        if (idx > 0 && idx < clean.length - 3) {
+          return {
+            title: clean.slice(0, idx).trim(),
+            source: clean.slice(idx + 3).trim() || fallbackSource
+          };
+        }
+        return { title: clean || "最新報導", source: fallbackSource };
+      }
+
+      function parseRssXmlToArticles(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+        if (doc.querySelector("parsererror")) throw new Error("RSS XML 解析失敗");
+        const items = Array.from(doc.querySelectorAll("item"));
+        return items.map(item => {
+          const rawTitle = item.querySelector("title")?.textContent || "";
+          const sourceTag = item.querySelector("source")?.textContent || "";
+          const { title, source } = parseZhNewsTitle(rawTitle, sourceTag);
+          const link = item.querySelector("link")?.textContent?.trim() || "#";
+          const pubDate = normalizeNewsDate(item.querySelector("pubDate")?.textContent || "");
+          const desc = stripHtmlTags(item.querySelector("description")?.textContent || "");
+          return { title, source: source || "中文媒體", link, pubDate, desc, img: "" };
+        }).filter(x => x.title && x.link !== "#");
+      }
+
+      async function translateToZhTw(text) {
+        if (!text) return "";
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=${encodeURIComponent(text)}`;
+          const data = await fetchWithTimeout(url, 6000);
+          if (Array.isArray(data?.[0])) {
+            return data[0].map(seg => seg?.[0] || "").join("").trim() || text;
+          }
+          return text;
+        } catch {
+          return text;
+        }
+      }
+
       async function fetchNews(sport) {
         renderSkeleton(6);
-        const urlMap = {
-          nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news",
-          mlb: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news",
-          f1: "https://site.api.espn.com/apis/site/v2/sports/racing/f1/news"
+        const queryMap = {
+          nba: "NBA 籃球 when:7d",
+          mlb: "MLB 大聯盟 OR 美國職棒 when:7d",
+          f1: "F1 賽車 OR 一級方程式 when:14d"
         };
+        const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(queryMap[sport])}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
+
+        let articles = [];
+        let lastErr = null;
+
+        // 第 1 層：rss2json 轉換 Google 新聞台灣繁中 RSS
         try {
-          const data = await fetchWithTimeout(urlMap[sport], 8000);
-          updateLastUpdated();
-          const articles = data?.articles || [];
-          const area = document.getElementById("contentArea");
-          if (!area) return;
-
-          if (!articles.length) {
-            area.innerHTML = `<div class="state-box"><div class="state-icon">📰</div><div class="state-title">目前暫無最新新聞</div></div>`;
-            return;
+          const data = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, 8000);
+          if (data?.status === "ok" && Array.isArray(data.items) && data.items.length) {
+            articles = data.items.map(it => {
+              const { title, source } = parseZhNewsTitle(it.title, it.author || "");
+              return {
+                title,
+                source: source || "中文媒體",
+                link: it.link || "#",
+                pubDate: normalizeNewsDate(it.pubDate),
+                desc: stripHtmlTags(it.description || ""),
+                img: it.thumbnail || ""
+              };
+            }).filter(x => x.title && x.link !== "#");
           }
-
-          area.innerHTML = `<div class="cards-grid">${articles.slice(0, 12).map(a => {
-            const img = a?.images?.[0]?.url || "";
-            const href = a?.links?.web?.href || "#";
-            const pub = formatTaipeiMDHM(a?.published);
-            return `
-              <a class="news-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
-                ${img ? `<div class="news-img-wrap"><img class="news-img" src="${escapeHtml(img)}" alt="${escapeHtml(a.headline || "")}" loading="lazy" /></div>` : ""}
-                <div class="news-body">
-                  <div class="news-title">${escapeHtml(a.headline || "最新報導")}</div>
-                  ${a.description ? `<div class="news-desc">${escapeHtml(a.description)}</div>` : ""}
-                  <div class="news-meta">
-                    <span>${pub} (台灣)</span>
-                    <span class="news-link">閱讀全文 ↗</span>
-                  </div>
-                </div>
-              </a>`;
-          }).join("")}</div>`;
         } catch (err) {
-          renderErrorBox(`取得 ${sport.toUpperCase()} 新聞失敗 (${err.message})`);
+          lastErr = err;
         }
+
+        // 第 2 層：allorigins 代理直接解析 Google 新聞 RSS XML
+        if (!articles.length) {
+          try {
+            const xml = await fetchTextWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, 8000);
+            articles = parseRssXmlToArticles(xml);
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+
+        // 第 3 層：codetabs 代理直接解析 Google 新聞 RSS XML
+        if (!articles.length) {
+          try {
+            const xml = await fetchTextWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rssUrl)}`, 8000);
+            articles = parseRssXmlToArticles(xml);
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+
+        // 第 4 層（最終備援）：ESPN 新聞即時翻譯為繁體中文
+        if (!articles.length) {
+          const espnMap = {
+            nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news",
+            mlb: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news",
+            f1: "https://site.api.espn.com/apis/site/v2/sports/racing/f1/news"
+          };
+          try {
+            const data = await fetchWithTimeout(espnMap[sport], 8000);
+            const rawList = (data?.articles || []).slice(0, 10);
+            articles = await Promise.all(rawList.map(async a => {
+              const zhTitle = await translateToZhTw(a.headline || "最新報導");
+              const zhDesc = a.description ? await translateToZhTw(a.description) : "";
+              return {
+                title: zhTitle,
+                source: "ESPN 編譯",
+                link: a?.links?.web?.href || "#",
+                pubDate: a?.published || "",
+                desc: zhDesc,
+                img: a?.images?.[0]?.url || ""
+              };
+            }));
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+
+        const area = document.getElementById("contentArea");
+        if (!area) return;
+
+        if (!articles.length) {
+          renderErrorBox(`取得 ${sport.toUpperCase()} 中文新聞失敗 (${lastErr?.message || "暫無資料"})`);
+          return;
+        }
+
+        updateLastUpdated();
+        articles.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
+
+        area.innerHTML = `<div class="cards-grid">${articles.slice(0, 15).map(a => {
+          const pub = formatTaipeiMDHM(a.pubDate);
+          const cleanDesc = a.desc && !a.desc.startsWith(a.title.slice(0, 14)) ? a.desc : "";
+          return `
+            <a class="news-card" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">
+              ${a.img ? `<div class="news-img-wrap"><img class="news-img" src="${escapeHtml(a.img)}" alt="${escapeHtml(a.title)}" loading="lazy" /></div>` : ""}
+              <div class="news-body">
+                ${a.source ? `<span class="news-source-tag">${escapeHtml(a.source)}</span>` : ""}
+                <div class="news-title">${escapeHtml(a.title)}</div>
+                ${cleanDesc ? `<div class="news-desc">${escapeHtml(cleanDesc)}</div>` : ""}
+                <div class="news-meta">
+                  <span>${pub} (台灣)</span>
+                  <span class="news-link">閱讀全文 ↗</span>
+                </div>
+              </div>
+            </a>`;
+        }).join("")}</div>`;
       }
 
       /* ========================================================================
@@ -3404,6 +3578,14 @@
               renderModalContent();
             } else if (act === "retry-modal") {
               openGameModal(modalState.sport, modalState.eventId);
+            }
+          });
+
+          // 攔截瀏覽器 / 手機上一頁：在 Box Score 開啟時只關閉彈窗
+          window.addEventListener("popstate", () => {
+            const modalEl = document.getElementById("modalBackdrop");
+            if (modalEl && modalEl.classList.contains("open")) {
+              closeModal(true);
             }
           });
 
