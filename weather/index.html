@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="sky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>台灣氣象</title>
+    <meta name="description" content="台灣 22 縣市即時氣象、24 小時趨勢、一週預報、近 3 日地震資訊與衛星／雷達圖資。">
+    <meta name="theme-color" content="#e0f2fe" id="metaThemeColor">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="台灣氣象">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <style>
+        /* =====================================================================
+           五組主題色系 CSS 變數定義
+           ===================================================================== */
+        :root, [data-theme="sky"] {
+            --bg-solid: #e0f2fe;
+            --bg-page: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 55%, #e2e8f0 100%);
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-sub: #f0f9ff;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-sec: #475569;
+            --text-muted: #64748b;
+            --border: #bae6fd;
+            --accent: #0284c7;
+            --accent-soft: #e0f2fe;
+            --shadow: 0 8px 24px rgba(2, 132, 199, 0.10);
+            --chart-temp: #f97316;
+            --chart-temp-fill: rgba(249, 115, 22, 0.14);
+            --chart-min: #0284c7;
+            --chart-rain: #0ea5e9;
+            --chart-grid: rgba(148, 163, 184, 0.28);
+            --chart-text: #475569;
+        }
+
+        [data-theme="aurora"] {
+            --bg-solid: #0b1120;
+            --bg-page: linear-gradient(180deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+            --bg-card: rgba(30, 41, 59, 0.90);
+            --bg-sub: rgba(15, 23, 42, 0.72);
+            --bg-input: #0f172a;
+            --text-main: #f8fafc;
+            --text-sec: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+            --chart-temp: #fb923c;
+            --chart-temp-fill: rgba(251, 146, 60, 0.16);
+            --chart-min: #38bdf8;
+            --chart-rain: #34d399;
+            --chart-grid: rgba(148, 163, 184, 0.18);
+            --chart-text: #cbd5e1;
+        }
+
+        [data-theme="sunset"] {
+            --bg-solid: #ffedd5;
+            --bg-page: linear-gradient(180deg, #ffedd5 0%, #fff7ed 55%, #fee2e2 100%);
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-sub: #fff7ed;
+            --bg-input: #ffffff;
+            --text-main: #431407;
+            --text-sec: #7c2d12;
+            --text-muted: #9a3412;
+            --border: #fed7aa;
+            --accent: #ea580c;
+            --accent-soft: #ffedd5;
+            --shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
+            --chart-temp: #ea580c;
+            --chart-temp-fill: rgba(234, 88, 12, 0.14);
+            --chart-min: #d97706;
+            --chart-rain: #0284c7;
+            --chart-grid: rgba(194, 65, 12, 0.15);
+            --chart-text: #7c2d12;
+        }
+
+        [data-theme="mint"] {
+            --bg-solid: #d1fae5;
+            --bg-page: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 55%, #e0f2fe 100%);
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-sub: #ecfdf5;
+            --bg-input: #ffffff;
+            --text-main: #064e3b;
+            --text-sec: #065f46;
+            --text-muted: #047857;
+            --border: #a7f3d0;
+            --accent: #059669;
+            --accent-soft: #d1fae5;
+            --shadow: 0 8px 24px rgba(5, 150, 105, 0.10);
+            --chart-temp: #f59e0b;
+            --chart-temp-fill: rgba(245, 158, 11, 0.14);
+            --chart-min: #059669;
+            --chart-rain: #0284c7;
+            --chart-grid: rgba(4, 120, 87, 0.16);
+            --chart-text: #065f46;
+        }
+
+        [data-theme="morandi"] {
+            --bg-solid: #ede9fe;
+            --bg-page: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 55%, #e7e5e4 100%);
+            --bg-card: rgba(255, 255, 255, 0.90);
+            --bg-sub: #f5f3ff;
+            --bg-input: #ffffff;
+            --text-main: #2e1065;
+            --text-sec: #5b21b6;
+            --text-muted: #6d28d9;
+            --border: #ddd6fe;
+            --accent: #7c3aed;
+            --accent-soft: #ede9fe;
+            --shadow: 0 8px 24px rgba(124, 58, 237, 0.10);
+            --chart-temp: #e11d48;
+            --chart-temp-fill: rgba(225, 29, 72, 0.12);
+            --chart-min: #7c3aed;
+            --chart-rain: #2563eb;
+            --chart-grid: rgba(109, 40, 217, 0.16);
+            --chart-text: #5b21b6;
+        }
+
+        /* =====================================================================
+           基礎排版與共用元件
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background-color: var(--bg-solid);
+            overscroll-behavior-y: contain;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-solid);
+            background-image: var(--bg-page);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            line-height: 1.45;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        input, textarea, select, .eq-loc, .alert-desc {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .install-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .install-bar.show {
+            display: flex;
+        }
+
+        .install-bar-text {
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .install-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .install-btn {
+            padding: 5px 10px;
+            border-radius: 99px;
+            border: none;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .install-dismiss {
+            width: 24px;
+            height: 24px;
+            border-radius: 99px;
+            border: none;
+            background: transparent;
+            color: var(--text-sec);
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .subcard {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        /* =====================================================================
+           頂部標題與地點選擇列
+           ===================================================================== */
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .app-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .select-ctrl {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            min-height: 36px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .loc-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .loc-row .select-ctrl {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 0 2px;
+        }
+
+        /* =====================================================================
+           區塊標題與圖例
+           ===================================================================== */
+        .sec-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sec-title {
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-main);
+        }
+
+        .accent-bar {
+            width: 4px;
+            height: 16px;
+            border-radius: 99px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sec);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* =====================================================================
+           區塊一：今日氣象
+           ===================================================================== */
+        .today-grid {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .today-left {
+            padding: 10px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .current-datetime {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .weather-emoji {
+            font-size: 38px;
+            line-height: 1.1;
+            margin-bottom: 4px;
+            user-select: none;
+        }
+
+        .condition-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sec);
+            margin-bottom: 4px;
+        }
+
+        .temp-wrap {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .temp-main {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .temp-unit {
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 3px;
+            margin-left: 1px;
+            color: var(--text-sec);
+        }
+
+        .feels-like {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding-top: 6px;
+            border-top: 1px solid var(--border);
+            width: 88%;
+        }
+
+        .today-right {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hourly-tri-layout {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            height: 164px;
+        }
+
+        .hourly-axis-col {
+            flex-shrink: 0;
+            height: 164px;
+        }
+
+        .hourly-scroll-col {
+            flex: 1;
+            min-width: 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .hourly-scroll-col::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .hourly-scroll-col::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 99px;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            user-select: none;
+        }
+
+        /* 詳細資訊欄：確保「溫」與「降」兩字完全垂直對齊 */
+        .detail-bar {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .detail-time {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding-right: 12px;
+            border-right: 1px solid var(--border);
+        }
+
+        .detail-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 20px auto 1fr;
+            align-items: center;
+            column-gap: 4px;
+        }
+
+        .detail-ico {
+            text-align: center;
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .detail-lbl {
+            text-align: left;
+            color: var(--text-sec);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .detail-val {
+            text-align: right;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .svg-node {
+            cursor: pointer;
+        }
+
+        /* =====================================================================
+           區塊二：一週氣象預報
+           ===================================================================== */
+        .weekly-svg-wrap {
+            width: 100%;
+            height: 185px;
+        }
+
+        .weekly-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 2px 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .weekly-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-card {
+            flex: 0 0 74px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 8px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .day-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .day-card:active {
+            transform: scale(0.96);
+        }
+
+        .day-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sec);
+        }
+
+        .day-ico {
+            font-size: 22px;
+            margin: 4px 0;
+        }
+
+        .day-temps {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .day-pop {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--chart-rain);
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================================
+           區塊三前：近期地震資訊
+           ===================================================================== */
+        .eq-meta-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .eq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .eq-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        a.eq-item:hover {
+            border-color: var(--accent);
+        }
+
+        a.eq-item:active {
+            transform: scale(0.98);
+        }
+
+        .eq-mag-box {
+            flex-shrink: 0;
+            width: 58px;
+            padding: 7px 4px;
+            border-radius: 12px;
+            text-align: center;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
+        }
+
+        .eq-mag-box.lvl-mid {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .eq-mag-box.lvl-high {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .eq-mag-box.lvl-severe {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+
+        .eq-mag-lbl {
+            font-size: 9px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        .eq-mag-val {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .eq-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .eq-loc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 3px;
+            min-width: 0;
+        }
+
+        .eq-loc {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .eq-int-pill {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px;
+            background: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.32);
+        }
+
+        [data-theme="aurora"] .eq-int-pill {
+            background: rgba(248, 113, 113, 0.2);
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.4);
+        }
+
+        .eq-sub {
+            font-size: 11px;
+            color: var(--text-sec);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .eq-empty {
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+
+        .eq-source-note {
+            margin-top: 8px;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        /* =====================================================================
+           區塊三：警特報通知與其他資訊
+           ===================================================================== */
+        .alert-box {
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-sub);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .alert-box.warn {
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .alert-icon {
+            font-size: 18px;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .alert-title {
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .alert-desc {
+            color: var(--text-sec);
+            font-size: 11px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .metric-card {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .metric-val-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .metric-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .aqi-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px;
+            color: #fff;
+        }
+
+        .sun-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* 衛星雲圖 / 雷達回波 */
+        .map-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .map-tab {
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-sub);
+            color: var(--text-sec);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .map-tab.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .map-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+        }
+
+        .map-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .map-fallback {
+            padding: 16px;
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 12px;
+            display: none;
+        }
+
+        .map-hint {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #f8fafc;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 99px;
+            pointer-events: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 4px 8px;
+        }
+
+        /* =====================================================================
+           Modal & Lightbox & Toast
+           ===================================================================== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 12px;
+            color: var(--text-sec);
+            margin-bottom: 12px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 13px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-sub);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom));
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 23, 42, 0.9);
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 1100;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <main class="app-container">
+        <!-- ==================================================================
+             頂部控制卡片：標題、五組主題切換、設定與兩段式地點選單
+             ================================================================== -->
+        <header class="card">
+            <div class="top-row">
+                <h1 class="app-title">台灣氣象</h1>
+                <div class="top-controls">
+                    <select id="themeSelect" class="select-ctrl" aria-label="切換主題顏色">
+                        <option value="sky">🎨 晴空藍</option>
+                        <option value="aurora">🎨 深夜極光</option>
+                        <option value="sunset">🎨 暖陽日落</option>
+                        <option value="mint">🎨 森林薄荷</option>
+                        <option value="morandi">🎨 莫蘭迪灰紫</option>
+                    </select>
+                    <button id="settingsBtn" class="icon-btn" type="button" title="中央氣象署授權碼設定" aria-label="設定">⚙️</button>
+                </div>
+            </div>
+
+            <div class="loc-row">
+                <select id="citySelect" class="select-ctrl" aria-label="選擇縣市"></select>
+                <select id="districtSelect" class="select-ctrl" aria-label="選擇區鄉鎮"></select>
+                <button id="gpsBtn" class="icon-btn" type="button" title="GPS 定位" aria-label="定位">📍</button>
+                <button id="refreshBtn" class="icon-btn" type="button" title="重新整理" aria-label="重新整理">🔄</button>
+            </div>
+
+            <div class="status-row">
+                <span id="locDisplay">新北市 新莊區</span>
+                <span id="updateTime">更新中...</span>
+            </div>
+
+            <div id="installBar" class="install-bar" role="region" aria-label="安裝應用程式">
+                <span class="install-bar-text">安裝「台灣氣象」到主畫面，體驗 App 模式</span>
+                <div class="install-bar-actions">
+                    <button id="installAppBtn" class="install-btn" type="button">安裝</button>
+                    <button id="installDismissBtn" class="install-dismiss" type="button" aria-label="關閉提示">×</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================================================================
+             區塊一：今日氣象
+             ================================================================== -->
+        <section class="card">
+            <div class="sec-header">
+                <h2 class="sec-title"><span class="accent-bar"></span>今日氣象</h2>
+                <div class="legend-row">
+                    <span class="legend-item"><span class="dot" style="background: var(--chart-temp);"></span>溫度 °C</span>
+                    <span class="legend-item">💧 降雨機率 %</span>
+                </div>
+            </div>
+
+            <div class="today-grid">
+                <!-- 左欄：目前日期時間、天氣圖示、狀況、溫度、體感 -->
+                <div class="subcard today-left">
+                    <div id="currentDateTime" class="current-datetime">--/-- (-)<br>--:--</div>
+                    <div id="currentIcon" class="weather-emoji">⛅</div>
+                    <div id="currentCondition" class="condition-text">多雲</div>
+                    <div class="temp-wrap">
+                        <span id="currentTemp" class="temp-main">--</span><span class="temp-unit">°C</span>
+                    </div>
+                    <div class="feels-like">體感 <strong id="apparentTemp">--</strong>°C</div>
+                </div>
+
+                <!-- 右欄：三欄式可左右滑動 24 小時折線圖 -->
+                <div class="today-right">
+                    <div class="hourly-tri-layout">
+                        <div id="hourlyYLeft" class="hourly-axis-col"></div>
+                        <div class="hourly-scroll-col">
+                            <div id="hourlyScrollSvg" style="width:760px; height:164px;"></div>
+                        </div>
+                        <div id="hourlyYRight" class="hourly-axis-col"></div>
+                    </div>
+                    <div class="scroll-hint">← 左右滑動查看24小時，點擊節點看詳情 →</div>
+                </div>
+            </div>
+
+            <!-- 今日氣象詳細資訊欄 (兩列對齊：「溫」與「降」對齊) -->
+            <div class="detail-bar">
+                <div id="hourlyDetailTime" class="detail-time">--:00</div>
+                <div class="detail-rows">
+                    <div class="detail-row">
+                        <span class="detail-ico">🌡️</span>
+                        <span class="detail-lbl">溫度</span>
+                        <span id="hourlyDetailTemp" class="detail-val">--°C</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-ico">💧</span>
+                        <span class="detail-lbl">降雨機率</span>
+                        <span id="hourlyDetailPop" class="detail-val">--%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             區塊二：一週氣象預報 (標題前無月曆圖示)
+             ================================================================== -->
+        <section class="card">
+            <div class="sec-header">
+                <h2 class="sec-title"><span class="accent-bar"></span>一週氣象預報</h2>
+                <div class="legend-row">
+                    <span class="legend-item"><span class="dot" style="background: var(--chart-temp);"></span>高溫</span>
+                    <span class="legend-item"><span class="dot" style="background: var(--chart-min);"></span>低溫</span>
+                    <span class="legend-item">💧 降雨%</span>
+                </div>
+            </div>
+
+            <div id="weeklySvgBox" class="weekly-svg-wrap"></div>
+
+            <!-- 一週詳細資訊欄 (兩列對齊：「溫」與「降」對齊) -->
+            <div class="detail-bar" style="margin-bottom: 6px;">
+                <div id="weeklyDetailDate" class="detail-time">--/-- (-)</div>
+                <div class="detail-rows">
+                    <div class="detail-row">
+                        <span class="detail-ico">🌡️</span>
+                        <span class="detail-lbl">溫度</span>
+                        <span id="weeklyDetailTemp" class="detail-val">--°C ～ --°C</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-ico">💧</span>
+                        <span class="detail-lbl">降雨機率</span>
+                        <span id="weeklyDetailPop" class="detail-val">--%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="weeklyList" class="weekly-scroll"></div>
+        </section>
+
+        <!-- ==================================================================
+             地震資訊區塊：臺灣地區近 3 日規模 4.5 以上地震 (震度最高前 3 筆)
+             ================================================================== -->
+        <section class="card" id="earthquakeSection">
+            <div class="sec-header">
+                <h2 class="sec-title"><span class="accent-bar"></span>近期地震資訊</h2>
+                <span id="eqMetaBadge" class="eq-meta-badge">近 3 日・規模 ≥ 4.5</span>
+            </div>
+
+            <div id="eqList" class="eq-list">
+                <div class="eq-empty">
+                    <span style="font-size:18px;">📡</span>
+                    <div>正在載入臺灣地區近 3 日規模 4.5 以上地震資訊...</div>
+                </div>
+            </div>
+            <div id="eqSourceNote" class="eq-source-note">資料來源：載入中...</div>
+        </section>
+
+        <!-- ==================================================================
+             區塊三：警特報通知與其他資訊
+             ================================================================== -->
+        <section class="card">
+            <div class="sec-header">
+                <h2 class="sec-title"><span class="accent-bar"></span>警特報與其他資訊</h2>
+            </div>
+
+            <!-- 警特報通知 -->
+            <div id="alertBox" class="alert-box">
+                <div id="alertIcon" class="alert-icon">✅</div>
+                <div>
+                    <div id="alertTitle" class="alert-title">目前所在地無發布氣象警特報</div>
+                    <div id="alertDesc" class="alert-desc">天候狀態正常，外出請留意氣溫變化。</div>
+                </div>
+            </div>
+
+            <!-- 環境與天文指標 (2x3) -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">空氣品質 AQI</div>
+                    <div class="metric-val-row">
+                        <span id="aqiVal" class="metric-val">--</span>
+                        <span id="aqiBadge" class="aqi-badge" style="background:#10b981;">良好</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">細懸浮微粒 PM2.5</div>
+                    <div class="metric-val-row">
+                        <span id="pm25Val" class="metric-val">-- <small style="font-size:11px;font-weight:600;">μg/m³</small></span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">紫外線指數 UVI</div>
+                    <div class="metric-val-row">
+                        <span id="uviVal" class="metric-val">--</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">相對濕度</div>
+                    <div class="metric-val-row">
+                        <span id="humidityVal" class="metric-val">--%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">風速</div>
+                    <div class="metric-val-row">
+                        <span id="windVal" class="metric-val">-- <small style="font-size:11px;font-weight:600;">km/h</small></span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">天文資訊</div>
+                    <div class="sun-text">
+                        <div id="sunriseVal">日出 --:--</div>
+                        <div id="sunsetVal">日落 --:--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 衛星雲圖 / 雷達回波 -->
+            <div class="map-tabs">
+                <button id="tabSatellite" class="map-tab active" type="button">紅外線衛星雲圖</button>
+                <button id="tabRadar" class="map-tab" type="button">雷達回波圖</button>
+            </div>
+            <div id="mapFrame" class="map-frame">
+                <img id="mapImg" alt="氣象觀測圖資">
+                <div id="mapFallback" class="map-fallback">
+                    暫時無法載入中央氣象署即時圖資，請稍後點擊重新整理。
+                </div>
+                <span class="map-hint">點擊放大檢視</span>
+            </div>
+        </section>
+
+        <footer id="footerNote" class="footer-note">資料來源：載入中...</footer>
+    </main>
+
+    <!-- CWA 授權碼設定 Modal -->
+    <div id="settingsModal" class="overlay" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-title">中央氣象署 (CWA) 授權碼設定</div>
+            <p class="modal-desc">
+                輸入您的中央氣象署開放資料平台授權碼 (Authorization) 以優先取得官方預報與警特報；留空則自動使用 Open-Meteo 免費即時氣象資料。
+            </p>
+            <input id="cwaKeyInput" class="modal-input" type="text" placeholder="例如：CWA-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
+            <div class="modal-actions">
+                <button id="cancelModalBtn" class="btn" type="button">取消</button>
+                <button id="saveModalBtn" class="btn btn-primary" type="button">儲存並更新</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全螢幕圖資 Lightbox -->
+    <div id="lightboxModal" class="overlay" role="dialog" aria-modal="true">
+        <img id="lightboxImg" class="lightbox-img" alt="放大氣象圖資">
+    </div>
+
+    <!-- 底部提示 Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =================================================================
+               1. 安全本機儲存封裝 (避免 sandboxed iframe 拋出 SecurityError)
+               ================================================================= */
+            const safeStorage = {
+                get(key, fallback) {
+                    try {
+                        const v = window.localStorage.getItem(key);
+                        return v !== null ? v : fallback;
+                    } catch (e) {
+                        return fallback;
+                    }
+                },
+                set(key, val) {
+                    try {
+                        window.localStorage.setItem(key, val);
+                    } catch (e) {
+                        // 忽略儲存限制
+                    }
+                }
+            };
+
+            /* =================================================================
+               2. 台灣 22 縣市與主要行政區座標資料
+               ================================================================= */
+            const TAIWAN_LOCATIONS = {
+                "基隆市": [
+                    { name: "仁愛區", lat: 25.1283, lon: 121.7419 },
+                    { name: "中正區", lat: 25.1460, lon: 121.7736 },
+                    { name: "七堵區", lat: 25.0964, lon: 121.7131 }
+                ],
+                "臺北市": [
+                    { name: "信義區", lat: 25.0330, lon: 121.5654 },
+                    { name: "中正區", lat: 25.0324, lon: 121.5183 },
+                    { name: "大安區", lat: 25.0267, lon: 121.5435 },
+                    { name: "內湖區", lat: 25.0697, lon: 121.5889 },
+                    { name: "士林區", lat: 25.0928, lon: 121.5246 },
+                    { name: "北投區", lat: 25.1324, lon: 121.5013 }
+                ],
+                "新北市": [
+                    { name: "新莊區", lat: 25.0359, lon: 121.4504 },
+                    { name: "板橋區", lat: 25.0114, lon: 121.4590 },
+                    { name: "三重區", lat: 25.0615, lon: 121.4881 },
+                    { name: "中和區", lat: 24.9994, lon: 121.4988 },
+                    { name: "永和區", lat: 25.0080, lon: 121.5163 },
+                    { name: "新店區", lat: 24.9675, lon: 121.5417 },
+                    { name: "淡水區", lat: 25.1720, lon: 121.4434 },
+                    { name: "林口區", lat: 25.0774, lon: 121.3916 }
+                ],
+                "桃園市": [
+                    { name: "桃園區", lat: 24.9936, lon: 121.3010 },
+                    { name: "中壢區", lat: 24.9537, lon: 121.2257 },
+                    { name: "龜山區", lat: 24.9927, lon: 121.3378 },
+                    { name: "大園區", lat: 25.0644, lon: 121.1983 }
+                ],
+                "新竹市": [
+                    { name: "東區", lat: 24.8039, lon: 120.9817 },
+                    { name: "北區", lat: 24.8152, lon: 120.9628 },
+                    { name: "香山區", lat: 24.7689, lon: 120.9169 }
+                ],
+                "新竹縣": [
+                    { name: "竹北市", lat: 24.8397, lon: 121.0040 },
+                    { name: "竹東鎮", lat: 24.7364, lon: 121.0919 }
+                ],
+                "苗栗縣": [
+                    { name: "苗栗市", lat: 24.5602, lon: 120.8214 },
+                    { name: "頭份市", lat: 24.6878, lon: 120.9126 },
+                    { name: "竹南鎮", lat: 24.6858, lon: 120.8781 }
+                ],
+                "臺中市": [
+                    { name: "西屯區", lat: 24.1632, lon: 120.6400 },
+                    { name: "北區", lat: 24.1561, lon: 120.6819 },
+                    { name: "豐原區", lat: 24.2544, lon: 120.7229 },
+                    { name: "大里區", lat: 24.0994, lon: 120.6776 },
+                    { name: "清水區", lat: 24.2686, lon: 120.5761 }
+                ],
+                "彰化縣": [
+                    { name: "彰化市", lat: 24.0809, lon: 120.5422 },
+                    { name: "員林市", lat: 23.9589, lon: 120.5746 },
+                    { name: "鹿港鎮", lat: 24.0569, lon: 120.4347 }
+                ],
+                "南投縣": [
+                    { name: "南投市", lat: 23.9157, lon: 120.6869 },
+                    { name: "埔里鎮", lat: 23.9669, lon: 120.9675 },
+                    { name: "魚池鄉", lat: 23.8964, lon: 120.9358 }
+                ],
+                "雲林縣": [
+                    { name: "斗六市", lat: 23.7094, lon: 120.5431 },
+                    { name: "虎尾鎮", lat: 23.7086, lon: 120.4344 }
+                ],
+                "嘉義市": [
+                    { name: "東區", lat: 23.4801, lon: 120.4536 },
+                    { name: "西區", lat: 23.4801, lon: 120.4316 }
+                ],
+                "嘉義縣": [
+                    { name: "太保市", lat: 23.4592, lon: 120.3328 },
+                    { name: "民雄鄉", lat: 23.5553, lon: 120.4286 },
+                    { name: "阿里山鄉", lat: 23.5106, lon: 120.8022 }
+                ],
+                "臺南市": [
+                    { name: "中西區", lat: 22.9917, lon: 120.1972 },
+                    { name: "安平區", lat: 22.9989, lon: 120.1647 },
+                    { name: "永康區", lat: 23.0261, lon: 120.2572 },
+                    { name: "新營區", lat: 23.3103, lon: 120.3167 }
+                ],
+                "高雄市": [
+                    { name: "苓雅區", lat: 22.6208, lon: 120.3120 },
+                    { name: "左營區", lat: 22.6873, lon: 120.2929 },
+                    { name: "鳳山區", lat: 22.6273, lon: 120.3568 },
+                    { name: "鼓山區", lat: 22.6562, lon: 120.2747 }
+                ],
+                "屏東縣": [
+                    { name: "屏東市", lat: 22.6714, lon: 120.4881 },
+                    { name: "恆春鎮", lat: 22.0042, lon: 120.7439 }
+                ],
+                "宜蘭縣": [
+                    { name: "宜蘭市", lat: 24.7570, lon: 121.7530 },
+                    { name: "羅東鎮", lat: 24.6770, lon: 121.7669 },
+                    { name: "礁溪鄉", lat: 24.8233, lon: 121.7667 }
+                ],
+                "花蓮縣": [
+                    { name: "花蓮市", lat: 23.9911, lon: 121.6114 },
+                    { name: "吉安鄉", lat: 23.9708, lon: 121.5639 },
+                    { name: "玉里鎮", lat: 23.3364, lon: 121.3164 }
+                ],
+                "臺東縣": [
+                    { name: "臺東市", lat: 22.7583, lon: 121.1444 },
+                    { name: "成功鎮", lat: 23.1003, lon: 121.3792 }
+                ],
+                "澎湖縣": [
+                    { name: "馬公市", lat: 23.5695, lon: 119.5793 }
+                ],
+                "金門縣": [
+                    { name: "金城鎮", lat: 24.4320, lon: 118.3186 }
+                ],
+                "連江縣": [
+                    { name: "南竿鄉", lat: 26.1567, lon: 119.9367 }
+                ]
+            };
+
+            /* =================================================================
+               3. 應用程式狀態與工具函式
+               ================================================================= */
+            const state = {
+                city: '新北市',
+                district: '新莊區',
+                lat: 25.0359,
+                lon: 121.4504,
+                cwaKey: '',
+                theme: 'sky',
+                activeMap: 'satellite',
+                lastData: null,
+                selectedHourIdx: 0,
+                selectedDayIdx: 0,
+                toastTimer: null
+            };
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function getCssVar(name) {
+                try {
+                    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#0284c7';
+                } catch (e) {
+                    return '#0284c7';
+                }
+            }
+
+            function showToast(msg) {
+                const el = $('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(state.toastTimer);
+                state.toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+            }
+
+            function mapWmoCode(code) {
+                const c = Number(code);
+                if (c === 0) return { text: '晴朗', icon: '☀️' };
+                if (c === 1 || c === 2) return { text: '晴時多雲', icon: '🌤️' };
+                if (c === 3) return { text: '陰天', icon: '☁️' };
+                if (c === 45 || c === 48) return { text: '起霧', icon: '🌫️' };
+                if (c >= 51 && c <= 57) return { text: '毛毛雨', icon: '🌦️' };
+                if (c >= 61 && c <= 67) return { text: '陣雨', icon: '🌧️' };
+                if (c >= 80 && c <= 82) return { text: '短暫陣雨', icon: '🌦️' };
+                if (c >= 95) return { text: '雷陣雨', icon: '⛈️' };
+                return { text: '多雲', icon: '⛅' };
+            }
+
+            function getAqiInfo(aqi) {
+                const v = Number(aqi);
+                if (isNaN(v)) return { label: '未知', color: '#64748b' };
+                if (v <= 50) return { label: '良好', color: '#10b981' };
+                if (v <= 100) return { label: '普通', color: '#f59e0b' };
+                if (v <= 150) return { label: '對敏感族群不健康', color: '#f97316' };
+                return { label: '不健康', color: '#ef4444' };
+            }
+
+            function updateCurrentDateTime() {
+                const el = $('currentDateTime');
+                if (!el) return;
+                const now = new Date();
+                const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+                const m = now.getMonth() + 1;
+                const d = now.getDate();
+                const w = weeks[now.getDay()];
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                el.innerHTML = `${m}/${d} (${w})<br>${hh}:${mm}`;
+            }
+
+            /* =================================================================
+               4. 內建備援資料產生器 (確保 0.1 秒內立即可見完整互動畫面)
+               ================================================================= */
+            function buildFallbackData() {
+                const now = new Date();
+                const baseHour = now.getHours();
+                const hours = [];
+                const temps = [];
+                const pops = [];
+                for (let i = 0; i < 24; i++) {
+                    const h = (baseHour + i) % 24;
+                    hours.push(h);
+                    const wave = Math.round(Math.sin(((h - 8) / 24) * Math.PI * 2) * 3.5);
+                    temps.push(20 + wave);
+                    pops.push(h >= 14 && h <= 19 ? 35 : 15);
+                }
+
+                const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+                const daily7 = [];
+                for (let i = 0; i < 7; i++) {
+                    const dt = new Date(now.getTime() + i * 86400000);
+                    const m = dt.getMonth() + 1;
+                    const d = dt.getDate();
+                    const w = weeks[dt.getDay()];
+                    daily7.push({
+                        shortDate: `${m}/${d}`,
+                        label: i === 0 ? '今天' : `週${w}`,
+                        axisLabel: i === 0 ? '今日' : `${m}/${d}`,
+                        icon: i % 3 === 1 ? '🌧️' : (i % 2 === 0 ? '⛅' : '☀️'),
+                        maxT: 23 + (i % 3),
+                        minT: 16 + (i % 2),
+                        pop: i % 3 === 1 ? 60 : 20
+                    });
+                }
+
+                return {
+                    sourceLabel: '內建備援資料 (正在同步即時資料...)',
+                    isFallback: true,
+                    current: {
+                        temp: temps[0],
+                        apparent: temps[0] - 1,
+                        condition: '晴時多雲',
+                        icon: '🌤️',
+                        humidity: 68,
+                        wind: 11,
+                        sunrise: '06:34',
+                        sunset: '17:10'
+                    },
+                    hourly24: { hours, temps, pops },
+                    daily7,
+                    air: { aqi: 38, pm25: 12.4, uvi: 4.2 },
+                    alert: null
+                };
+            }
+
+            /* =================================================================
+               5. API 抓取 (8 秒逾時 + CWA 優先 + Open-Meteo 備援)
+               ================================================================= */
+            async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            async function fetchCwaData(apiKey, cityName) {
+                const cwaCity = cityName.replace('台', '臺');
+                const fUrl = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=${encodeURIComponent(apiKey)}&locationName=${encodeURIComponent(cwaCity)}`;
+                const aUrl = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0033-001?Authorization=${encodeURIComponent(apiKey)}&locationName=${encodeURIComponent(cwaCity)}`;
+
+                const [forecastRes, alertRes] = await Promise.allSettled([
+                    fetchJsonWithTimeout(fUrl, 8000),
+                    fetchJsonWithTimeout(aUrl, 8000)
+                ]);
+
+                let cwaCondition = null;
+                let cwaAlert = null;
+
+                if (forecastRes.status === 'fulfilled' && forecastRes.value && forecastRes.value.records && forecastRes.value.records.location && forecastRes.value.records.location[0]) {
+                    const loc = forecastRes.value.records.location[0];
+                    const wx = loc.weatherElement.find(e => e.elementName === 'Wx');
+                    if (wx && wx.time && wx.time[0] && wx.time[0].parameter) {
+                        cwaCondition = wx.time[0].parameter.parameterName;
+                    }
+                }
+
+                if (alertRes.status === 'fulfilled' && alertRes.value && alertRes.value.records && alertRes.value.records.location && alertRes.value.records.location[0]) {
+                    const hazards = alertRes.value.records.location[0].hazardConditions;
+                    if (hazards && hazards.hazards && hazards.hazards.length > 0) {
+                        const h = hazards.hazards[0];
+                        cwaAlert = {
+                            title: h.info && h.info.phenomena ? `中央氣象署：${h.info.phenomena}特報` : '中央氣象署氣象警特報',
+                            desc: h.info && h.info.significance ? `${h.info.significance}，請留意最新氣象資訊。` : '請注意天氣變化與自身安全。'
+                        };
+                    }
+                }
+
+                return { cwaCondition, cwaAlert, ok: Boolean(cwaCondition || cwaAlert) };
+            }
+
+            async function loadWeatherData() {
+                const lat = state.lat;
+                const lon = state.lon;
+
+                const omForecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=Asia%2FTaipei&forecast_days=7`;
+                const omAirUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,uv_index&timezone=Asia%2FTaipei`;
+
+                const tasks = [
+                    fetchJsonWithTimeout(omForecastUrl, 8000),
+                    fetchJsonWithTimeout(omAirUrl, 8000)
+                ];
+                if (state.cwaKey) {
+                    tasks.push(fetchCwaData(state.cwaKey, state.city));
+                }
+
+                const results = await Promise.allSettled(tasks);
+                const omRes = results[0];
+                const airRes = results[1];
+                const cwaRes = state.cwaKey ? results[2] : null;
+
+                if (omRes.status !== 'fulfilled' || !omRes.value || !omRes.value.current) {
+                    const fb = buildFallbackData();
+                    fb.sourceLabel = '離線備援模式 (目前無法連線至氣象伺服器)';
+                    state.lastData = fb;
+                    renderUI(fb);
+                    return;
+                }
+
+                const om = omRes.value;
+                const cur = om.current;
+                const wmo = mapWmoCode(cur.weather_code);
+
+                // 解析未來 24 小時
+                const nowMs = Date.now();
+                let startIdx = 0;
+                if (om.hourly && Array.isArray(om.hourly.time)) {
+                    const idx = om.hourly.time.findIndex(t => new Date(t).getTime() >= nowMs - 3600000);
+                    startIdx = idx >= 0 ? idx : 0;
+                }
+
+                const hours = [];
+                const temps = [];
+                const pops = [];
+                for (let i = 0; i < 24; i++) {
+                    const k = startIdx + i;
+                    if (!om.hourly || k >= om.hourly.time.length) break;
+                    const dt = new Date(om.hourly.time[k]);
+                    hours.push(dt.getHours());
+                    temps.push(Math.round(om.hourly.temperature_2m[k]));
+                    pops.push(Math.round(om.hourly.precipitation_probability[k] || 0));
+                }
+
+                // 解析一週預報
+                const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+                const daily7 = [];
+                if (om.daily && Array.isArray(om.daily.time)) {
+                    for (let i = 0; i < Math.min(7, om.daily.time.length); i++) {
+                        const dt = new Date(om.daily.time[i] + 'T00:00:00');
+                        const m = dt.getMonth() + 1;
+                        const d = dt.getDate();
+                        const w = weeks[dt.getDay()];
+                        const dw = mapWmoCode(om.daily.weather_code[i]);
+                        daily7.push({
+                            shortDate: `${m}/${d}`,
+                            label: i === 0 ? '今天' : `週${w}`,
+                            axisLabel: i === 0 ? '今日' : `${m}/${d}`,
+                            icon: dw.icon,
+                            maxT: Math.round(om.daily.temperature_2m_max[i]),
+                            minT: Math.round(om.daily.temperature_2m_min[i]),
+                            pop: Math.round(om.daily.precipitation_probability_max[i] || 0)
+                        });
+                    }
+                }
+
+                const sunriseRaw = om.daily && om.daily.sunrise && om.daily.sunrise[0] ? om.daily.sunrise[0].slice(11, 16) : '--:--';
+                const sunsetRaw = om.daily && om.daily.sunset && om.daily.sunset[0] ? om.daily.sunset[0].slice(11, 16) : '--:--';
+
+                // 空氣品質與紫外線
+                let aqi = '--', pm25 = '--', uvi = '--';
+                if (airRes.status === 'fulfilled' && airRes.value && airRes.value.current) {
+                    const ac = airRes.value.current;
+                    if (ac.us_aqi !== undefined && ac.us_aqi !== null) aqi = Math.round(ac.us_aqi);
+                    if (ac.pm2_5 !== undefined && ac.pm2_5 !== null) pm25 = Number(ac.pm2_5).toFixed(1);
+                    if (ac.uv_index !== undefined && ac.uv_index !== null) uvi = Number(ac.uv_index).toFixed(1);
+                } else if (om.daily && om.daily.uv_index_max && om.daily.uv_index_max[0] !== undefined) {
+                    uvi = Number(om.daily.uv_index_max[0]).toFixed(1);
+                }
+
+                // 整合 CWA 資料與警特報
+                let conditionText = wmo.text;
+                let alertObj = null;
+                let sourceLabel = 'Open-Meteo 即時氣象與空氣品質 API';
+
+                if (cwaRes && cwaRes.status === 'fulfilled' && cwaRes.value && cwaRes.value.ok) {
+                    if (cwaRes.value.cwaCondition) conditionText = cwaRes.value.cwaCondition;
+                    if (cwaRes.value.cwaAlert) alertObj = cwaRes.value.cwaAlert;
+                    sourceLabel = '中央氣象署 (CWA) + Open-Meteo 整合資料';
+                }
+
+                // 若無 CWA 警特報，依即時數據自動判斷提醒
+                if (!alertObj) {
+                    if (pops[0] >= 70) {
+                        alertObj = { title: '降雨提醒', desc: '目前降雨機率偏高，外出請記得攜帶雨具。' };
+                    } else if (cur.temperature_2m >= 35) {
+                        alertObj = { title: '高溫提醒', desc: '氣溫偏高，請多補充水分並注意防曬。' };
+                    } else if (cur.temperature_2m <= 12) {
+                        alertObj = { title: '低溫提醒', desc: '氣溫偏低，早晚外出請注意保暖。' };
+                    }
+                }
+
+                const finalData = {
+                    sourceLabel,
+                    isFallback: false,
+                    current: {
+                        temp: Math.round(cur.temperature_2m),
+                        apparent: Math.round(cur.apparent_temperature),
+                        condition: conditionText,
+                        icon: wmo.icon,
+                        humidity: Math.round(cur.relative_humidity_2m),
+                        wind: Math.round(cur.wind_speed_10m),
+                        sunrise: sunriseRaw,
+                        sunset: sunsetRaw
+                    },
+                    hourly24: { hours, temps, pops },
+                    daily7,
+                    air: { aqi, pm25, uvi },
+                    alert: alertObj
+                };
+
+                state.lastData = finalData;
+                renderUI(finalData);
+            }
+
+
+            /* =================================================================
+               5.5 近期地震資訊 (臺灣地區近 3 日、規模 >= 4.5、震度最高前 3 筆)
+               ================================================================= */
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function parseCwaIntensityScore(label) {
+                if (!label) return 0;
+                const s = String(label).trim();
+                const map = {
+                    '0級': 0, '1級': 1, '2級': 2, '3級': 3, '4級': 4,
+                    '5弱': 5.0, '5強': 5.5, '6弱': 6.0, '6強': 6.5, '7級': 7.0
+                };
+                if (map[s] !== undefined) return map[s];
+                const num = parseFloat(s);
+                return isNaN(num) ? 0 : num;
+            }
+
+            function formatEqTime(ms) {
+                const dt = new Date(ms);
+                if (isNaN(dt.getTime())) return '--/-- --:--';
+                const m = String(dt.getMonth() + 1).padStart(2, '0');
+                const d = String(dt.getDate()).padStart(2, '0');
+                const hh = String(dt.getHours()).padStart(2, '0');
+                const mm = String(dt.getMinutes()).padStart(2, '0');
+                return `${m}/${d} ${hh}:${mm}`;
+            }
+
+            function localizeUsgsPlace(place) {
+                if (!place) return '臺灣附近海域';
+                let text = String(place);
+                const dirMap = {
+                    'NNE': '北北東', 'NNW': '北北西', 'SSE': '南南東', 'SSW': '南南西',
+                    'ENE': '東北東', 'ESE': '東南東', 'WNW': '西北西', 'WSW': '西南西',
+                    'NE': '東北', 'NW': '西北', 'SE': '東南', 'SW': '西南',
+                    'N': '北', 'S': '南', 'E': '東', 'W': '西'
+                };
+                const cityMap = {
+                    'Hualien City': '花蓮市', 'Hualien': '花蓮',
+                    'Taitung City': '臺東市', 'Taitung': '臺東',
+                    'Yilan': '宜蘭', 'Suao': '蘇澳',
+                    'Taipei': '臺北', 'Keelung': '基隆', 'Taoyuan': '桃園',
+                    'Hsinchu': '新竹', 'Miaoli': '苗栗', 'Taichung': '臺中',
+                    'Changhua': '彰化', 'Nantou': '南投', 'Puli': '埔里',
+                    'Douliu': '斗六', 'Chiayi': '嘉義', 'Tainan': '臺南',
+                    'Kaohsiung': '高雄', 'Pingtung': '屏東', 'Hengchun': '恆春',
+                    'Yujing': '玉井', 'Lugu': '鹿谷', 'Banciao': '板橋',
+                    'Taiwan': '臺灣'
+                };
+
+                const match = text.match(/^(\d+(?:\.\d+)?)\s*km\s+([NSEW]+)\s+of\s+(.+)$/i);
+                if (match) {
+                    const dist = Math.round(Number(match[1]));
+                    const dir = dirMap[match[2].toUpperCase()] || match[2];
+                    let loc = match[3].replace(/,\s*Taiwan$/i, '').trim();
+                    Object.keys(cityMap).forEach(k => {
+                        loc = loc.replace(new RegExp(`\\b${k}\\b`, 'gi'), cityMap[k]);
+                    });
+                    return `${loc} ${dir}方 ${dist} 公里`;
+                }
+
+                Object.keys(cityMap).forEach(k => {
+                    text = text.replace(new RegExp(`\\b${k}\\b`, 'gi'), cityMap[k]);
+                });
+                return text.replace(/region/i, '地區');
+            }
+
+            async function fetchCwaEarthquakes(apiKey, cutoffMs) {
+                const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0015-001?Authorization=${encodeURIComponent(apiKey)}&limit=30`;
+                const data = await fetchJsonWithTimeout(url, 8000);
+                const list = data && data.records && Array.isArray(data.records.Earthquake) ? data.records.Earthquake : [];
+                const parsed = [];
+
+                list.forEach(eq => {
+                    const info = eq.EarthquakeInfo || {};
+                    const originStr = info.OriginTime || '';
+                    const timeMs = new Date(originStr.replace(' ', 'T') + '+08:00').getTime();
+                    const mag = Number(info.EarthquakeMagnitude && info.EarthquakeMagnitude.MagnitudeValue);
+                    if (isNaN(timeMs) || timeMs < cutoffMs || isNaN(mag) || mag < 4.5) return;
+
+                    let maxIntScore = 0;
+                    let maxIntLabel = '';
+                    const areas = (eq.Intensity && Array.isArray(eq.Intensity.ShakingArea)) ? eq.Intensity.ShakingArea : [];
+                    areas.forEach(a => {
+                        const score = parseCwaIntensityScore(a.AreaIntensity);
+                        if (score > maxIntScore) {
+                            maxIntScore = score;
+                            maxIntLabel = a.AreaIntensity;
+                        }
+                    });
+
+                    parsed.push({
+                        mag,
+                        timeMs,
+                        depth: info.FocalDepth !== undefined ? Number(info.FocalDepth) : null,
+                        location: (info.Epicenter && info.Epicenter.Location) ? info.Epicenter.Location : '臺灣地區',
+                        intensityScore: maxIntScore > 0 ? maxIntScore : mag,
+                        intensityLabel: maxIntLabel ? `最大震度 ${maxIntLabel}` : '',
+                        url: (eq.Web && /^https:\/\//.test(eq.Web)) ? eq.Web : ''
+                    });
+                });
+
+                return { items: parsed, source: '中央氣象署 (CWA) 顯著有感地震報告' };
+            }
+
+            async function fetchUsgsEarthquakes(cutoffMs) {
+                const startIso = new Date(cutoffMs).toISOString();
+                const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${encodeURIComponent(startIso)}&minmagnitude=4.5&minlatitude=20.5&maxlatitude=26.5&minlongitude=118.0&maxlongitude=123.5&orderby=time`;
+                const data = await fetchJsonWithTimeout(url, 8000);
+                const features = (data && Array.isArray(data.features)) ? data.features : [];
+                const parsed = [];
+
+                features.forEach(f => {
+                    const props = f.properties || {};
+                    const coords = (f.geometry && Array.isArray(f.geometry.coordinates)) ? f.geometry.coordinates : [];
+                    const mag = Number(props.mag);
+                    const timeMs = Number(props.time);
+                    if (isNaN(mag) || mag < 4.5 || isNaN(timeMs) || timeMs < cutoffMs) return;
+
+                    const depth = coords[2] !== undefined && !isNaN(Number(coords[2])) ? Number(coords[2]) : null;
+                    const mmi = props.mmi !== null && props.mmi !== undefined && !isNaN(Number(props.mmi)) ? Number(props.mmi) : null;
+                    // 若 USGS 無回傳預估震度 (MMI)，以規模與震源深度推估排序權重
+                    const estimatedScore = mmi !== null ? mmi : Math.max(0, mag - (depth !== null ? Math.min(depth / 150, 1.5) : 0));
+
+                    parsed.push({
+                        mag,
+                        timeMs,
+                        depth,
+                        location: localizeUsgsPlace(props.place),
+                        intensityScore: estimatedScore,
+                        intensityLabel: mmi !== null ? `預估震度 ${mmi.toFixed(1)}` : '',
+                        url: (props.url && /^https:\/\//.test(props.url)) ? props.url : ''
+                    });
+                });
+
+                return { items: parsed, source: 'USGS 全球即時地震監測網 (臺灣區域)' };
+            }
+
+            function renderEarthquakeUI(result) {
+                const listEl = $('eqList');
+                const badgeEl = $('eqMetaBadge');
+                const noteEl = $('eqSourceNote');
+                if (!listEl) return;
+
+                if (result.error) {
+                    if (badgeEl) badgeEl.textContent = '近 3 日・規模 ≥ 4.5';
+                    if (noteEl) noteEl.textContent = '資料來源：暫時無法連線';
+                    listEl.innerHTML = `
+                        <div class="eq-empty">
+                            <span style="font-size:18px;">⚠️</span>
+                            <div>暫時無法取得即時地震資訊，請稍後點擊重新整理。</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // 依震度 (高→低) > 規模 (大→小) > 時間 (新→舊) 排序，最多取 3 筆
+                const sorted = [...result.items].sort((a, b) => {
+                    if (b.intensityScore !== a.intensityScore) return b.intensityScore - a.intensityScore;
+                    if (b.mag !== a.mag) return b.mag - a.mag;
+                    return b.timeMs - a.timeMs;
+                });
+
+                const total = sorted.length;
+                const top3 = sorted.slice(0, 3);
+
+                if (badgeEl) {
+                    if (total === 0) {
+                        badgeEl.textContent = '近 3 日・無 ≥ 4.5';
+                    } else if (total > 3) {
+                        badgeEl.textContent = `近 3 日共 ${total} 筆・震度最高 3 筆`;
+                    } else {
+                        badgeEl.textContent = `近 3 日共 ${total} 筆・規模 ≥ 4.5`;
+                    }
+                }
+
+                if (noteEl) {
+                    noteEl.textContent = `資料來源：${result.source}`;
+                }
+
+                if (top3.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="eq-empty">
+                            <span style="font-size:18px;">✅</span>
+                            <div>
+                                <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">近 3 日臺灣地區無規模 4.5 以上地震</div>
+                                <div style="font-size:11px;">地震活動平穩，本區塊將自動追蹤最新顯著地震。</div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = top3.map(eq => {
+                    const lvlClass = eq.mag >= 6.0 ? 'lvl-severe' : (eq.mag >= 5.0 ? 'lvl-high' : 'lvl-mid');
+                    const depthText = eq.depth !== null ? `深度 ${eq.depth.toFixed(1)} km` : '深度未知';
+                    const intPill = eq.intensityLabel
+                        ? `<span class="eq-int-pill">${escapeHtml(eq.intensityLabel)}</span>`
+                        : '';
+                    const inner = `
+                        <div class="eq-mag-box ${lvlClass}">
+                            <span class="eq-mag-lbl">規模</span>
+                            <span class="eq-mag-val">${eq.mag.toFixed(1)}</span>
+                        </div>
+                        <div class="eq-info">
+                            <div class="eq-loc-row">
+                                <div class="eq-loc" title="${escapeHtml(eq.location)}">${escapeHtml(eq.location)}</div>
+                                ${intPill}
+                            </div>
+                            <div class="eq-sub">
+                                <span>🕒 ${formatEqTime(eq.timeMs)}</span>
+                                <span>📍 ${depthText}</span>
+                            </div>
+                        </div>
+                    `;
+                    if (eq.url) {
+                        return `<a class="eq-item" href="${escapeHtml(eq.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+                    }
+                    return `<div class="eq-item">${inner}</div>`;
+                }).join('');
+            }
+
+            async function loadEarthquakeData() {
+                const cutoffMs = Date.now() - 3 * 24 * 60 * 60 * 1000;
+                // 若有設定 CWA 授權碼，優先抓取中央氣象署顯著有感地震報告
+                if (state.cwaKey) {
+                    try {
+                        const cwaEq = await fetchCwaEarthquakes(state.cwaKey, cutoffMs);
+                        renderEarthquakeUI(cwaEq);
+                        return;
+                    } catch (e) {
+                        // 失敗時自動降級使用 USGS 免費即時資料
+                    }
+                }
+
+                try {
+                    const usgsEq = await fetchUsgsEarthquakes(cutoffMs);
+                    renderEarthquakeUI(usgsEq);
+                } catch (e) {
+                    renderEarthquakeUI({ items: [], source: '', error: true });
+                }
+            }
+
+            /* =================================================================
+               6. 畫面渲染與原生 SVG 互動圖表
+               ================================================================= */
+            function renderUI(data) {
+                if (!data) return;
+                updateCurrentDateTime();
+
+                const now = new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                if ($('locDisplay')) $('locDisplay').textContent = `${state.city} ${state.district}`;
+                if ($('updateTime')) $('updateTime').textContent = data.isFallback ? `${hhmm} (備援)` : `${hhmm} 更新`;
+                if ($('footerNote')) $('footerNote').textContent = `資料來源：${data.sourceLabel}`;
+
+                // 區塊一左欄
+                if ($('currentIcon')) $('currentIcon').textContent = data.current.icon;
+                if ($('currentCondition')) $('currentCondition').textContent = data.current.condition;
+                if ($('currentTemp')) $('currentTemp').textContent = data.current.temp;
+                if ($('apparentTemp')) $('apparentTemp').textContent = data.current.apparent;
+
+                // 重置選中索引並繪製 SVG
+                state.selectedHourIdx = 0;
+                state.selectedDayIdx = 0;
+                renderHourlySvg(data.hourly24);
+                renderWeeklySvg(data.daily7);
+                renderWeeklyCards(data.daily7);
+
+                // 區塊三：警特報
+                const alertBox = $('alertBox');
+                if (alertBox) {
+                    if (data.alert) {
+                        alertBox.classList.add('warn');
+                        if ($('alertIcon')) $('alertIcon').textContent = '⚠️';
+                        if ($('alertTitle')) $('alertTitle').textContent = data.alert.title;
+                        if ($('alertDesc')) $('alertDesc').textContent = data.alert.desc;
+                    } else {
+                        alertBox.classList.remove('warn');
+                        if ($('alertIcon')) $('alertIcon').textContent = '✅';
+                        if ($('alertTitle')) $('alertTitle').textContent = '目前所在地無發布氣象警特報';
+                        if ($('alertDesc')) $('alertDesc').textContent = '天候狀態正常，外出請留意氣溫變化。';
+                    }
+                }
+
+                // 區塊三：環境與天文指標 (日出日落純文字無圖示)
+                const aqiInfo = getAqiInfo(data.air.aqi);
+                if ($('aqiVal')) $('aqiVal').textContent = data.air.aqi;
+                if ($('aqiBadge')) {
+                    $('aqiBadge').textContent = aqiInfo.label;
+                    $('aqiBadge').style.background = aqiInfo.color;
+                }
+                if ($('pm25Val')) $('pm25Val').innerHTML = `${data.air.pm25} <small style="font-size:11px;font-weight:600;">μg/m³</small>`;
+                if ($('uviVal')) $('uviVal').textContent = data.air.uvi;
+                if ($('humidityVal')) $('humidityVal').textContent = `${data.current.humidity}%`;
+                if ($('windVal')) $('windVal').innerHTML = `${data.current.wind} <small style="font-size:11px;font-weight:600;">km/h</small>`;
+                if ($('sunriseVal')) $('sunriseVal').textContent = `日出 ${data.current.sunrise}`;
+                if ($('sunsetVal')) $('sunsetVal').textContent = `日落 ${data.current.sunset}`;
+            }
+
+            function updateHourlyDetail(hourly24, idx) {
+                if (!hourly24 || !hourly24.hours || idx < 0 || idx >= hourly24.hours.length) return;
+                const hStr = String(hourly24.hours[idx]).padStart(2, '0') + ':00';
+                if ($('hourlyDetailTime')) $('hourlyDetailTime').textContent = hStr;
+                if ($('hourlyDetailTemp')) $('hourlyDetailTemp').textContent = `${hourly24.temps[idx]}°C`;
+                if ($('hourlyDetailPop')) $('hourlyDetailPop').textContent = `${hourly24.pops[idx]}%`;
+            }
+
+            function renderHourlySvg(hourly24) {
+                const leftBox = $('hourlyYLeft');
+                const scrollBox = $('hourlyScrollSvg');
+                const rightBox = $('hourlyYRight');
+                if (!leftBox || !scrollBox || !rightBox || !hourly24 || !hourly24.hours.length) return;
+
+                const cTemp = getCssVar('--chart-temp');
+                const cTempFill = getCssVar('--chart-temp-fill');
+                const cRain = getCssVar('--chart-rain');
+                const cGrid = getCssVar('--chart-grid');
+                const cText = getCssVar('--chart-text');
+                const cAccent = getCssVar('--accent');
+
+                const H = 164, padT = 16, padB = 26;
+                const innerH = H - padT - padB;
+                const minT = Math.floor(Math.min(...hourly24.temps)) - 2;
+                const maxT = Math.ceil(Math.max(...hourly24.temps)) + 2;
+                const spanT = Math.max(4, maxT - minT);
+
+                const yFromTemp = t => padT + innerH - ((t - minT) / spanT) * innerH;
+                const yFromPop = p => padT + innerH - (p / 100) * innerH;
+
+                const midT = Math.round((minT + maxT) / 2);
+                leftBox.innerHTML = `
+                    <svg width="28" height="${H}" viewBox="0 0 28 ${H}" style="display:block;">
+                        <text x="24" y="${padT + 4}" text-anchor="end" font-size="9" fill="${cText}">${maxT}°</text>
+                        <text x="24" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="9" fill="${cText}">${midT}°</text>
+                        <text x="24" y="${padT + innerH + 3}" text-anchor="end" font-size="9" fill="${cText}">${minT}°</text>
+                        <text x="14" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="${cText}">時</text>
+                    </svg>
+                `;
+
+                rightBox.innerHTML = `
+                    <svg width="30" height="${H}" viewBox="0 0 30 ${H}" style="display:block;">
+                        <text x="4" y="${padT + 4}" text-anchor="start" font-size="9" fill="${cRain}">100%</text>
+                        <text x="4" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="9" fill="${cRain}">50%</text>
+                        <text x="4" y="${padT + innerH + 3}" text-anchor="start" font-size="9" fill="${cRain}">0%</text>
+                    </svg>
+                `;
+
+                const W = 760, padX = 18;
+                const stepX = (W - padX * 2) / Math.max(1, hourly24.hours.length - 1);
+
+                const tempPts = hourly24.temps.map((t, i) => [padX + i * stepX, yFromTemp(t)]);
+                const popPts = hourly24.pops.map((p, i) => [padX + i * stepX, yFromPop(p)]);
+
+                const tempLine = tempPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                const tempArea = `${tempLine} ${tempPts[tempPts.length - 1][0].toFixed(1)},${padT + innerH} ${tempPts[0][0].toFixed(1)},${padT + innerH}`;
+                const popLine = popPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+                const activeIdx = Math.min(state.selectedHourIdx, hourly24.hours.length - 1);
+                const activeX = padX + activeIdx * stepX;
+
+                let xLabels = '';
+                let nodes = '';
+                hourly24.hours.forEach((h, i) => {
+                    const x = padX + i * stepX;
+                    const isSel = i === activeIdx;
+                    xLabels += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? cAccent : cText}">${h}</text>`;
+                    nodes += `
+                        <circle cx="${x.toFixed(1)}" cy="${tempPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.2'}" fill="${cTemp}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
+                        <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="${isSel ? '4.5' : '2.6'}" fill="${cRain}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
+                        <rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-hidx="${i}" />
+                    `;
+                });
+
+                scrollBox.innerHTML = `
+                    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;">
+                        <line x1="0" y1="${padT}" x2="${W}" y2="${padT}" stroke="${cGrid}" stroke-width="1" />
+                        <line x1="0" y1="${padT + innerH / 2}" x2="${W}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" />
+                        <line x1="0" y1="${padT + innerH}" x2="${W}" y2="${padT + innerH}" stroke="${cGrid}" stroke-width="1" />
+                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${padT + innerH}" stroke="${cAccent}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+                        <polygon points="${tempArea}" fill="${cTempFill}" />
+                        <polyline fill="none" stroke="${cTemp}" stroke-width="2.4" stroke-linejoin="round" points="${tempLine}" />
+                        <polyline fill="none" stroke="${cRain}" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round" points="${popLine}" />
+                        ${xLabels}
+                        ${nodes}
+                    </svg>
+                `;
+
+                updateHourlyDetail(hourly24, activeIdx);
+
+                scrollBox.querySelectorAll('[data-hidx]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        state.selectedHourIdx = Number(el.getAttribute('data-hidx'));
+                        renderHourlySvg(hourly24);
+                    });
+                });
+            }
+
+            function updateWeeklyDetail(daily7, idx) {
+                if (!daily7 || idx < 0 || idx >= daily7.length) return;
+                const d = daily7[idx];
+                if ($('weeklyDetailDate')) $('weeklyDetailDate').textContent = `${d.shortDate} (${d.label})`;
+                if ($('weeklyDetailTemp')) $('weeklyDetailTemp').textContent = `${d.minT}°C ～ ${d.maxT}°C`;
+                if ($('weeklyDetailPop')) $('weeklyDetailPop').textContent = `${d.pop}%`;
+            }
+
+            function renderWeeklySvg(daily7) {
+                const box = $('weeklySvgBox');
+                if (!box || !daily7 || !daily7.length) return;
+
+                const cMax = getCssVar('--chart-temp');
+                const cMin = getCssVar('--chart-min');
+                const cRain = getCssVar('--chart-rain');
+                const cGrid = getCssVar('--chart-grid');
+                const cText = getCssVar('--chart-text');
+                const cAccent = getCssVar('--accent');
+
+                const W = 400, H = 185, padL = 32, padR = 34, padT = 16, padB = 28;
+                const innerW = W - padL - padR;
+                const innerH = H - padT - padB;
+
+                const allTemps = daily7.flatMap(d => [d.maxT, d.minT]);
+                const minT = Math.floor(Math.min(...allTemps)) - 2;
+                const maxT = Math.ceil(Math.max(...allTemps)) + 2;
+                const spanT = Math.max(4, maxT - minT);
+
+                const yFromTemp = t => padT + innerH - ((t - minT) / spanT) * innerH;
+                const yFromPop = p => padT + innerH - (p / 100) * innerH;
+                const stepX = innerW / Math.max(1, daily7.length - 1);
+
+                const maxPts = daily7.map((d, i) => [padL + i * stepX, yFromTemp(d.maxT)]);
+                const minPts = daily7.map((d, i) => [padL + i * stepX, yFromTemp(d.minT)]);
+                const popPts = daily7.map((d, i) => [padL + i * stepX, yFromPop(d.pop)]);
+
+                const maxLine = maxPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                const minLine = minPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                const popLine = popPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+                const midT = Math.round((minT + maxT) / 2);
+                const activeIdx = Math.min(state.selectedDayIdx, daily7.length - 1);
+                const activeX = padL + activeIdx * stepX;
+
+                let xLabels = '';
+                let nodes = '';
+                daily7.forEach((d, i) => {
+                    const x = padL + i * stepX;
+                    const isSel = i === activeIdx;
+                    xLabels += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? cAccent : cText}">${d.axisLabel}</text>`;
+                    nodes += `
+                        <circle cx="${x.toFixed(1)}" cy="${maxPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.5'}" fill="${cMax}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
+                        <circle cx="${x.toFixed(1)}" cy="${minPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.5'}" fill="${cMin}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
+                        <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="${isSel ? '4.5' : '3'}" fill="${cRain}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
+                        <rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-didx="${i}" />
+                    `;
+                });
+
+                box.innerHTML = `
+                    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; display:block;">
+                        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="${cGrid}" stroke-width="1" />
+                        <line x1="${padL}" y1="${padT + innerH / 2}" x2="${W - padR}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" />
+                        <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="${cGrid}" stroke-width="1" />
+                        <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" font-size="10" fill="${cText}">${maxT}°</text>
+                        <text x="${padL - 5}" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="10" fill="${cText}">${midT}°</text>
+                        <text x="${padL - 5}" y="${padT + innerH + 3}" text-anchor="end" font-size="10" fill="${cText}">${minT}°</text>
+                        <text x="${W - padR + 5}" y="${padT + 4}" text-anchor="start" font-size="10" fill="${cRain}">100%</text>
+                        <text x="${W - padR + 5}" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="10" fill="${cRain}">50%</text>
+                        <text x="${W - padR + 5}" y="${padT + innerH + 3}" text-anchor="start" font-size="10" fill="${cRain}">0%</text>
+                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${padT + innerH}" stroke="${cAccent}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
+                        <polyline fill="none" stroke="${cMax}" stroke-width="2.5" stroke-linejoin="round" points="${maxLine}" />
+                        <polyline fill="none" stroke="${cMin}" stroke-width="2.5" stroke-linejoin="round" points="${minLine}" />
+                        <polyline fill="none" stroke="${cRain}" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round" points="${popLine}" />
+                        ${xLabels}
+                        ${nodes}
+                    </svg>
+                `;
+
+                updateWeeklyDetail(daily7, activeIdx);
+
+                box.querySelectorAll('[data-didx]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        state.selectedDayIdx = Number(el.getAttribute('data-didx'));
+                        renderWeeklySvg(daily7);
+                        renderWeeklyCards(daily7);
+                    });
+                });
+            }
+
+            function renderWeeklyCards(daily7) {
+                const list = $('weeklyList');
+                if (!list || !daily7) return;
+                list.innerHTML = daily7.map((d, i) => `
+                    <div class="day-card ${i === state.selectedDayIdx ? 'active' : ''}" data-card-idx="${i}">
+                        <div class="day-name">${d.label}</div>
+                        <div class="day-ico">${d.icon}</div>
+                        <div class="day-temps">${d.minT}° / ${d.maxT}°</div>
+                        <div class="day-pop">💧 ${d.pop}%</div>
+                    </div>
+                `).join('');
+
+                list.querySelectorAll('[data-card-idx]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        state.selectedDayIdx = Number(el.getAttribute('data-card-idx'));
+                        renderWeeklySvg(daily7);
+                        renderWeeklyCards(daily7);
+                    });
+                });
+            }
+
+            /* =================================================================
+               7. 衛星雲圖 / 雷達回波圖資與 Lightbox
+               ================================================================= */
+            function loadMapImage(type) {
+                state.activeMap = type;
+                const img = $('mapImg');
+                const fb = $('mapFallback');
+                const tabSat = $('tabSatellite');
+                const tabRad = $('tabRadar');
+                if (!img || !fb) return;
+
+                if (tabSat) tabSat.classList.toggle('active', type === 'satellite');
+                if (tabRad) tabRad.classList.toggle('active', type === 'radar');
+
+                const ts = Date.now();
+                const url = type === 'satellite'
+                    ? `https://www.cwa.gov.tw/Data/satellite/TWI_IR1_CR_800/TWI_IR1_CR_800.jpg?t=${ts}`
+                    : `https://www.cwa.gov.tw/Data/radar/CV1_3600.png?t=${ts}`;
+
+                img.style.display = 'block';
+                fb.style.display = 'none';
+                img.onload = () => {
+                    img.style.display = 'block';
+                    fb.style.display = 'none';
+                };
+                img.onerror = () => {
+                    img.style.display = 'none';
+                    fb.style.display = 'block';
+                };
+                img.src = url;
+            }
+
+            /* =================================================================
+               8. 地點選單、主題切換、GPS 定位與事件綁定
+               ================================================================= */
+            function populateCities() {
+                const citySel = $('citySelect');
+                if (!citySel) return;
+                citySel.innerHTML = Object.keys(TAIWAN_LOCATIONS).map(c => `<option value="${c}">${c}</option>`).join('');
+                if (TAIWAN_LOCATIONS[state.city]) {
+                    citySel.value = state.city;
+                } else {
+                    state.city = '新北市';
+                    citySel.value = '新北市';
+                }
+                populateDistricts(state.district);
+            }
+
+            function populateDistricts(preferredDist) {
+                const distSel = $('districtSelect');
+                if (!distSel) return;
+                const list = TAIWAN_LOCATIONS[state.city] || TAIWAN_LOCATIONS['新北市'];
+                distSel.innerHTML = list.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
+                const found = list.find(d => d.name === preferredDist) || list[0];
+                state.district = found.name;
+                state.lat = found.lat;
+                state.lon = found.lon;
+                distSel.value = found.name;
+            }
+
+            const THEME_COLORS = {
+                sky: '#e0f2fe',
+                aurora: '#0b1120',
+                sunset: '#ffedd5',
+                mint: '#d1fae5',
+                morandi: '#ede9fe'
+            };
+
+            function applyTheme(themeName) {
+                state.theme = themeName;
+                document.documentElement.setAttribute('data-theme', themeName);
+                safeStorage.set('tw_weather_theme', themeName);
+                const metaTheme = $('metaThemeColor');
+                if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[themeName] || '#e0f2fe');
+                if ($('themeSelect')) $('themeSelect').value = themeName;
+                if (state.lastData) {
+                    renderHourlySvg(state.lastData.hourly24);
+                    renderWeeklySvg(state.lastData.daily7);
+                }
+            }
+
+            function findNearestLocation(lat, lon) {
+                let best = { city: '新北市', district: '新莊區', lat: 25.0359, lon: 121.4504, dist: Infinity };
+                Object.keys(TAIWAN_LOCATIONS).forEach(city => {
+                    TAIWAN_LOCATIONS[city].forEach(d => {
+                        const dist = Math.hypot(d.lat - lat, d.lon - lon);
+                        if (dist < best.dist) {
+                            best = { city, district: d.name, lat: d.lat, lon: d.lon, dist };
+                        }
+                    });
+                });
+                return best;
+            }
+
+            function bindEvents() {
+                const themeSel = $('themeSelect');
+                if (themeSel) {
+                    themeSel.addEventListener('change', e => applyTheme(e.target.value));
+                }
+
+                const citySel = $('citySelect');
+                if (citySel) {
+                    citySel.addEventListener('change', e => {
+                        state.city = e.target.value;
+                        populateDistricts('');
+                        safeStorage.set('tw_weather_city', state.city);
+                        safeStorage.set('tw_weather_dist', state.district);
+                        loadWeatherData();
+                    });
+                }
+
+                const distSel = $('districtSelect');
+                if (distSel) {
+                    distSel.addEventListener('change', e => {
+                        populateDistricts(e.target.value);
+                        safeStorage.set('tw_weather_city', state.city);
+                        safeStorage.set('tw_weather_dist', state.district);
+                        loadWeatherData();
+                    });
+                }
+
+                const gpsBtn = $('gpsBtn');
+                if (gpsBtn) {
+                    gpsBtn.addEventListener('click', () => {
+                        if (!navigator.geolocation) {
+                            showToast('此瀏覽器不支援定位，請直接選擇縣市與區鄉鎮');
+                            return;
+                        }
+                        showToast('正在取得您的所在位置...');
+                        navigator.geolocation.getCurrentPosition(
+                            pos => {
+                                const near = findNearestLocation(pos.coords.latitude, pos.coords.longitude);
+                                state.city = near.city;
+                                state.district = near.district;
+                                state.lat = near.lat;
+                                state.lon = near.lon;
+                                if ($('citySelect')) $('citySelect').value = state.city;
+                                populateDistricts(state.district);
+                                safeStorage.set('tw_weather_city', state.city);
+                                safeStorage.set('tw_weather_dist', state.district);
+                                showToast(`已定位至 ${state.city} ${state.district}`);
+                                loadWeatherData();
+                            },
+                            () => {
+                                showToast('無法取得定位權限，請透過下拉選單選擇地點');
+                            },
+                            { timeout: 6000 }
+                        );
+                    });
+                }
+
+                const refreshBtn = $('refreshBtn');
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        showToast('正在更新最新氣象資料...');
+                        loadWeatherData();
+                        loadMapImage(state.activeMap);
+                        loadEarthquakeData();
+                    });
+                }
+
+                const tabSat = $('tabSatellite');
+                const tabRad = $('tabRadar');
+                if (tabSat) tabSat.addEventListener('click', () => loadMapImage('satellite'));
+                if (tabRad) tabRad.addEventListener('click', () => loadMapImage('radar'));
+
+                // Lightbox 放大檢視
+                const mapFrame = $('mapFrame');
+                const lightbox = $('lightboxModal');
+                const lightboxImg = $('lightboxImg');
+                if (mapFrame && lightbox && lightboxImg) {
+                    mapFrame.addEventListener('click', () => {
+                        const img = $('mapImg');
+                        if (img && img.src && img.style.display !== 'none') {
+                            lightboxImg.src = img.src;
+                            lightbox.classList.add('open');
+                        }
+                    });
+                    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+                }
+
+                // CWA 設定 Modal
+                const settingsBtn = $('settingsBtn');
+                const settingsModal = $('settingsModal');
+                const cancelBtn = $('cancelModalBtn');
+                const saveBtn = $('saveModalBtn');
+                const keyInput = $('cwaKeyInput');
+
+                if (settingsBtn && settingsModal) {
+                    settingsBtn.addEventListener('click', () => {
+                        if (keyInput) keyInput.value = state.cwaKey;
+                        settingsModal.classList.add('open');
+                    });
+                }
+                if (cancelBtn && settingsModal) {
+                    cancelBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
+                }
+                if (saveBtn && settingsModal) {
+                    saveBtn.addEventListener('click', () => {
+                        state.cwaKey = keyInput ? keyInput.value.trim() : '';
+                        safeStorage.set('tw_weather_cwa_key', state.cwaKey);
+                        settingsModal.classList.remove('open');
+                        showToast(state.cwaKey ? '已儲存 CWA 授權碼，更新中...' : '已切換為 Open-Meteo 免費資料來源');
+                        loadWeatherData();
+                        loadEarthquakeData();
+                    });
+                }
+            }
+
+            /* =================================================================
+               9. 啟動初始化
+               ================================================================= */
+            document.addEventListener('DOMContentLoaded', () => {
+                try {
+                    state.theme = safeStorage.get('tw_weather_theme', 'sky');
+                    state.city = safeStorage.get('tw_weather_city', '新北市');
+                    state.district = safeStorage.get('tw_weather_dist', '新莊區');
+                    state.cwaKey = safeStorage.get('tw_weather_cwa_key', '');
+
+                    applyTheme(state.theme);
+                    populateCities();
+                    bindEvents();
+
+                    // 立即同步渲染備援畫面，確保 0.1 秒內完整呈現
+                    const initialData = buildFallbackData();
+                    state.lastData = initialData;
+                    renderUI(initialData);
+
+                    // 定時更新目前日期時間 (每 30 秒)
+                    setInterval(updateCurrentDateTime, 30000);
+
+                    // 背景非同步載入真實 API 與圖資
+                    loadWeatherData();
+                    loadMapImage('satellite');
+                    loadEarthquakeData();
+
+                    // PWA：Android / Chrome 主畫面安裝提示處理
+                    let deferredInstallPrompt = null;
+                    const installBar = $('installBar');
+                    const installBtn = $('installAppBtn');
+                    const dismissBtn = $('installDismissBtn');
+
+                    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                    window.addEventListener('beforeinstallprompt', (e) => {
+                        e.preventDefault();
+                        if (isStandalone || safeStorage.get('tw_weather_install_dismissed', '') === '1') return;
+                        deferredInstallPrompt = e;
+                        if (installBar) installBar.classList.add('show');
+                    });
+
+                    if (installBtn) {
+                        installBtn.addEventListener('click', async () => {
+                            if (!deferredInstallPrompt) return;
+                            deferredInstallPrompt.prompt();
+                            try {
+                                await deferredInstallPrompt.userChoice;
+                            } catch (e) {}
+                            deferredInstallPrompt = null;
+                            if (installBar) installBar.classList.remove('show');
+                        });
+                    }
+
+                    if (dismissBtn) {
+                        dismissBtn.addEventListener('click', () => {
+                            if (installBar) installBar.classList.remove('show');
+                            safeStorage.set('tw_weather_install_dismissed', '1');
+                        });
+                    }
+
+                    window.addEventListener('appinstalled', () => {
+                        if (installBar) installBar.classList.remove('show');
+                        showToast('已成功安裝「台灣氣象」至主畫面');
+                    });
+
+                    // PWA：註冊 Service Worker (僅在 HTTPS 或 localhost 下啟用)
+                    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                        window.addEventListener('load', () => {
+                            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+                                // 靜默忽略註冊錯誤，避免影響正常使用
+                            });
+                        });
+                    }
+                } catch (err) {
+                    console.error('應用程式初始化異常:', err);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
