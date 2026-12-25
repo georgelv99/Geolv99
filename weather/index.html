@@ -2,25 +2,13 @@
 <html lang="zh-Hant" data-theme="sky">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>台灣氣象</title>
-    <meta name="description" content="台灣 22 縣市即時氣象、24 小時趨勢、一週預報、近 3 日地震資訊與衛星／雷達圖資。">
-    <meta name="theme-color" content="#e0f2fe" id="metaThemeColor">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="台灣氣象">
-    <meta name="format-detection" content="telephone=no">
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <style>
         /* =====================================================================
            五組主題色系 CSS 變數定義
            ===================================================================== */
         :root, [data-theme="sky"] {
-            --bg-solid: #e0f2fe;
             --bg-page: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 55%, #e2e8f0 100%);
             --bg-card: rgba(255, 255, 255, 0.92);
             --bg-sub: #f0f9ff;
@@ -41,7 +29,6 @@
         }
 
         [data-theme="aurora"] {
-            --bg-solid: #0b1120;
             --bg-page: linear-gradient(180deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
             --bg-card: rgba(30, 41, 59, 0.90);
             --bg-sub: rgba(15, 23, 42, 0.72);
@@ -62,7 +49,6 @@
         }
 
         [data-theme="sunset"] {
-            --bg-solid: #ffedd5;
             --bg-page: linear-gradient(180deg, #ffedd5 0%, #fff7ed 55%, #fee2e2 100%);
             --bg-card: rgba(255, 255, 255, 0.92);
             --bg-sub: #fff7ed;
@@ -83,7 +69,6 @@
         }
 
         [data-theme="mint"] {
-            --bg-solid: #d1fae5;
             --bg-page: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 55%, #e0f2fe 100%);
             --bg-card: rgba(255, 255, 255, 0.92);
             --bg-sub: #ecfdf5;
@@ -104,7 +89,6 @@
         }
 
         [data-theme="morandi"] {
-            --bg-solid: #ede9fe;
             --bg-page: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 55%, #e7e5e4 100%);
             --bg-card: rgba(255, 255, 255, 0.90);
             --bg-sub: #f5f3ff;
@@ -134,100 +118,25 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html {
-            background-color: var(--bg-solid);
-            overscroll-behavior-y: contain;
-        }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-            background-color: var(--bg-solid);
-            background-image: var(--bg-page);
-            background-repeat: no-repeat;
+            background: var(--bg-page);
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
-            min-height: 100dvh;
             line-height: 1.45;
             overflow-x: hidden;
-            overscroll-behavior-y: contain;
-            -webkit-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        input, textarea, select, .eq-loc, .alert-desc {
-            -webkit-user-select: text;
-            user-select: text;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .app-container {
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+            padding: 12px 12px 28px;
             display: flex;
             flex-direction: column;
             gap: 14px;
-        }
-
-        .install-bar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-top: 10px;
-            padding: 8px 10px;
-            border-radius: 12px;
-            background: var(--accent-soft);
-            border: 1px solid var(--border);
-            font-size: 12px;
-            color: var(--text-main);
-        }
-
-        .install-bar.show {
-            display: flex;
-        }
-
-        .install-bar-text {
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .install-bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .install-btn {
-            padding: 5px 10px;
-            border-radius: 99px;
-            border: none;
-            background: var(--accent);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .install-dismiss {
-            width: 24px;
-            height: 24px;
-            border-radius: 99px;
-            border: none;
-            background: transparent;
-            color: var(--text-sec);
-            font-size: 15px;
-            line-height: 1;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .card {
@@ -925,6 +834,289 @@
             pointer-events: none;
         }
 
+        /* =====================================================================
+           區塊四：新北災訊 (新北災訊 E 點通即時災害訊息)
+           ===================================================================== */
+        .ntpc-meta-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .ntpc-meta-badge.has-alert {
+            background: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+        }
+
+        [data-theme="aurora"] .ntpc-meta-badge.has-alert {
+            background: rgba(248, 113, 113, 0.22);
+            color: #fca5a5;
+        }
+
+        .ntpc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .ntpc-item {
+            padding: 11px 12px;
+            border-radius: 14px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s ease;
+        }
+
+        .ntpc-item:hover {
+            border-color: var(--accent);
+        }
+
+        .ntpc-item-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .ntpc-type-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .ntpc-icon-badge {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            color: #ffffff;
+        }
+
+        .ntpc-icon-badge.lvl-severe {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+
+        .ntpc-icon-badge.lvl-high {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .ntpc-icon-badge.lvl-mid {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .ntpc-icon-badge.lvl-cold {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        }
+
+        .ntpc-type-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .ntpc-field-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .ntpc-type-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .ntpc-cat-pill {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 99px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .ntpc-cat-pill.urgent {
+            background: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+        }
+
+        [data-theme="aurora"] .ntpc-cat-pill.urgent {
+            background: rgba(248, 113, 113, 0.22);
+            color: #fca5a5;
+        }
+
+        .ntpc-detail-link {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            white-space: nowrap;
+            transition: opacity 0.15s ease;
+        }
+
+        .ntpc-detail-link:hover {
+            opacity: 0.85;
+        }
+
+        .ntpc-loc-block {
+            padding-top: 7px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .ntpc-loc-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .ntpc-loc-lbl {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-top: 1px;
+        }
+
+        .ntpc-loc-val {
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ntpc-match-pill {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 99px;
+            background: rgba(245, 158, 11, 0.18);
+            color: #b45309;
+            vertical-align: middle;
+        }
+
+        [data-theme="aurora"] .ntpc-match-pill {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fcd34d;
+        }
+
+        .ntpc-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        .ntpc-chips.collapsed {
+            display: none;
+        }
+
+        .ntpc-chip {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sec);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2px 7px;
+        }
+
+        .ntpc-chip.is-current {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .ntpc-toggle-btn {
+            align-self: flex-start;
+            background: transparent;
+            border: none;
+            padding: 2px 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            cursor: pointer;
+        }
+
+        .ntpc-toggle-btn:hover {
+            text-decoration: underline;
+        }
+
+        .ntpc-desc {
+            font-size: 11px;
+            color: var(--text-sec);
+            line-height: 1.5;
+            background: var(--bg-input);
+            border-radius: 10px;
+            padding: 7px 9px;
+            border: 1px solid var(--border);
+        }
+
+        .ntpc-empty {
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+
+        .ntpc-footer-row {
+            margin-top: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .ntpc-site-link {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .ntpc-site-link:hover {
+            text-decoration: underline;
+        }
+
         .footer-note {
             text-align: center;
             font-size: 11px;
@@ -1019,7 +1211,7 @@
         .toast {
             position: fixed;
             left: 50%;
-            bottom: calc(24px + env(safe-area-inset-bottom));
+            bottom: 24px;
             transform: translateX(-50%) translateY(20px);
             background: rgba(15, 23, 42, 0.9);
             color: #ffffff;
@@ -1071,14 +1263,6 @@
             <div class="status-row">
                 <span id="locDisplay">新北市 新莊區</span>
                 <span id="updateTime">更新中...</span>
-            </div>
-
-            <div id="installBar" class="install-bar" role="region" aria-label="安裝應用程式">
-                <span class="install-bar-text">安裝「台灣氣象」到主畫面，體驗 App 模式</span>
-                <div class="install-bar-actions">
-                    <button id="installAppBtn" class="install-btn" type="button">安裝</button>
-                    <button id="installDismissBtn" class="install-dismiss" type="button" aria-label="關閉提示">×</button>
-                </div>
             </div>
         </header>
 
@@ -1260,6 +1444,28 @@
                     暫時無法載入中央氣象署即時圖資，請稍後點擊重新整理。
                 </div>
                 <span class="map-hint">點擊放大檢視</span>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             區塊四：新北災訊 (新北災訊 E 點通即時災害訊息)
+             ================================================================== -->
+        <section class="card" id="ntpcDisasterSection">
+            <div class="sec-header">
+                <h2 class="sec-title"><span class="accent-bar"></span>新北災訊</h2>
+                <span id="ntpcMetaBadge" class="ntpc-meta-badge">即時載入中</span>
+            </div>
+
+            <div id="ntpcDisasterList" class="ntpc-list">
+                <div class="ntpc-empty">
+                    <span style="font-size:18px;">📡</span>
+                    <div>正在載入新北災訊 E 點通最新災害訊息...</div>
+                </div>
+            </div>
+
+            <div class="ntpc-footer-row">
+                <a class="ntpc-site-link" href="https://e.ntpc.gov.tw/news-info" target="_blank" rel="noopener noreferrer">前往新北災訊 E 點通 ↗</a>
+                <span id="ntpcSourceNote">資料來源：新北災訊 E 點通</span>
             </div>
         </section>
 
@@ -1446,7 +1652,9 @@
                 lastData: null,
                 selectedHourIdx: 0,
                 selectedDayIdx: 0,
-                toastTimer: null
+                toastTimer: null,
+                ntpcDisasterResult: null,
+                ntpcProxyName: null
             };
 
             function $(id) {
@@ -1994,6 +2202,475 @@
             }
 
             /* =================================================================
+               5.6 新北災訊 (新北災訊 E 點通 https://e.ntpc.gov.tw/news-info)
+               ================================================================= */
+            function parseJsonFromProxyText(rawText) {
+                if (typeof rawText !== 'string') return rawText;
+                const trimmed = rawText.trim();
+                if (!trimmed) throw new Error('Empty response');
+                try {
+                    return JSON.parse(trimmed);
+                } catch (e) {
+                    const markerIdx = trimmed.indexOf('Markdown Content:');
+                    const searchFrom = markerIdx >= 0 ? markerIdx : 0;
+                    const jsonStart = trimmed.indexOf('{', searchFrom);
+                    if (jsonStart < 0) throw new Error('JSON not found in proxy payload');
+                    return JSON.parse(trimmed.slice(jsonStart));
+                }
+            }
+
+            async function fetchTextWithTimeout(url, timeoutMs = 10000) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.text();
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            async function fetchNtpcJson(targetUrl) {
+                const isLocal = window.location && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+                const strategies = [
+                    {
+                        name: 'direct',
+                        timeout: 3500,
+                        url: targetUrl
+                    }
+                ];
+                if (isLocal) {
+                    strategies.push({
+                        name: 'corsfix',
+                        timeout: 7000,
+                        url: `https://proxy.corsfix.com/?${targetUrl}`
+                    });
+                }
+                strategies.push(
+                    {
+                        name: 'jina',
+                        timeout: 12000,
+                        url: `https://r.jina.ai/${targetUrl}`
+                    },
+                    {
+                        name: 'allorigins',
+                        timeout: 9000,
+                        url: `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+                    }
+                );
+
+                // 若先前已有成功通道，優先嘗試該通道以加快載入速度
+                if (state.ntpcProxyName) {
+                    const idx = strategies.findIndex(s => s.name === state.ntpcProxyName);
+                    if (idx > 0) {
+                        const [preferred] = strategies.splice(idx, 1);
+                        strategies.unshift(preferred);
+                    }
+                }
+
+                let lastErr = null;
+                for (const strat of strategies) {
+                    try {
+                        const txt = await fetchTextWithTimeout(strat.url, strat.timeout);
+                        const json = parseJsonFromProxyText(txt);
+                        if (json && (json.status === 200 || json.data !== undefined)) {
+                            state.ntpcProxyName = strat.name;
+                            return json;
+                        }
+                    } catch (err) {
+                        lastErr = err;
+                    }
+                }
+                throw lastErr || new Error('無法取得新北災訊資料');
+            }
+
+            function normalizeNtpcApiUrl(apiUrl) {
+                if (!apiUrl) return '';
+                const s = String(apiUrl).trim();
+                if (/^https?:\/\//i.test(s)) return s;
+                const cleaned = s.replace(/^\/+/, '').replace(/^v3\/api\/+/i, '');
+                return `https://e.ntpc.gov.tw/v3/api/${cleaned}`;
+            }
+
+            function getNtpcDisasterVisual(typeText, isUrgent) {
+                const t = String(typeText || '');
+                if (/火警|火災|爆炸|氣爆|大傷|坍塌|倒塌/.test(t)) {
+                    return { icon: '🔥', lvl: 'lvl-severe' };
+                }
+                if (/淹水|積水|水災|水情|豪雨|大雨|土石流|颱風/.test(t)) {
+                    return { icon: '🌊', lvl: 'lvl-high' };
+                }
+                if (/強風|陣風|風災/.test(t)) {
+                    return { icon: '💨', lvl: 'lvl-mid' };
+                }
+                if (/低溫|寒流|冷氣團/.test(t)) {
+                    return { icon: '❄️', lvl: 'lvl-cold' };
+                }
+                if (/地震|震度/.test(t)) {
+                    return { icon: '🫨', lvl: 'lvl-severe' };
+                }
+                if (/停電|電力|停水|自來水|施工|道路|交通|封閉/.test(t)) {
+                    return { icon: '🚧', lvl: 'lvl-mid' };
+                }
+                if (/濃煙|空品|警報|警戒|緊急/.test(t) || isUrgent) {
+                    return { icon: '🚨', lvl: 'lvl-severe' };
+                }
+                return { icon: '⚠️', lvl: 'lvl-high' };
+            }
+
+            function extractNtpcDistrictFromText(text) {
+                const m = String(text || '').match(/(?:新北市)?([\u4e00-\u9fa5]{1,3}區)/);
+                if (m) return `新北市${m[1]}`;
+                return '新北市';
+            }
+
+            function locationMatchesCurrent(locStr) {
+                if (state.city !== '新北市' || !state.district) return false;
+                return String(locStr || '').includes(state.district);
+            }
+
+            function renderNtpcDisasterUI(result) {
+                state.ntpcDisasterResult = result;
+                const listEl = $('ntpcDisasterList');
+                const badgeEl = $('ntpcMetaBadge');
+                const noteEl = $('ntpcSourceNote');
+                if (!listEl) return;
+
+                if (result.error) {
+                    if (badgeEl) {
+                        badgeEl.textContent = '暫時無法連線';
+                        badgeEl.classList.remove('has-alert');
+                    }
+                    if (noteEl) noteEl.textContent = '資料來源：新北災訊 E 點通 (連線逾時)';
+                    listEl.innerHTML = `
+                        <div class="ntpc-empty" style="flex-direction:column; align-items:flex-start; gap:8px;">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span style="font-size:18px;">⚠️</span>
+                                <div>
+                                    <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">暫時無法取得新北災訊即時資料</div>
+                                    <div style="font-size:11px;">可能受瀏覽器跨網域限制或網路延遲影響，請稍後重試或直接前往官網查詢。</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px; width:100%;">
+                                <button id="ntpcRetryBtn" class="btn" type="button" style="font-size:11px; padding:5px 10px;">🔄 重新載入</button>
+                                <a class="btn btn-primary" href="https://e.ntpc.gov.tw/news-info" target="_blank" rel="noopener noreferrer" style="font-size:11px; padding:5px 10px; text-decoration:none;">開啟新北災訊官網 ↗</a>
+                            </div>
+                        </div>
+                    `;
+                    const retryBtn = $('ntpcRetryBtn');
+                    if (retryBtn) retryBtn.addEventListener('click', () => loadNtpcDisasterData(true));
+                    return;
+                }
+
+                const items = Array.isArray(result.items) ? result.items : [];
+                const now = result.updatedAt ? new Date(result.updatedAt) : new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                if (noteEl) noteEl.textContent = `資料來源：新北災訊 E 點通 (${hhmm} 更新)`;
+
+                if (items.length === 0) {
+                    if (badgeEl) {
+                        badgeEl.textContent = '目前無即時災訊';
+                        badgeEl.classList.remove('has-alert');
+                    }
+                    listEl.innerHTML = `
+                        <div class="ntpc-empty">
+                            <span style="font-size:18px;">✅</span>
+                            <div>
+                                <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">目前新北市無最新災害訊息</div>
+                                <div style="font-size:11px;">新北災訊 E 點通目前無即時災訊或災害案件。</div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (badgeEl) {
+                    badgeEl.textContent = `目前 ${items.length} 項災害訊息`;
+                    badgeEl.classList.add('has-alert');
+                }
+
+                listEl.innerHTML = items.map((item, idx) => {
+                    const visual = getNtpcDisasterVisual(item.type, item.urgent);
+                    const rawLocs = Array.isArray(item.locations) && item.locations.length ? item.locations : ['新北市'];
+
+                    // 若使用者目前選擇新北市某區，將該區排到最前並標示
+                    const sortedLocs = [...rawLocs].sort((a, b) => {
+                        const ma = locationMatchesCurrent(a) ? 0 : 1;
+                        const mb = locationMatchesCurrent(b) ? 0 : 1;
+                        return ma - mb;
+                    });
+                    const hasCurrentMatch = sortedLocs.some(locationMatchesCurrent);
+                    const matchPill = hasCurrentMatch
+                        ? `<span class="ntpc-match-pill">含 ${escapeHtml(state.district)}</span>`
+                        : '';
+
+                    let locationSummaryHtml = '';
+                    let expandHtml = '';
+                    if (sortedLocs.length === 1) {
+                        locationSummaryHtml = `${escapeHtml(sortedLocs[0])}${matchPill}`;
+                    } else if (sortedLocs.length <= 4) {
+                        locationSummaryHtml = `${sortedLocs.map(l => escapeHtml(l)).join('、')}${matchPill}`;
+                    } else {
+                        const summaryText = sortedLocs.length >= 29
+                            ? `新北市全區（共 ${sortedLocs.length} 個行政區）`
+                            : `${sortedLocs.slice(0, 3).map(l => escapeHtml(l)).join('、')} 等共 ${sortedLocs.length} 處`;
+                        locationSummaryHtml = `${summaryText}${matchPill}`;
+                        const chips = sortedLocs.map(l => {
+                            const shortName = l.replace(/^新北市/, '');
+                            const cls = locationMatchesCurrent(l) ? 'ntpc-chip is-current' : 'ntpc-chip';
+                            return `<span class="${cls}">${escapeHtml(shortName || l)}</span>`;
+                        }).join('');
+                        expandHtml = `
+                            <button type="button" class="ntpc-toggle-btn" data-ntpc-toggle="${idx}" data-count="${sortedLocs.length}">展開全部 ${sortedLocs.length} 處位置 ▾</button>
+                            <div class="ntpc-chips collapsed" id="ntpcChips_${idx}">${chips}</div>
+                        `;
+                    }
+
+                    const descHtml = item.desc
+                        ? `<div class="ntpc-desc">${escapeHtml(item.desc)}</div>`
+                        : '';
+                    const catCls = item.urgent ? 'ntpc-cat-pill urgent' : 'ntpc-cat-pill';
+                    const detailHref = item.url && /^https:\/\//.test(item.url) ? item.url : 'https://e.ntpc.gov.tw/news-info';
+
+                    return `
+                        <article class="ntpc-item">
+                            <div class="ntpc-item-head">
+                                <div class="ntpc-type-wrap">
+                                    <div class="ntpc-icon-badge ${visual.lvl}" aria-hidden="true">${visual.icon}</div>
+                                    <div class="ntpc-type-meta">
+                                        <span class="ntpc-field-lbl">災害種類</span>
+                                        <div class="ntpc-type-val">
+                                            <span>${escapeHtml(item.type)}</span>
+                                            <span class="${catCls}">${escapeHtml(item.category)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a class="ntpc-detail-link" href="${escapeHtml(detailHref)}" target="_blank" rel="noopener noreferrer">官網詳情 ↗</a>
+                            </div>
+                            <div class="ntpc-loc-block">
+                                <div class="ntpc-loc-row">
+                                    <span class="ntpc-loc-lbl">📍 災害位置</span>
+                                    <div class="ntpc-loc-val">${locationSummaryHtml}</div>
+                                </div>
+                                ${expandHtml}
+                            </div>
+                            ${descHtml}
+                        </article>
+                    `;
+                }).join('');
+
+                listEl.querySelectorAll('[data-ntpc-toggle]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = btn.getAttribute('data-ntpc-toggle');
+                        const count = btn.getAttribute('data-count');
+                        const chipsEl = $(`ntpcChips_${idx}`);
+                        if (!chipsEl) return;
+                        const isCollapsed = chipsEl.classList.toggle('collapsed');
+                        btn.textContent = isCollapsed ? `展開全部 ${count} 處位置 ▾` : `收合位置列表 ▴`;
+                    });
+                });
+            }
+
+            async function loadNtpcDisasterData(showLoading = false) {
+                const listEl = $('ntpcDisasterList');
+                const badgeEl = $('ntpcMetaBadge');
+                if (showLoading && listEl) {
+                    if (badgeEl) {
+                        badgeEl.textContent = '即時載入中';
+                        badgeEl.classList.remove('has-alert');
+                    }
+                    listEl.innerHTML = `
+                        <div class="ntpc-empty">
+                            <span style="font-size:18px;">📡</span>
+                            <div>正在載入新北災訊 E 點通最新災害訊息...</div>
+                        </div>
+                    `;
+                }
+
+                try {
+                    const menuRes = await fetchNtpcJson('https://e.ntpc.gov.tw/v3/api/menu/newsInfo');
+                    const groups = (menuRes && Array.isArray(menuRes.data)) ? menuRes.data : [];
+
+                    const fetchQueue = [];
+                    const urgentAnnouncements = [];
+
+                    groups.forEach(group => {
+                        const gName = group.groupName || '';
+                        const content = Array.isArray(group.groupContent) ? group.groupContent : [];
+
+                        if (gName === '即時災訊') {
+                            content.forEach(sub => {
+                                const count = Number(sub.layerCount || 0);
+                                if (sub.apiUrl && count > 0) {
+                                    fetchQueue.push({
+                                        kind: 'alert',
+                                        category: '即時災訊',
+                                        title: sub.title || sub.layerName || '即時災訊',
+                                        layerName: sub.layerName || '',
+                                        url: normalizeNtpcApiUrl(sub.apiUrl)
+                                    });
+                                }
+                            });
+                        } else if (gName === '即時救援') {
+                            content.forEach(sub => {
+                                if (!sub.apiUrl) return;
+                                const rawCount = Number(sub.layerCount || 0);
+                                if (sub.layerName === 'disaster' && rawCount > 0) {
+                                    fetchQueue.push({
+                                        kind: 'disaster',
+                                        category: '目前災害',
+                                        title: sub.title || '目前災害',
+                                        layerName: 'disaster',
+                                        url: normalizeNtpcApiUrl(sub.apiUrl)
+                                    });
+                                } else if (sub.layerName === 'rescue' && rawCount > 0) {
+                                    // 依照新北災訊官網邏輯扣除一般救護車案件，僅於有火警等救援案件時抓取
+                                    const legends = Array.isArray(sub.legends) ? sub.legends : [];
+                                    let ambCount = 0;
+                                    legends.forEach(lg => {
+                                        if ((lg.icon && lg.icon.iconName === 'AMBULANCE') || (lg.name && lg.name.includes('救護'))) {
+                                            ambCount += Number(lg.objectCount || 0);
+                                        }
+                                    });
+                                    if (legends.length === 0 || rawCount - ambCount > 0) {
+                                        fetchQueue.push({
+                                            kind: 'rescue',
+                                            category: '即時救援',
+                                            title: sub.title || '即時救援',
+                                            layerName: 'rescue',
+                                            url: normalizeNtpcApiUrl(sub.apiUrl)
+                                        });
+                                    }
+                                }
+                            });
+                        } else if (gName === '重要公告' && group.display !== false) {
+                            content.forEach(sub => {
+                                if (!sub.title) return;
+                                const bodyText = (sub.content && typeof sub.content === 'object' && sub.content.content)
+                                    ? String(sub.content.content).trim()
+                                    : '';
+                                urgentAnnouncements.push({
+                                    category: '重要公告',
+                                    urgent: true,
+                                    priorityRank: 1,
+                                    type: sub.title,
+                                    locations: [extractNtpcDistrictFromText(sub.title + ' ' + bodyText)],
+                                    desc: bodyText.length > 140 ? bodyText.slice(0, 140) + '…' : bodyText,
+                                    url: 'https://e.ntpc.gov.tw/news-info'
+                                });
+                            });
+                        }
+                    });
+
+                    const layerTasks = fetchQueue.slice(0, 8).map(job =>
+                        fetchNtpcJson(job.url).then(data => ({ job, data }))
+                    );
+                    const settled = await Promise.allSettled(layerTasks);
+
+                    const parsedItems = [];
+
+                    settled.forEach(res => {
+                        if (res.status !== 'fulfilled' || !res.value) return;
+                        const { job, data } = res.value;
+                        const payload = data && data.data;
+                        if (!payload) return;
+
+                        if (job.kind === 'rescue') {
+                            let geo = payload;
+                            if (typeof geo === 'string') {
+                                try { geo = JSON.parse(geo); } catch (e) { geo = null; }
+                            }
+                            const features = (geo && Array.isArray(geo.features)) ? geo.features : [];
+                            features.forEach(f => {
+                                const props = (f && f.properties) || {};
+                                if (props.type === 'AmbulanceBack') return;
+                                const dType = props.fireType || props.title || job.title;
+                                const dLoc = props.endPointInfo || props.featureLocation || '新北市';
+                                parsedItems.push({
+                                    category: '即時救援',
+                                    urgent: true,
+                                    priorityRank: 0,
+                                    type: dType,
+                                    locations: [dLoc],
+                                    desc: '',
+                                    url: 'https://e.ntpc.gov.tw/news-info/rescue'
+                                });
+                            });
+                            return;
+                        }
+
+                        const layerList = Array.isArray(payload.layer_list) ? payload.layer_list : [];
+                        const layerInfo = payload.layer_info || {};
+                        if (layerList.length === 0) return;
+
+                        if (job.kind === 'disaster') {
+                            layerList.forEach(entry => {
+                                const dType = entry.legendName || entry.title || job.title;
+                                const dLoc = entry.featureLocation || entry.featureName || '新北市';
+                                parsedItems.push({
+                                    category: '目前災害',
+                                    urgent: true,
+                                    priorityRank: 0,
+                                    type: dType,
+                                    locations: [dLoc],
+                                    desc: '',
+                                    url: 'https://e.ntpc.gov.tw/news-info/disaster'
+                                });
+                            });
+                            return;
+                        }
+
+                        // 即時災訊：依災害種類 (legendName) 分組彙整各行政區位置
+                        const grouped = new Map();
+                        layerList.forEach(entry => {
+                            const dType = entry.legendName || entry.title || job.title;
+                            const dLoc = entry.featureLocation || entry.featureName || '新北市';
+                            if (!grouped.has(dType)) {
+                                grouped.set(dType, new Set());
+                            }
+                            grouped.get(dType).add(dLoc);
+                        });
+
+                        const rawDesc = layerInfo.layerDescription ? String(layerInfo.layerDescription).trim() : '';
+                        const shortDesc = rawDesc.length > 150 ? rawDesc.slice(0, 150) + '…' : rawDesc;
+
+                        grouped.forEach((locSet, dType) => {
+                            const isUrgent = /紅|警報|土石流|淹水|火警|地震|停班|坍塌/.test(dType);
+                            parsedItems.push({
+                                category: job.category,
+                                urgent: isUrgent,
+                                priorityRank: isUrgent ? 1 : 2,
+                                type: dType,
+                                locations: Array.from(locSet),
+                                desc: shortDesc,
+                                url: job.layerName
+                                    ? `https://e.ntpc.gov.tw/news-info/${encodeURIComponent(job.layerName)}`
+                                    : 'https://e.ntpc.gov.tw/news-info'
+                            });
+                        });
+                    });
+
+                    const allItems = [...parsedItems, ...urgentAnnouncements].sort((a, b) => {
+                        if (a.priorityRank !== b.priorityRank) return a.priorityRank - b.priorityRank;
+                        return a.locations.length - b.locations.length;
+                    });
+
+                    renderNtpcDisasterUI({
+                        items: allItems,
+                        updatedAt: Date.now(),
+                        error: false
+                    });
+                } catch (err) {
+                    renderNtpcDisasterUI({
+                        items: [],
+                        updatedAt: Date.now(),
+                        error: true
+                    });
+                }
+            }
+
+            /* =================================================================
                6. 畫面渲染與原生 SVG 互動圖表
                ================================================================= */
             function renderUI(data) {
@@ -2318,20 +2995,10 @@
                 distSel.value = found.name;
             }
 
-            const THEME_COLORS = {
-                sky: '#e0f2fe',
-                aurora: '#0b1120',
-                sunset: '#ffedd5',
-                mint: '#d1fae5',
-                morandi: '#ede9fe'
-            };
-
             function applyTheme(themeName) {
                 state.theme = themeName;
                 document.documentElement.setAttribute('data-theme', themeName);
                 safeStorage.set('tw_weather_theme', themeName);
-                const metaTheme = $('metaThemeColor');
-                if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[themeName] || '#e0f2fe');
                 if ($('themeSelect')) $('themeSelect').value = themeName;
                 if (state.lastData) {
                     renderHourlySvg(state.lastData.hourly24);
@@ -2366,6 +3033,7 @@
                         safeStorage.set('tw_weather_city', state.city);
                         safeStorage.set('tw_weather_dist', state.district);
                         loadWeatherData();
+                        if (state.ntpcDisasterResult) renderNtpcDisasterUI(state.ntpcDisasterResult);
                     });
                 }
 
@@ -2376,6 +3044,7 @@
                         safeStorage.set('tw_weather_city', state.city);
                         safeStorage.set('tw_weather_dist', state.district);
                         loadWeatherData();
+                        if (state.ntpcDisasterResult) renderNtpcDisasterUI(state.ntpcDisasterResult);
                     });
                 }
 
@@ -2400,6 +3069,7 @@
                                 safeStorage.set('tw_weather_dist', state.district);
                                 showToast(`已定位至 ${state.city} ${state.district}`);
                                 loadWeatherData();
+                                if (state.ntpcDisasterResult) renderNtpcDisasterUI(state.ntpcDisasterResult);
                             },
                             () => {
                                 showToast('無法取得定位權限，請透過下拉選單選擇地點');
@@ -2412,10 +3082,11 @@
                 const refreshBtn = $('refreshBtn');
                 if (refreshBtn) {
                     refreshBtn.addEventListener('click', () => {
-                        showToast('正在更新最新氣象資料...');
+                        showToast('正在更新最新氣象與災訊資料...');
                         loadWeatherData();
                         loadMapImage(state.activeMap);
                         loadEarthquakeData();
+                        loadNtpcDisasterData(true);
                     });
                 }
 
@@ -2493,53 +3164,7 @@
                     loadWeatherData();
                     loadMapImage('satellite');
                     loadEarthquakeData();
-
-                    // PWA：Android / Chrome 主畫面安裝提示處理
-                    let deferredInstallPrompt = null;
-                    const installBar = $('installBar');
-                    const installBtn = $('installAppBtn');
-                    const dismissBtn = $('installDismissBtn');
-
-                    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-                    window.addEventListener('beforeinstallprompt', (e) => {
-                        e.preventDefault();
-                        if (isStandalone || safeStorage.get('tw_weather_install_dismissed', '') === '1') return;
-                        deferredInstallPrompt = e;
-                        if (installBar) installBar.classList.add('show');
-                    });
-
-                    if (installBtn) {
-                        installBtn.addEventListener('click', async () => {
-                            if (!deferredInstallPrompt) return;
-                            deferredInstallPrompt.prompt();
-                            try {
-                                await deferredInstallPrompt.userChoice;
-                            } catch (e) {}
-                            deferredInstallPrompt = null;
-                            if (installBar) installBar.classList.remove('show');
-                        });
-                    }
-
-                    if (dismissBtn) {
-                        dismissBtn.addEventListener('click', () => {
-                            if (installBar) installBar.classList.remove('show');
-                            safeStorage.set('tw_weather_install_dismissed', '1');
-                        });
-                    }
-
-                    window.addEventListener('appinstalled', () => {
-                        if (installBar) installBar.classList.remove('show');
-                        showToast('已成功安裝「台灣氣象」至主畫面');
-                    });
-
-                    // PWA：註冊 Service Worker (僅在 HTTPS 或 localhost 下啟用)
-                    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-                        window.addEventListener('load', () => {
-                            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
-                                // 靜默忽略註冊錯誤，避免影響正常使用
-                            });
-                        });
-                    }
+                    loadNtpcDisasterData();
                 } catch (err) {
                     console.error('應用程式初始化異常:', err);
                 }
