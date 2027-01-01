@@ -1,0 +1,53 @@
+name: Update Sports ZH News
+
+on:
+  schedule:
+    # 每 30 分鐘自動抓取一次 Google 新聞台灣繁中（NBA / MLB / F1）
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sports-news
+  cancel-in-progress: true
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Load previous news snapshot (fallback safety)
+        run: |
+          if git fetch origin sports-news-data --depth=1 2>/dev/null; then
+            git show FETCH_HEAD:sports-zh-news.json > /tmp/prev-zh-news.json || true
+          fi
+
+      - name: Fetch Google News TW RSS (NBA / MLB / F1)
+        run: |
+          python3 .github/scripts/fetch_zh_sports_news.py \
+            --output /tmp/sports-zh-news.json \
+            --previous /tmp/prev-zh-news.json
+
+      - name: Publish to orphan branch sports-news-data
+        run: |
+          mkdir -p /tmp/news-publish
+          cp /tmp/sports-zh-news.json /tmp/news-publish/sports-zh-news.json
+          cat <<'EOF' > /tmp/news-publish/README.md
+          # Sports ZH News Data Branch
+
+          Auto-generated every 30 minutes by `.github/workflows/update-sports-news.yml`.
+          Consumed by `Fun/Sports.html` via `raw.githubusercontent.com` without any CORS proxy.
+          EOF
+
+          cd /tmp/news-publish
+          git init -b sports-news-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sports-zh-news.json README.md
+          git commit -m "chore(sports-news): update zh-TW feed"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin sports-news-data
