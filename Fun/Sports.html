@@ -925,8 +925,76 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .news-meta { margin-top: auto; padding-top: 0.45rem; font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; }
-    .news-link { color: var(--accent); font-weight: 700; }
+    .news-meta { margin-top: auto; padding-top: 0.45rem; font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .news-meta-links { display: flex; align-items: center; gap: 0.55rem; }
+    .news-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .news-link:hover { text-decoration: underline; }
+    .news-orig-link { color: var(--text-muted); font-size: 0.72rem; text-decoration: none; }
+    .news-orig-link:hover { color: var(--text-primary); text-decoration: underline; }
+    .news-card-main { display: flex; flex-direction: column; flex: 1; text-decoration: none; color: inherit; }
+    .news-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding: 0.7rem 0.95rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .news-summary {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .news-filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .news-filter-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .news-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .news-filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .news-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .news-hot-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+    }
+    .news-orig-title {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
     .data-card {
       background: var(--card-bg);
@@ -1850,6 +1918,8 @@
         f1StandingsMode: "drivers",
         standingsCache: { nba: null, mlb: null },
         f1OverviewCache: null,
+        newsCache: { nba: null, mlb: null, f1: null },
+        newsFilter: "all",
         eventsCache: new Map()
       };
 
@@ -2782,8 +2852,189 @@
       }
 
       /* ========================================================================
-         9. 中文最新新聞抓取 (NBA / MLB / F1 — Google 新聞台灣繁中 + 多層備援)
+         9. 熱門體育新聞引擎 (ESPN 官方頭條編譯 + GitHub 排程台灣繁中穩定源 + 50/50 平衡比例與跨語系去重)
          ======================================================================== */
+      const MAX_NEWS_ITEMS = 20;
+      const TARGET_ESPN_NEWS = 10;
+      const TARGET_ZH_NEWS = 10;
+      const NEWS_CACHE_TTL_MS = 10 * 60 * 1000;
+      const ZH_NEWS_FEED_URLS = [
+        "https://raw.githubusercontent.com/georgelv99/Geolv99/sports-news-data/sports-zh-news.json",
+        "https://cdn.jsdelivr.net/gh/georgelv99/Geolv99@sports-news-data/sports-zh-news.json"
+      ];
+      let zhFeedMemCache = null;
+
+      const SPORTS_ZH_GLOSSARY = [
+        // 籃球 NBA 台灣習慣用語
+        [/加時賽/g, "延長賽"], [/常規賽/g, "例行賽"], [/總決賽/g, "總冠軍賽"],
+        [/三雙/g, "大三元"], [/兩雙/g, "雙十"], [/蓋帽/g, "阻攻"], [/搶斷/g, "抄截"],
+        [/凱爾特人/g, "塞爾提克"], [/波士頓塞爾提克隊/g, "波士頓塞爾提克"],
+        [/掘金/g, "金塊"], [/雄鹿/g, "公鹿"], [/快船/g, "快艇"], [/步行者/g, "溜馬"],
+        [/尼克斯/g, "尼克"], [/森林狼/g, "灰狼"], [/開拓者/g, "拓荒者"],
+        [/猛龍/g, "暴龍"], [/奇才/g, "巫師"], [/庫裡/g, "柯瑞"], [/歐文/g, "厄文"],
+        [/東契奇/g, "唐西奇"], [/文班亞馬/g, "溫班亞馬"], [/西部/g, "西區"], [/東部/g, "東區"],
+        // 棒球 MLB 台灣習慣用語
+        [/本壘打/g, "全壘打"], [/滿貫炮/g, "滿貫砲"], [/全明星賽/g, "明星賽"],
+        [/停擺/g, "封館"], [/道奇隊/g, "道奇"], [/洋基隊/g, "洋基"], [/大都會隊/g, "大都會"],
+        [/紅襪隊/g, "紅襪"], [/太空人隊/g, "太空人"], [/費城人隊/g, "費城人"],
+        [/教士隊/g, "教士"], [/小熊隊/g, "小熊"], [/藍鳥隊/g, "藍鳥"], [/金鶯隊/g, "金鶯"],
+        // 賽車 F1 台灣習慣用語
+        [/杆位/g, "桿位"], [/領獎台/g, "頒獎台"], [/梅賽德斯/g, "賓士"],
+        [/邁凱倫/g, "麥拉倫"], [/漢密爾頓/g, "漢米爾頓"], [/車隊老闆/g, "車隊領隊"]
+      ];
+
+      const TRUSTED_ZH_SOURCES = [
+        "TSNA", "Yahoo", "聯合", "UDN", "自由", "ETtoday", "中央社", "緯來", "LINE TODAY",
+        "運動視界", "麗台", "NOWnews", "Motorsport", "中時", "民視", "TVBS", "三立", "世界新聞網", "DAZN", "知新聞"
+      ];
+
+      const NEWS_SPAM_RE = /(運彩|彩券|盤口|讓分|賠率|下注|博弈|簽賭|明牌|分析師|手遊|抽獎|折扣|優惠|特價|開箱|團購|代購|信用卡|雕像|樂高|模型|改裝車展|簽名卡曝光|限量卡)/i;
+      const ESPN_NOISE_RE = /(game highlights|\bhighlights$|watch:|podcast|best bets|wildest bets|betting|odds|draftkings|fanduel|fantasy|picks:|how to watch|betting guide|wagers|minecraft city|the cities in which|breakout stars of 202|2026 in sport)/i;
+      const HOT_TOPIC_RE = /(交易|簽約|續約|買斷|傷勢|受傷|拉傷|復出|紀錄|新高|絕殺|冠軍|奪冠|總冠軍|MVP|退休|球衣|背號|領隊|總教練|全壘打|桿位|頒獎台|大三元|40分|50分|封館|勳章|MBE|trade|buyout|retire|jersey|injury|record|career-high|season-high|champion|mvp|contract|deal|boss|exit|quit|fired|suspend|historic|blockbuster|honour|award)/i;
+
+      const NEWS_STOP_WORDS = new Set([
+        "新聞", "報導", "最新", "今天", "今日", "本季", "賽事", "比賽", "球隊", "球員",
+        "影片", "曝光", "回應", "震撼", "出爐", "熱議", "焦點", "直擊", "快訊", "專訪",
+        "籃球", "棒球", "賽車", "大聯盟", "美國", "台灣", "時間", "賽後", "表示", "透露",
+        "職籃", "職棒", "一級", "方程", "程式", "美媒", "直言", "坦言", "喊話", "討論",
+        "預計", "同意", "達成", "放棄", "宣布", "將與", "將被",
+        "the", "and", "for", "with", "from", "that", "this", "after", "over", "into",
+        "will", "what", "who", "why", "how", "are", "was", "has", "have", "its", "their",
+        "nba", "mlb", "espn", "news", "game", "games", "season", "team", "players", "player",
+        "sources", "report", "says", "said", "year", "years", "first", "next", "more"
+      ]);
+
+      // 雙語正規化實體與事件主題辭典（讓 ESPN 英翻中 與 台灣繁中媒體 能精準跨語系去重）
+      const CANONICAL_ENTITY_RULES = {
+        nba: [
+          ["team:lakers", /湖人|lakers/i], ["team:warriors", /勇士|warriors/i],
+          ["team:celtics", /塞爾[提蒂]克|凱爾特人|celtics/i], ["team:spurs", /馬刺|spurs/i],
+          ["team:thunder", /雷霆|thunder/i], ["team:nuggets", /金塊|掘金|nuggets/i],
+          ["team:mavericks", /獨行俠|小牛|mavericks|\bmavs\b/i], ["team:bucks", /公鹿|雄鹿|bucks/i],
+          ["team:knicks", /尼克|尼克斯|knicks/i], ["team:clippers", /快艇|快船|clippers/i],
+          ["team:heat", /熱火|heat/i], ["team:suns", /太陽|suns/i],
+          ["team:76ers", /76人|sixers|76ers/i], ["team:rockets", /火箭|rockets/i],
+          ["team:timberwolves", /灰狼|森林狼|timberwolves|\bwolves\b/i], ["team:pacers", /溜馬|步行者|pacers/i],
+          ["team:cavaliers", /騎士|cavaliers|\bcavs\b/i], ["team:nets", /籃網|nets/i],
+          ["team:kings", /國王|kings/i], ["team:pelicans", /鵜鶘|pelicans/i],
+          ["team:hawks", /老鷹|hawks/i], ["team:bulls", /公牛|bulls/i],
+          ["team:grizzlies", /灰熊|grizzlies/i], ["team:magic", /魔術|magic/i],
+          ["team:raptors", /暴龍|猛龍|raptors/i], ["team:blazers", /拓荒者|開拓者|blazers/i],
+          ["team:jazz", /爵士|jazz/i], ["team:hornets", /黃蜂|hornets/i],
+          ["team:wizards", /巫師|奇才|wizards/i], ["team:pistons", /活塞|pistons/i],
+          ["player:lebron", /詹姆斯|詹皇|lebron/i], ["player:curry", /柯瑞|庫裡|庫里|curry/i],
+          ["player:doncic", /唐西奇|東契奇|doncic|\bluka\b/i], ["player:jokic", /約基奇|約柯奇|jokic/i],
+          ["player:giannis", /字母哥|安戴托昆波|giannis|antetokounmpo/i],
+          ["player:wembanyama", /溫班亞[馬瑪]|文班亞[馬瑪]|wembanyama|\bwemby\b/i],
+          ["player:durant", /杜蘭特|durant/i], ["player:draymond", /嘴綠|追夢|德雷蒙德|draymond|格林|\bgreen\b/i],
+          ["player:porzingis", /波爾?[辛金][基吉傑]斯|porzingis/i], ["player:flagg", /弗拉格|佛拉格|flagg/i],
+          ["player:tatum", /塔圖姆|泰托姆|tatum/i], ["player:sga", /亞歷山大|gilgeous|\bsga\b/i],
+          ["player:edwards", /愛德華茲|艾德華茲|edwards/i], ["player:booker", /布克|booker/i],
+          ["player:davis", /戴維斯|濃眉|anthony\s+davis|\bdavis\b/i], ["player:irving", /厄文|歐文|irving/i],
+          ["player:harden", /哈登|harden/i], ["player:kawhi", /雷納德|可愛|kawhi|leonard/i],
+          ["player:embiid", /恩比德|embiid/i], ["player:maxey", /馬克西|maxey/i],
+          ["player:morant", /莫蘭特|morant/i], ["player:brunson", /布朗森|brunson/i],
+          ["player:thompson", /湯普森|\bklay\b|thompson/i], ["player:butler", /巴特勒|butler/i],
+          ["player:lillard", /里拉德|lillard/i], ["player:westbrook", /威少|衛斯特布魯克|westbrook/i],
+          ["player:mitchell", /米契爾|mitchell/i], ["player:zion", /威廉森|胖虎|\bzion\b/i],
+          ["player:kerr", /柯爾|steve\s+kerr/i], ["player:murphy", /墨菲|murphy/i],
+          ["player:brooks", /布魯克斯|太陽惡棍|\bbrooks\b/i]
+        ],
+        mlb: [
+          ["team:dodgers", /道奇|dodgers/i], ["team:yankees", /洋基|yankees/i],
+          ["team:mets", /大都會|mets/i], ["team:redsox", /紅襪|red\s+sox/i],
+          ["team:astros", /太空人|astros/i], ["team:phillies", /費城人|phillies/i],
+          ["team:braves", /勇士|braves/i], ["team:cubs", /小熊|cubs/i],
+          ["team:padres", /教士|padres/i], ["team:orioles", /金鶯|orioles/i],
+          ["team:rangers", /遊騎兵|rangers/i], ["team:bluejays", /藍鳥|blue\s+jays/i],
+          ["team:mariners", /水手|mariners/i], ["team:guardians", /守護者|guardians/i],
+          ["team:twins", /雙城|twins/i], ["team:tigers", /老虎|tigers/i],
+          ["team:royals", /皇家|royals/i], ["team:brewers", /釀酒人|brewers/i],
+          ["team:cardinals", /紅雀|cardinals/i], ["team:giants", /巨人|giants/i],
+          ["team:dbacks", /響尾蛇|diamondbacks/i], ["team:pirates", /海盜|pirates/i],
+          ["team:reds", /紅人|reds/i], ["team:angels", /天使|angels/i],
+          ["team:athletics", /運動家|athletics/i], ["team:rays", /光芒|rays/i],
+          ["team:marlins", /馬林魚|marlins/i], ["team:rockies", /落磯|rockies/i],
+          ["team:nationals", /國民|nationals/i], ["team:whitesox", /白襪|white\s+sox/i],
+          ["player:ohtani", /大谷翔平|大谷|ohtani|shohei/i], ["player:judge", /賈吉|法官|aaron\s+judge|\bjudge\b/i],
+          ["player:soto", /索托|soto/i], ["player:yamamoto", /山本由伸|山本|yamamoto/i],
+          ["player:sasaki", /佐佐木朗希|佐佐木|sasaki/i], ["player:betts", /貝茲|betts/i],
+          ["player:freeman", /弗里曼|freeman/i], ["player:tatis", /塔提斯|tatis/i],
+          ["player:harper", /哈波|harper/i], ["player:trout", /楚奧特|trout/i],
+          ["player:skenes", /史基恩斯|skenes/i], ["player:darvish", /達比修|darvish/i],
+          ["player:imanaga", /今永昇太|今永|imanaga/i], ["player:murakami", /村上宗隆|murakami/i],
+          ["player:suzuki", /鈴木誠也|suzuki/i], ["player:manfred", /曼佛瑞|manfred/i],
+          ["player:li_haoyu", /李灝宇/i], ["player:deng_kaiwei", /鄧愷威/i]
+        ],
+        f1: [
+          ["team:ferrari", /法拉利|ferrari/i], ["team:redbull", /紅牛|red\s+bull/i],
+          ["team:mclaren", /麥拉倫|邁凱倫|mclaren/i], ["team:mercedes", /賓士|梅賽德斯|mercedes/i],
+          ["team:astonmartin", /奧斯頓馬丁|阿斯頓馬丁|aston\s+martin/i], ["team:williams", /威廉斯|williams/i],
+          ["team:alpine", /阿爾派|alpine/i], ["team:haas", /哈斯|haas/i],
+          ["team:audi", /奧迪|audi/i], ["team:cadillac", /凱迪拉克|cadillac/i],
+          ["team:sauber", /薩伯|sauber/i], ["player:verstappen", /維斯塔潘|verstappen/i],
+          ["player:hamilton", /漢米爾頓|漢密爾頓|hamilton/i], ["player:leclerc", /勒克萊爾|leclerc/i],
+          ["player:norris", /諾里斯|norris/i], ["player:piastri", /皮亞斯特里|piastri/i],
+          ["player:russell", /羅素|拉塞爾|russell/i], ["player:antonelli", /安東內利|antonelli/i],
+          ["player:alonso", /阿隆索|alonso/i], ["player:sainz", /塞恩斯|sainz/i],
+          ["player:perez", /培瑞茲|佩雷茲|perez/i], ["player:horner", /霍納|horner/i],
+          ["player:vasseur", /瓦瑟爾|vasseur/i], ["player:wolff", /沃爾夫|wolff/i],
+          ["player:newey", /紐維|newey/i], ["player:schumacher", /舒馬克|schumacher/i],
+          ["player:tsunoda", /角田|tsunoda/i], ["player:lawson", /勞森|lawson/i],
+          ["player:colapinto", /科拉平托|colapinto/i], ["player:hadjar", /哈賈爾|hadjar/i],
+          ["player:bearman", /貝爾曼|bearman/i], ["player:lambiase", /蘭比亞斯|lambiase/i]
+        ]
+      };
+
+      const CANONICAL_TOPIC_RULES = [
+        ["topic:retire_jersey", /退休.*(?:球衣|背號)|(?:球衣|背號).*退休|retire.*(?:jersey|number)/i],
+        ["topic:buyout", /買斷|放棄.*(?:薪|億|萬鎂)|buyout/i],
+        ["topic:trade", /交易|被交易|traded|\btrade\b/i],
+        ["topic:injury", /受傷|傷勢|拉傷|傷兵|缺陣|復出|injury|injured|out\s+with/i],
+        ["topic:contract", /簽約|續約|合約|自由球員|球員選項|延遲支付|contract|extension|free\s+agent|player\s+option/i],
+        ["topic:record", /紀錄|歷史|新高|百場|比肩|最速|record|historic|career-high/i],
+        ["topic:champion", /冠軍|奪冠|總冠軍|衛冕|封王|champion|\btitle\b/i],
+        ["topic:award", /票選|最佳車手|年度最佳|MVP|六連霸|榮譽|勳章|\bMBE\b|award|honour|voted\s+best/i],
+        ["topic:boss", /領隊|總教練|主帥|教頭|教練|\bboss\b|principal|\bcoach\b/i],
+        ["topic:lockout", /封館|勞資|停擺|lockout/i],
+        ["topic:new_car", /定名|新車|發表|試跑|SF-\d+|RB\d+|季前測試|launch|shakedown/i],
+        ["topic:tw_jp_series", /台日交流賽|大聯盟.*來台|有意.*來台/i],
+        ["topic:year_review", /體壇2026|棒壇2026|十大事件|年度.*回顧|2026.*盤點|moments\s+of\s+2026|2026\s+in\s+sport|2026\s+awards/i],
+        ["topic:acquisition", /收購|購買協議|出售球隊|purchase\s+agreement/i],
+        ["topic:foul", /犯規|惡意犯規|驅逐出場|flagrant|\bfoul\b|eject/i],
+        ["topic:streak", /全勝|連勝|完美結束|完美紀錄|perfect\s+\w+|winning\s+streak/i],
+        ["topic:cadillac_zero", /首季0分|墊底/i]
+      ];
+
+      const STRONG_EVENT_TOPICS = new Set([
+        "topic:retire_jersey", "topic:buyout", "topic:acquisition", "topic:foul", "topic:streak",
+        "topic:lockout", "topic:tw_jp_series", "topic:cadillac_zero", "topic:year_review", "topic:award"
+      ]);
+
+      function extractCanonicalMeta(sport, text, existingEntities = [], existingTopics = []) {
+        const entSet = new Set(Array.isArray(existingEntities) ? existingEntities.map(e => String(e).toLowerCase()) : []);
+        const topSet = new Set(Array.isArray(existingTopics) ? existingTopics.map(t => String(t).toLowerCase()) : []);
+        const src = String(text || "");
+        for (const [id, re] of (CANONICAL_ENTITY_RULES[sport] || [])) {
+          if (re.test(src)) entSet.add(id);
+        }
+        for (const [id, re] of CANONICAL_TOPIC_RULES) {
+          if (re.test(src)) topSet.add(id);
+        }
+        return {
+          entities: Array.from(entSet),
+          topics: Array.from(topSet)
+        };
+      }
+
+      function polishSportsZhTw(text) {
+        let out = String(text || "").trim();
+        for (const [re, rep] of SPORTS_ZH_GLOSSARY) {
+          out = out.replace(re, rep);
+        }
+        return out.replace(/\s{2,}/g, " ").trim();
+      }
+
       function normalizeNewsDate(dateStr) {
         if (!dateStr) return "";
         const s = String(dateStr).trim();
@@ -2793,164 +3044,680 @@
         return s;
       }
 
-      function stripHtmlTags(html) {
-        if (!html) return "";
+      function hasChineseChars(text) {
+        return /[\u4e00-\u9fff]/.test(String(text || ""));
+      }
+
+      function buildZhTranslatedPageUrl(url) {
+        if (!url || url === "#") return "#";
+        return `https://translate.google.com/translate?sl=en&tl=zh-TW&hl=zh-TW&u=${encodeURIComponent(url)}`;
+      }
+
+      async function translateViaMyMemory(text) {
+        if (!text) return "";
         try {
-          const doc = new DOMParser().parseFromString(String(html), "text/html");
-          return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+          const snippet = String(text).slice(0, 450);
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(snippet)}&langpair=en|zh-TW`;
+          const data = await fetchWithTimeout(url, 6000);
+          const out = data?.responseData?.translatedText || "";
+          if (out && hasChineseChars(out) && !/MYMEMORY WARNING/i.test(out)) {
+            return polishSportsZhTw(out);
+          }
+          return "";
         } catch {
-          return String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+          return "";
         }
-      }
-
-      function parseZhNewsTitle(rawTitle, fallbackSource = "") {
-        const clean = String(rawTitle || "").trim();
-        const idx = clean.lastIndexOf(" - ");
-        if (idx > 0 && idx < clean.length - 3) {
-          return {
-            title: clean.slice(0, idx).trim(),
-            source: clean.slice(idx + 3).trim() || fallbackSource
-          };
-        }
-        return { title: clean || "最新報導", source: fallbackSource };
-      }
-
-      function parseRssXmlToArticles(xmlText) {
-        const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-        if (doc.querySelector("parsererror")) throw new Error("RSS XML 解析失敗");
-        const items = Array.from(doc.querySelectorAll("item"));
-        return items.map(item => {
-          const rawTitle = item.querySelector("title")?.textContent || "";
-          const sourceTag = item.querySelector("source")?.textContent || "";
-          const { title, source } = parseZhNewsTitle(rawTitle, sourceTag);
-          const link = item.querySelector("link")?.textContent?.trim() || "#";
-          const pubDate = normalizeNewsDate(item.querySelector("pubDate")?.textContent || "");
-          const desc = stripHtmlTags(item.querySelector("description")?.textContent || "");
-          return { title, source: source || "中文媒體", link, pubDate, desc, img: "" };
-        }).filter(x => x.title && x.link !== "#");
       }
 
       async function translateToZhTw(text) {
         if (!text) return "";
+        if (hasChineseChars(text)) return polishSportsZhTw(text);
         try {
           const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=${encodeURIComponent(text)}`;
           const data = await fetchWithTimeout(url, 6000);
           if (Array.isArray(data?.[0])) {
-            return data[0].map(seg => seg?.[0] || "").join("").trim() || text;
+            const joined = polishSportsZhTw(data[0].map(seg => seg?.[0] || "").join("").trim());
+            if (joined && hasChineseChars(joined)) return joined;
           }
-          return text;
         } catch {
-          return text;
+          // 改用備援翻譯
         }
+        const mm = await translateViaMyMemory(text);
+        return mm || text;
       }
 
-      async function fetchNews(sport) {
-        renderSkeleton(6);
-        const queryMap = {
-          nba: "NBA 籃球 when:7d",
-          mlb: "MLB 大聯盟 OR 美國職棒 when:7d",
-          f1: "F1 賽車 OR 一級方程式 when:14d"
+      async function translateBatchToZhTw(texts) {
+        if (!texts.length) return [];
+        const results = new Array(texts.length).fill("");
+        const CHUNK_SIZE = 8;
+
+        for (let start = 0; start < texts.length; start += CHUNK_SIZE) {
+          const slice = texts.slice(start, start + CHUNK_SIZE).map(t => String(t || "").replace(/\r?\n+/g, " ").trim());
+          if (slice.every(s => !s)) continue;
+          const payload = slice.map((s, idx) => `[[${idx}]] ${s || "-"}`).join("\n");
+          let batchOk = false;
+
+          try {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=${encodeURIComponent(payload)}`;
+            const data = await fetchWithTimeout(url, 7000);
+            if (Array.isArray(data?.[0])) {
+              const joined = data[0].map(seg => seg?.[0] || "").join("");
+              const lines = joined.split(/\r?\n/);
+              const mapped = new Map();
+              for (const line of lines) {
+                const m = line.match(/^\s*(?:\[\[|【【|\[|【)\s*(\d+)\s*(?:\]\]|】】|\]|】)\s*(.*)$/);
+                if (m) {
+                  const tr = polishSportsZhTw(m[2]);
+                  if (tr && hasChineseChars(tr)) mapped.set(Number(m[1]), tr);
+                }
+              }
+              if (mapped.size >= Math.ceil(slice.length * 0.6)) {
+                await Promise.all(slice.map(async (orig, idx) => {
+                  if (!orig) { results[start + idx] = ""; return; }
+                  results[start + idx] = mapped.get(idx) || await translateToZhTw(orig);
+                }));
+                batchOk = true;
+              }
+            }
+          } catch {
+            batchOk = false;
+          }
+
+          if (!batchOk) {
+            const fallback = await Promise.all(slice.map(s => s ? translateToZhTw(s) : Promise.resolve("")));
+            fallback.forEach((tr, idx) => { results[start + idx] = tr; });
+          }
+        }
+        return results;
+      }
+
+      function normalizeZhVariants(text) {
+        return String(text || "")
+          .replace(/計劃/g, "計畫")
+          .replace(/臺/g, "台")
+          .replace(/裏/g, "裡")
+          .replace(/佔/g, "占")
+          .replace(/啓/g, "啟")
+          .replace(/羣/g, "群")
+          .replace(/爲/g, "為")
+          .replace(/佛拉格/g, "弗拉格")
+          .replace(/東契奇/g, "唐西奇")
+          .replace(/溫班亞瑪|文班亞馬|文班亞瑪/g, "溫班亞馬")
+          .replace(/庫裡|庫里/g, "柯瑞")
+          .replace(/背號/g, "球衣")
+          .replace(/薪水/g, "薪資");
+      }
+
+      function normalizeTitleForExactKey(title) {
+        return normalizeZhVariants(title)
+          .replace(/^(NBA|MLB|F1|網球|棒球|籃球|賽車|快訊|影)\s*[／/｜|：:》>]\s*/i, "")
+          .replace(/【[^】]{1,12}】|\[[^\]]{1,12}\]|（[^）]{1,8}）|\([^)]{1,8}\)/g, "")
+          .replace(/[^\u4e00-\u9fffA-Za-z0-9]/g, "")
+          .toLowerCase();
+      }
+
+      function buildNewsFingerprints(article) {
+        const cleanZh = normalizeZhVariants(article.title || "")
+          .replace(/^(NBA|MLB|F1|快訊|影)\s*[／/｜|：:》>]\s*/i, "")
+          .replace(/【[^】]{1,12}】/g, "");
+        const zhChars = cleanZh.replace(/[^\u4e00-\u9fff]/g, "");
+        const bigrams = new Set();
+        for (let i = 0; i < zhChars.length - 1; i++) {
+          const bg = zhChars.slice(i, i + 2);
+          if (!NEWS_STOP_WORDS.has(bg)) bigrams.add(bg);
+        }
+
+        const enSource = `${article.origTitle || ""} ${article.title || ""}`.toLowerCase();
+        const words = new Set();
+        for (const w of enSource.match(/[a-z]{3,}|\d{2,4}/g) || []) {
+          if (!NEWS_STOP_WORDS.has(w)) words.add(w);
+        }
+
+        const entities = new Set(
+          (article.entities || []).map(e => String(e || "").toLowerCase().trim()).filter(Boolean)
+        );
+        const topics = new Set(
+          (article.topics || []).map(t => String(t || "").toLowerCase().trim()).filter(Boolean)
+        );
+
+        return {
+          exactKey: normalizeTitleForExactKey(article.title),
+          origKey: normalizeTitleForExactKey(article.origTitle || ""),
+          bigrams,
+          words,
+          entities,
+          topics
         };
-        const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(queryMap[sport])}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
+      }
 
-        let articles = [];
-        let lastErr = null;
+      function setSimilarity(setA, setB) {
+        if (!setA.size || !setB.size) return { jaccard: 0, overlap: 0, inter: 0 };
+        let inter = 0;
+        const smaller = setA.size <= setB.size ? setA : setB;
+        const larger = setA.size <= setB.size ? setB : setA;
+        for (const x of smaller) {
+          if (larger.has(x)) inter++;
+        }
+        const union = setA.size + setB.size - inter;
+        return {
+          jaccard: union ? inter / union : 0,
+          overlap: inter / smaller.size,
+          inter
+        };
+      }
 
-        // 第 1 層：rss2json 轉換 Google 新聞台灣繁中 RSS
-        try {
-          const data = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, 8000);
-          if (data?.status === "ok" && Array.isArray(data.items) && data.items.length) {
-            articles = data.items.map(it => {
-              const { title, source } = parseZhNewsTitle(it.title, it.author || "");
-              return {
-                title,
-                source: source || "中文媒體",
-                link: it.link || "#",
-                pubDate: normalizeNewsDate(it.pubDate),
-                desc: stripHtmlTags(it.description || ""),
-                img: it.thumbnail || ""
-              };
-            }).filter(x => x.title && x.link !== "#");
-          }
-        } catch (err) {
-          lastErr = err;
+      function isDuplicateNews(candFp, keptFp, candArticle, keptArticle) {
+        if (candArticle.link && keptArticle.link && candArticle.link !== "#" && candArticle.link === keptArticle.link) {
+          return true;
+        }
+        if (candFp.exactKey && keptFp.exactKey && candFp.exactKey === keptFp.exactKey) {
+          return true;
+        }
+        if (candFp.origKey && keptFp.origKey && candFp.origKey === keptFp.origKey) {
+          return true;
         }
 
-        // 第 2 層：allorigins 代理直接解析 Google 新聞 RSS XML
-        if (!articles.length) {
+        // 中文標題 2-gram 相似度去重（擋掉不同台媒／ESPN編譯報同一件事）
+        const bgSim = setSimilarity(candFp.bigrams, keptFp.bigrams);
+        if (bgSim.inter >= 4 && (bgSim.jaccard >= 0.26 || bgSim.overlap >= 0.40)) {
+          return true;
+        }
+        if (bgSim.inter >= 3 && (bgSim.jaccard >= 0.34 || bgSim.overlap >= 0.52)) {
+          return true;
+        }
+
+        // 英文與數字關鍵字相似度去重
+        const wSim = setSimilarity(candFp.words, keptFp.words);
+        if (wSim.inter >= 3 && (wSim.jaccard >= 0.38 || wSim.overlap >= 0.58)) {
+          return true;
+        }
+
+        // 跨語系正規化實體＋事件主題去重（精準比對 ESPN 與台灣媒體同一則事件）
+        const entSim = setSimilarity(candFp.entities, keptFp.entities);
+        const topSim = setSimilarity(candFp.topics, keptFp.topics);
+        const dtHours = Math.abs((Date.parse(candArticle.pubDate) || 0) - (Date.parse(keptArticle.pubDate) || 0)) / 3600000;
+
+        if (entSim.inter >= 2 && dtHours <= 72) {
+          if (topSim.inter >= 1 || bgSim.inter >= 2 || wSim.inter >= 2 || dtHours <= 48) {
+            return true;
+          }
+        }
+
+        if (topSim.inter >= 1 && dtHours <= 96) {
+          let hasStrongTopic = false;
+          let hasGlobalEventTopic = false;
+          for (const t of candFp.topics) {
+            if (keptFp.topics.has(t) && STRONG_EVENT_TOPICS.has(t)) {
+              hasStrongTopic = true;
+              if (t === "topic:tw_jp_series" || t === "topic:year_review" || t === "topic:lockout" || t === "topic:cadillac_zero") {
+                hasGlobalEventTopic = true;
+              }
+            }
+          }
+          if (hasStrongTopic && (entSim.inter >= 1 || hasGlobalEventTopic)) {
+            return true;
+          }
+        }
+
+        if (entSim.inter >= 1 && topSim.inter >= 1 && dtHours <= 48 && (bgSim.inter >= 1 || wSim.inter >= 1)) {
+          return true;
+        }
+
+        return false;
+      }
+
+      function sortNewsPool(list) {
+        return [...list].sort((a, b) => {
+          if (Math.abs((b.hotScore || 0) - (a.hotScore || 0)) >= 1) {
+            return (b.hotScore || 0) - (a.hotScore || 0);
+          }
+          return (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0);
+        });
+      }
+
+      // 雙軌 50/50 平衡比例合併（目標 ESPN 10 則 + 台灣媒體 10 則，任一來源不足時自動互補至 20 則，全程跨語系去重）
+      function mergeBalancedNews(espnList, zhList, maxCount = MAX_NEWS_ITEMS) {
+        const espnPool = sortNewsPool(espnList);
+        const zhPool = sortNewsPool(zhList);
+
+        const kept = [];
+        const keptFps = [];
+        const pairCounts = new Map();
+        const playerCounts = new Map();
+
+        let espnIdx = 0;
+        let zhIdx = 0;
+        let espnKept = 0;
+        let zhKept = 0;
+
+        const tryTakeNextFrom = (pool, getIdx, setIdx) => {
+          while (getIdx() < pool.length) {
+            const art = pool[getIdx()];
+            setIdx(getIdx() + 1);
+            const fp = buildNewsFingerprints(art);
+            if (!fp.exactKey) continue;
+
+            let dup = false;
+            for (let i = 0; i < kept.length; i++) {
+              if (isDuplicateNews(fp, keptFps[i], art, kept[i])) {
+                dup = true;
+                break;
+              }
+            }
+            if (dup) continue;
+
+            // 同一實體組合（如 勇士+格林、湖人+鵜鶘）全頁最多 1 則，防止雙邊重複或洗版
+            const sortedEnts = Array.from(fp.entities).sort();
+            const pairKey = sortedEnts.length >= 2 ? `${sortedEnts[0]}|${sortedEnts[1]}` : "";
+            if (pairKey && (pairCounts.get(pairKey) || 0) >= 1) continue;
+
+            // 單一焦點球星／車手全頁最多 2 則，保持多元視角
+            const players = sortedEnts.filter(e => e.startsWith("player:"));
+            if (players.some(p => (playerCounts.get(p) || 0) >= 2)) continue;
+
+            if (pairKey) pairCounts.set(pairKey, (pairCounts.get(pairKey) || 0) + 1);
+            players.forEach(p => playerCounts.set(p, (playerCounts.get(p) || 0) + 1));
+
+            kept.push(art);
+            keptFps.push(fp);
+            return true;
+          }
+          return false;
+        };
+
+        // 階段 1：交替交錯抽取至各自目標配額（10 ESPN + 10 台灣媒體）
+        const zhFirst = (zhPool[0]?.hotScore || 0) > (espnPool[0]?.hotScore || 0);
+        let turn = zhFirst ? "zh" : "espn";
+
+        while (kept.length < maxCount && (espnKept < TARGET_ESPN_NEWS || zhKept < TARGET_ZH_NEWS)) {
+          let progressed = false;
+          if (turn === "espn") {
+            if (espnKept < TARGET_ESPN_NEWS && tryTakeNextFrom(espnPool, () => espnIdx, v => { espnIdx = v; })) {
+              espnKept++;
+              progressed = true;
+            } else if (zhKept < TARGET_ZH_NEWS && tryTakeNextFrom(zhPool, () => zhIdx, v => { zhIdx = v; })) {
+              zhKept++;
+              progressed = true;
+            }
+            turn = "zh";
+          } else {
+            if (zhKept < TARGET_ZH_NEWS && tryTakeNextFrom(zhPool, () => zhIdx, v => { zhIdx = v; })) {
+              zhKept++;
+              progressed = true;
+            } else if (espnKept < TARGET_ESPN_NEWS && tryTakeNextFrom(espnPool, () => espnIdx, v => { espnIdx = v; })) {
+              espnKept++;
+              progressed = true;
+            }
+            turn = "espn";
+          }
+          if (!progressed) break;
+        }
+
+        // 階段 2：休賽季或單一來源不足 10 則時，由另一來源自動補足至 20 則
+        while (kept.length < maxCount) {
+          const tookZh = tryTakeNextFrom(zhPool, () => zhIdx, v => { zhIdx = v; });
+          if (tookZh) zhKept++;
+          if (kept.length >= maxCount) break;
+          const tookEspn = tryTakeNextFrom(espnPool, () => espnIdx, v => { espnIdx = v; });
+          if (tookEspn) espnKept++;
+          if (!tookZh && !tookEspn) break;
+        }
+
+        return kept;
+      }
+
+      function computeRecencyScore(pubDate) {
+        const ts = Date.parse(pubDate);
+        if (!ts) return 5;
+        const ageHours = Math.max(0, (Date.now() - ts) / 3600000);
+        if (ageHours <= 6) return 34;
+        if (ageHours <= 24) return 28;
+        if (ageHours <= 48) return 21;
+        if (ageHours <= 96) return 14;
+        if (ageHours <= 168) return 8;
+        return 3;
+      }
+
+      function isRelevantEspnArticle(sport, article) {
+        const type = String(article?.type || "");
+        const headline = String(article?.headline || "").trim();
+        const desc = String(article?.description || "").trim();
+        if (!headline || type === "Media") return false;
+        if (ESPN_NOISE_RE.test(headline)) return false;
+
+        const cats = Array.isArray(article?.categories) ? article.categories : [];
+        const leagues = cats
+          .filter(c => c?.type === "league")
+          .map(c => String(c?.description || "").toLowerCase());
+
+        if (leagues.some(l => l.includes("betting") || l.includes("fantasy"))) return false;
+
+        const leagueCheck = {
+          nba: l => l === "nba",
+          mlb: l => l === "mlb",
+          f1: l => l.includes("formula one") || l === "f1" || l.includes("motor sports")
+        };
+        const kwCheck = {
+          nba: /\b(nba|lakers|warriors|celtics|nuggets|bucks|knicks|thunder|mavericks|suns|heat|cavaliers|nets|sixers|76ers|rockets|spurs|timberwolves|clippers|pacers|magic|hawks|bulls|grizzlies|kings|pelicans|jazz|blazers|raptors|hornets|wizards|pistons|lebron|curry|jokic|doncic|giannis|wembanyama|durant)\b/i,
+          mlb: /\b(mlb|baseball|yankees|dodgers|mets|red sox|astros|phillies|braves|cubs|padres|orioles|rangers|blue jays|mariners|guardians|twins|tigers|royals|brewers|cardinals|giants|diamondbacks|pirates|reds|angels|athletics|rays|marlins|rockies|nationals|white sox|ohtani|judge|soto|skenes|manfred|world series|lockout|spring training)\b/i,
+          f1: /\b(f1|formula 1|formula one|grand prix|ferrari|red bull|mclaren|mercedes|aston martin|williams|alpine|haas|audi|cadillac|verstappen|hamilton|leclerc|norris|piastri|russell|antonelli|alonso|sainz|horner|vasseur|colapinto|brundle)\b/i
+        };
+
+        const hasTargetLeague = leagues.some(leagueCheck[sport]);
+        const hasKeyword = kwCheck[sport].test(`${headline} ${desc}`);
+
+        // 剔除 ESPN 跨 4 個以上聯盟的綜合回顧大雜燴（除非標題直接點名該運動）
+        if (leagues.length > 3 && !kwCheck[sport].test(headline)) return false;
+        if (!hasTargetLeague && !hasKeyword) return false;
+        return true;
+      }
+
+      async function fetchEspnHotNews(sport) {
+        const pathMap = {
+          nba: "basketball/nba",
+          mlb: "baseball/mlb",
+          f1: "racing/f1"
+        };
+        const urls = [
+          `https://site.api.espn.com/apis/site/v2/sports/${pathMap[sport]}/news?limit=50`,
+          `https://site.web.api.espn.com/apis/site/v2/sports/${pathMap[sport]}/news?limit=50`
+        ];
+
+        let rawList = [];
+        for (const u of urls) {
           try {
-            const xml = await fetchTextWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, 8000);
-            articles = parseRssXmlToArticles(xml);
-          } catch (err) {
-            lastErr = err;
+            const data = await fetchWithTimeout(u, 7500);
+            if (Array.isArray(data?.articles) && data.articles.length) {
+              rawList = data.articles;
+              break;
+            }
+          } catch {
+            // 嘗試下一個 ESPN 端點
           }
         }
+        if (!rawList.length) return [];
 
-        // 第 3 層：codetabs 代理直接解析 Google 新聞 RSS XML
-        if (!articles.length) {
-          try {
-            const xml = await fetchTextWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rssUrl)}`, 8000);
-            articles = parseRssXmlToArticles(xml);
-          } catch (err) {
-            lastErr = err;
-          }
-        }
+        // 先過濾並計算熱門度，取前 20 篇進翻譯（配合 50/50 平衡比例，節省翻譯請求並提速）
+        const filtered = rawList
+          .filter(a => isRelevantEspnArticle(sport, a))
+          .map(a => {
+            const type = String(a?.type || "Story");
+            const headline = String(a?.headline || "").trim();
+            const desc = String(a?.description || "").trim();
+            const pubDate = a?.published || "";
+            const img = a?.images?.[0]?.url || "";
+            const catNames = (a?.categories || [])
+              .filter(c => c?.type === "team" || c?.type === "athlete")
+              .map(c => c?.description)
+              .filter(Boolean);
 
-        // 第 4 層（最終備援）：ESPN 新聞即時翻譯為繁體中文
-        if (!articles.length) {
-          const espnMap = {
-            nba: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news",
-            mlb: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/news",
-            f1: "https://site.api.espn.com/apis/site/v2/sports/racing/f1/news"
+            const typeScore = type === "HeadlineNews" ? 36 : (type === "Story" ? 26 : 16);
+            const hotBonus = HOT_TOPIC_RE.test(headline) ? 10 : 0;
+            const imgBonus = img ? 5 : 0;
+            const hotScore = typeScore + computeRecencyScore(pubDate) + hotBonus + imgBonus;
+
+            const badge = type === "HeadlineNews" ? "🔥 頭條" : (type === "Story" ? "✨ 專題" : "🏆 戰報");
+            const sourceLabel = type === "HeadlineNews" ? "ESPN 頭條編譯" : (type === "Story" ? "ESPN 深度編譯" : "ESPN 戰報編譯");
+
+            return {
+              origTitle: headline,
+              origDesc: desc,
+              source: sourceLabel,
+              sourceGroup: "espn",
+              badge,
+              isHot: type === "HeadlineNews" || hotBonus > 0,
+              link: a?.links?.web?.href || "#",
+              pubDate,
+              img,
+              catNames,
+              hotScore
+            };
+          })
+          .filter(x => x.link !== "#")
+          .sort((a, b) => b.hotScore - a.hotScore)
+          .slice(0, 20);
+
+        if (!filtered.length) return [];
+
+        const [zhTitles, zhDescs] = await Promise.all([
+          translateBatchToZhTw(filtered.map(x => x.origTitle)),
+          translateBatchToZhTw(filtered.map(x => x.origDesc))
+        ]);
+
+        return filtered.map((item, idx) => {
+          const zhTitle = zhTitles[idx] || "";
+          const zhDesc = zhDescs[idx] || "";
+          const title = zhTitle || item.origTitle;
+          const desc = hasChineseChars(zhDesc) ? zhDesc : "";
+          const meta = extractCanonicalMeta(
+            sport,
+            `${item.origTitle} ${title} ${item.origDesc} ${item.catNames.join(" ")}`
+          );
+          return {
+            ...item,
+            title,
+            desc,
+            entities: meta.entities,
+            topics: meta.topics,
+            readUrl: buildZhTranslatedPageUrl(item.link),
+            origUrl: item.link
           };
+        }).filter(item => hasChineseChars(item.title));
+      }
+
+      // 僅限本機 file:// 尚未推送 GitHub 前的離線預覽備援（GitHub Pages 線上版不會觸發）
+      function loadLocalPreviewZhFeed() {
+        return new Promise(resolve => {
+          if (window.__LOCAL_ZH_NEWS__?.sports) {
+            resolve(window.__LOCAL_ZH_NEWS__);
+            return;
+          }
+          if (location.protocol !== "file:") {
+            resolve(null);
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = "./sports-zh-news.js";
+          s.async = true;
+          s.onload = () => resolve(window.__LOCAL_ZH_NEWS__?.sports ? window.__LOCAL_ZH_NEWS__ : null);
+          s.onerror = () => resolve(null);
+          document.head.appendChild(s);
+        });
+      }
+
+      async function fetchZhNewsFeedBundle(forceRefresh = false) {
+        if (!forceRefresh && zhFeedMemCache && (Date.now() - zhFeedMemCache.ts < NEWS_CACHE_TTL_MS)) {
+          return zhFeedMemCache.data;
+        }
+
+        const cacheKey = "sports_zh_feed_bundle_v2";
+        if (!forceRefresh) {
           try {
-            const data = await fetchWithTimeout(espnMap[sport], 8000);
-            const rawList = (data?.articles || []).slice(0, 10);
-            articles = await Promise.all(rawList.map(async a => {
-              const zhTitle = await translateToZhTw(a.headline || "最新報導");
-              const zhDesc = a.description ? await translateToZhTw(a.description) : "";
-              return {
-                title: zhTitle,
-                source: "ESPN 編譯",
-                link: a?.links?.web?.href || "#",
-                pubDate: a?.published || "",
-                desc: zhDesc,
-                img: a?.images?.[0]?.url || ""
-              };
-            }));
-          } catch (err) {
-            lastErr = err;
+            const saved = JSON.parse(safeStorage.get(cacheKey, "null"));
+            if (saved?.data?.sports && (Date.now() - saved.ts < NEWS_CACHE_TTL_MS)) {
+              zhFeedMemCache = saved;
+              return saved.data;
+            }
+          } catch {}
+        }
+
+        const bust = forceRefresh ? `t=${Date.now()}` : `v=${Math.floor(Date.now() / 300000)}`;
+        const candidateUrls = ZH_NEWS_FEED_URLS.map(u => `${u}?${bust}`);
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          candidateUrls.push(`./sports-zh-news.json?${bust}`);
+        }
+
+        for (const u of candidateUrls) {
+          try {
+            const data = await fetchWithTimeout(u, 6500);
+            if (data?.sports && (data.sports.nba?.length || data.sports.mlb?.length || data.sports.f1?.length)) {
+              const entry = { ts: Date.now(), data };
+              zhFeedMemCache = entry;
+              try { safeStorage.set(cacheKey, JSON.stringify(entry)); } catch {}
+              return data;
+            }
+          } catch {
+            // 嘗試下一個穩定靜態源
           }
         }
+
+        // 本機 file:// 預覽時若 GitHub 分支尚未建立，自動載入同資料夾預覽資料
+        const localData = await loadLocalPreviewZhFeed();
+        if (localData?.sports) {
+          zhFeedMemCache = { ts: Date.now(), data: localData };
+          return localData;
+        }
+
+        // 網路完全異常時，最後退回過期但仍有效的 localStorage 快取
+        try {
+          const stale = JSON.parse(safeStorage.get(cacheKey, "null"));
+          if (stale?.data?.sports) return stale.data;
+        } catch {}
+
+        return null;
+      }
+
+      async function fetchGoogleZhHotNews(sport, forceRefresh = false) {
+        const bundle = await fetchZhNewsFeedBundle(forceRefresh);
+        const rawItems = Array.isArray(bundle?.sports?.[sport]) ? bundle.sports[sport] : [];
+        const updatedAt = bundle?.updatedAt || "";
+
+        const items = rawItems
+          .filter(x => x && x.title && x.link && x.link !== "#" && !NEWS_SPAM_RE.test(x.title))
+          .map(x => {
+            const title = polishSportsZhTw(x.title);
+            const source = x.source || "台灣媒體";
+            const pubDate = normalizeNewsDate(x.pubDate);
+            const meta = extractCanonicalMeta(sport, `${title} ${x.desc || ""}`, x.entities, x.topics);
+            const isTrusted = TRUSTED_ZH_SOURCES.some(s => source.toLowerCase().includes(s.toLowerCase()));
+            const hotBonus = HOT_TOPIC_RE.test(title) ? 10 : 0;
+            const trustBonus = isTrusted ? 16 : 6;
+            const computedScore = 18 + trustBonus + computeRecencyScore(pubDate) + hotBonus;
+            return {
+              title,
+              origTitle: "",
+              source,
+              sourceGroup: "zh",
+              badge: x.badge || (isTrusted && hotBonus > 0 ? "🔥 熱門" : ""),
+              isHot: Boolean(x.isHot || (isTrusted && hotBonus > 0)),
+              link: x.link,
+              pubDate,
+              desc: x.desc || "",
+              img: x.img || "",
+              entities: meta.entities,
+              topics: meta.topics,
+              hotScore: Number.isFinite(x.hotScore) ? Math.max(x.hotScore, computedScore) : computedScore
+            };
+          });
+
+        return { items, updatedAt };
+      }
+
+      function renderNewsList(sport) {
+        const area = document.getElementById("contentArea");
+        const cached = state.newsCache[sport];
+        if (!area || !cached) return;
+
+        const allArticles = cached.articles || [];
+        const espnCount = allArticles.filter(a => a.sourceGroup === "espn").length;
+        const zhCount = allArticles.filter(a => a.sourceGroup === "zh").length;
+
+        let activeFilter = state.newsFilter;
+        if (activeFilter === "zh" && zhCount === 0) activeFilter = "all";
+        if (activeFilter === "espn" && espnCount === 0) activeFilter = "all";
+
+        const visible = activeFilter === "all"
+          ? allArticles
+          : allArticles.filter(a => a.sourceGroup === activeFilter);
+
+        const syncNote = cached.zhUpdatedAt ? `・台媒同步 ${formatTaipeiMDHM(cached.zhUpdatedAt)}` : "";
+        const ratioNote = (espnCount && zhCount) ? `ESPN ${espnCount} / 台媒 ${zhCount}` : (espnCount ? `ESPN ${espnCount}` : `台媒 ${zhCount}`);
+
+        const toolbarHtml = `
+          <div class="news-toolbar">
+            <div class="news-summary">
+              <span>🔥 ${sport.toUpperCase()} 熱門精選 ${visible.length} 則</span>
+              <span style="font-weight:500; color:var(--text-muted);">（${ratioNote}・跨語系智慧去重${cached.removedDupCount ? `・濾除 ${cached.removedDupCount} 則重複/備選` : ""}${syncNote}）</span>
+            </div>
+            <div class="news-filter-group">
+              <button type="button" class="news-filter-btn ${activeFilter === "all" ? "active" : ""}" data-action="filter-news" data-filter="all">全部 (${allArticles.length})</button>
+              ${espnCount ? `<button type="button" class="news-filter-btn ${activeFilter === "espn" ? "active" : ""}" data-action="filter-news" data-filter="espn">ESPN 編譯 (${espnCount})</button>` : ""}
+              ${zhCount ? `<button type="button" class="news-filter-btn ${activeFilter === "zh" ? "active" : ""}" data-action="filter-news" data-filter="zh">台灣媒體 (${zhCount})</button>` : ""}
+            </div>
+          </div>`;
+
+        const cardsHtml = visible.map(a => {
+          const pub = formatTaipeiMDHM(a.pubDate);
+          const cleanDesc = a.desc && !a.desc.startsWith(a.title.slice(0, 14)) ? a.desc : "";
+          const isTranslated = a.sourceGroup === "espn" && a.readUrl;
+          const mainHref = isTranslated ? a.readUrl : a.link;
+          return `
+            <article class="news-card">
+              <a class="news-card-main" href="${escapeHtml(mainHref)}" target="_blank" rel="noopener noreferrer">
+                ${a.img ? `<div class="news-img-wrap"><img class="news-img" src="${escapeHtml(a.img)}" alt="${escapeHtml(a.title)}" loading="lazy" /></div>` : ""}
+                <div class="news-body">
+                  <div class="news-tag-row">
+                    ${a.source ? `<span class="news-source-tag">${escapeHtml(a.source)}</span>` : ""}
+                    ${a.badge ? `<span class="news-hot-badge">${escapeHtml(a.badge)}</span>` : ""}
+                  </div>
+                  <div class="news-title">${escapeHtml(a.title)}</div>
+                  ${cleanDesc ? `<div class="news-desc">${escapeHtml(cleanDesc)}</div>` : ""}
+                </div>
+              </a>
+              <div class="news-body" style="padding-top:0; flex:0;">
+                <div class="news-meta">
+                  <span>${pub} (台灣)</span>
+                  <span class="news-meta-links">
+                    ${isTranslated ? `<a class="news-orig-link" href="${escapeHtml(a.origUrl || a.link)}" target="_blank" rel="noopener noreferrer" title="查看英文原文">原文</a>` : ""}
+                    <a class="news-link" href="${escapeHtml(mainHref)}" target="_blank" rel="noopener noreferrer">${isTranslated ? "🌐 繁中全文 ↗" : "閱讀全文 ↗"}</a>
+                  </span>
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+
+        area.innerHTML = `${toolbarHtml}<div class="cards-grid">${cardsHtml}</div>`;
+      }
+
+      async function fetchNews(sport, forceRefresh = false) {
+        const cached = state.newsCache[sport];
+        if (!forceRefresh && cached && (Date.now() - cached.ts < NEWS_CACHE_TTL_MS)) {
+          renderNewsList(sport);
+          return;
+        }
+
+        renderSkeleton(6);
+        const [espnRes, gnewsRes] = await Promise.allSettled([
+          fetchEspnHotNews(sport),
+          fetchGoogleZhHotNews(sport, forceRefresh)
+        ]);
+
+        const espnArticles = espnRes.status === "fulfilled" ? espnRes.value : [];
+        const zhPayload = gnewsRes.status === "fulfilled" ? gnewsRes.value : { items: [], updatedAt: "" };
+        const zhArticles = Array.isArray(zhPayload?.items) ? zhPayload.items : [];
+        const totalRaw = espnArticles.length + zhArticles.length;
 
         const area = document.getElementById("contentArea");
         if (!area) return;
 
-        if (!articles.length) {
-          renderErrorBox(`取得 ${sport.toUpperCase()} 中文新聞失敗 (${lastErr?.message || "暫無資料"})`);
+        if (!totalRaw) {
+          const reason = espnRes.reason?.message || gnewsRes.reason?.message || "暫無資料";
+          renderErrorBox(`取得 ${sport.toUpperCase()} 熱門新聞失敗 (${reason})`);
           return;
         }
 
-        updateLastUpdated();
-        articles.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
+        const merged = mergeBalancedNews(espnArticles, zhArticles, MAX_NEWS_ITEMS);
+        const removedDupCount = Math.max(0, totalRaw - merged.length);
 
-        area.innerHTML = `<div class="cards-grid">${articles.slice(0, 15).map(a => {
-          const pub = formatTaipeiMDHM(a.pubDate);
-          const cleanDesc = a.desc && !a.desc.startsWith(a.title.slice(0, 14)) ? a.desc : "";
-          return `
-            <a class="news-card" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">
-              ${a.img ? `<div class="news-img-wrap"><img class="news-img" src="${escapeHtml(a.img)}" alt="${escapeHtml(a.title)}" loading="lazy" /></div>` : ""}
-              <div class="news-body">
-                ${a.source ? `<span class="news-source-tag">${escapeHtml(a.source)}</span>` : ""}
-                <div class="news-title">${escapeHtml(a.title)}</div>
-                ${cleanDesc ? `<div class="news-desc">${escapeHtml(cleanDesc)}</div>` : ""}
-                <div class="news-meta">
-                  <span>${pub} (台灣)</span>
-                  <span class="news-link">閱讀全文 ↗</span>
-                </div>
-              </div>
-            </a>`;
-        }).join("")}</div>`;
+        state.newsCache[sport] = {
+          ts: Date.now(),
+          articles: merged,
+          removedDupCount,
+          zhUpdatedAt: zhPayload?.updatedAt || ""
+        };
+
+        updateLastUpdated();
+        renderNewsList(sport);
       }
 
       /* ========================================================================
@@ -3895,10 +4662,10 @@
           else if (sub === "standings") {
             if (state.sport === "nba") fetchNBAStandings(forceRefresh);
             else fetchMLBStandings(forceRefresh);
-          } else fetchNews(state.sport);
+          } else fetchNews(state.sport, forceRefresh);
         } else {
           if (sub === "overview") fetchF1Overview(forceRefresh);
-          else if (sub === "news") fetchNews("f1");
+          else if (sub === "news") fetchNews("f1", forceRefresh);
           else fetchF1Replay();
         }
       }
@@ -3965,8 +4732,15 @@
               state.standingsCache.nba = null;
               state.standingsCache.mlb = null;
               state.f1OverviewCache = null;
+              state.newsCache.nba = null;
+              state.newsCache.mlb = null;
+              state.newsCache.f1 = null;
+              zhFeedMemCache = null;
               loadCurrentView(true);
               setTimeout(() => icon?.classList.remove("spin"), 700);
+            } else if (action === "filter-news") {
+              state.newsFilter = target.dataset.filter || "all";
+              renderNewsList(state.sport);
             } else if (action === "nba-standings-conf") {
               state.nbaStandingsConf = target.dataset.conf;
               if (state.standingsCache.nba) renderNBAStandings(state.standingsCache.nba);
