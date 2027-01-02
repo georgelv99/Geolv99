@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tw-weather-pwa-v1';
+const CACHE_NAME = 'tw-weather-pwa-v2';
 const APP_SHELL = [
     './',
     './index.html',

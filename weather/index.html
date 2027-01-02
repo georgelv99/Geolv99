@@ -3,113 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" id="themeColorMeta" content="#dff1ff">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <title>台灣氣象</title>
     <style>
         /* =====================================================================
-           五組主題色系 CSS 變數定義
+           五組主題色系 CSS 變數定義 (光影・玻璃擬態・漸層高級感)
            ===================================================================== */
         :root, [data-theme="sky"] {
-            --bg-page: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 55%, #e2e8f0 100%);
-            --bg-card: rgba(255, 255, 255, 0.92);
-            --bg-sub: #f0f9ff;
-            --bg-input: #ffffff;
-            --text-main: #0f172a;
-            --text-sec: #475569;
-            --text-muted: #64748b;
-            --border: #bae6fd;
+            --theme-color: #dbeeff;
+            --bg-page: linear-gradient(155deg, #d7ecff 0%, #eef6ff 42%, #e6eefc 74%, #dce6f7 100%);
+            --bg-glow-1: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.30) 0%, rgba(125, 211, 252, 0.10) 38%, transparent 66%);
+            --bg-glow-2: radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.16) 0%, rgba(56, 189, 248, 0.08) 40%, transparent 68%);
+            --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(246, 251, 255, 0.78) 100%);
+            --bg-sub: linear-gradient(160deg, rgba(240, 249, 255, 0.92) 0%, rgba(226, 242, 255, 0.62) 100%);
+            --bg-hero: linear-gradient(145deg, rgba(224, 242, 254, 0.95) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(219, 234, 254, 0.85) 100%);
+            --bg-input: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 248, 255, 0.92) 100%);
+            --text-main: #0c1b33;
+            --text-sec: #3e5573;
+            --text-muted: #647b96;
+            --border: rgba(125, 195, 242, 0.48);
+            --border-strong: rgba(2, 132, 199, 0.42);
+            --border-highlight: rgba(255, 255, 255, 0.88);
             --accent: #0284c7;
-            --accent-soft: #e0f2fe;
-            --shadow: 0 8px 24px rgba(2, 132, 199, 0.10);
-            --chart-temp: #f97316;
-            --chart-temp-fill: rgba(249, 115, 22, 0.14);
-            --chart-min: #0284c7;
-            --chart-rain: #0ea5e9;
-            --chart-grid: rgba(148, 163, 184, 0.28);
+            --accent-2: #2563eb;
+            --accent-soft: rgba(14, 165, 233, 0.13);
+            --accent-glow: rgba(2, 132, 199, 0.30);
+            --shadow: 0 14px 36px -10px rgba(15, 76, 129, 0.16), 0 4px 12px -4px rgba(15, 76, 129, 0.08);
+            --shadow-sub: 0 6px 18px -6px rgba(15, 76, 129, 0.10);
+            --chart-temp: #f59e0b;
+            --chart-temp-2: #f97316;
+            --chart-temp-fill: rgba(249, 115, 22, 0.24);
+            --chart-min: #0ea5e9;
+            --chart-min-2: #2563eb;
+            --chart-rain: #06b6d4;
+            --chart-rain-2: #3b82f6;
+            --chart-grid: rgba(100, 116, 139, 0.18);
             --chart-text: #475569;
+            --chart-dot-stroke: #ffffff;
+            --chart-pill-bg: rgba(15, 23, 42, 0.84);
+            --chart-pill-text: #ffffff;
         }
 
         [data-theme="aurora"] {
-            --bg-page: linear-gradient(180deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
-            --bg-card: rgba(30, 41, 59, 0.90);
-            --bg-sub: rgba(15, 23, 42, 0.72);
-            --bg-input: #0f172a;
-            --text-main: #f8fafc;
+            --theme-color: #090f1f;
+            --bg-page: linear-gradient(160deg, #060b18 0%, #0d1529 45%, #131838 78%, #0b132b 100%);
+            --bg-glow-1: radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.22) 0%, rgba(16, 185, 129, 0.10) 36%, transparent 64%);
+            --bg-glow-2: radial-gradient(circle at 86% 80%, rgba(129, 140, 248, 0.22) 0%, rgba(168, 85, 247, 0.10) 38%, transparent 66%);
+            --bg-card: linear-gradient(155deg, rgba(24, 34, 56, 0.84) 0%, rgba(15, 23, 42, 0.78) 100%);
+            --bg-sub: linear-gradient(160deg, rgba(15, 23, 42, 0.76) 0%, rgba(22, 33, 58, 0.56) 100%);
+            --bg-hero: linear-gradient(145deg, rgba(30, 48, 84, 0.76) 0%, rgba(17, 24, 48, 0.84) 55%, rgba(24, 36, 66, 0.72) 100%);
+            --bg-input: linear-gradient(180deg, rgba(22, 32, 54, 0.94) 0%, rgba(15, 23, 42, 0.94) 100%);
+            --text-main: #f1f5f9;
             --text-sec: #cbd5e1;
             --text-muted: #94a3b8;
-            --border: #334155;
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(56, 189, 248, 0.48);
+            --border-highlight: rgba(255, 255, 255, 0.11);
             --accent: #38bdf8;
+            --accent-2: #818cf8;
             --accent-soft: rgba(56, 189, 248, 0.16);
-            --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-            --chart-temp: #fb923c;
-            --chart-temp-fill: rgba(251, 146, 60, 0.16);
+            --accent-glow: rgba(56, 189, 248, 0.34);
+            --shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.58), 0 4px 14px -4px rgba(0, 0, 0, 0.34);
+            --shadow-sub: 0 8px 20px -8px rgba(0, 0, 0, 0.42);
+            --chart-temp: #fbbf24;
+            --chart-temp-2: #fb7185;
+            --chart-temp-fill: rgba(251, 146, 60, 0.24);
             --chart-min: #38bdf8;
-            --chart-rain: #34d399;
-            --chart-grid: rgba(148, 163, 184, 0.18);
+            --chart-min-2: #818cf8;
+            --chart-rain: #2dd4bf;
+            --chart-rain-2: #38bdf8;
+            --chart-grid: rgba(148, 163, 184, 0.14);
             --chart-text: #cbd5e1;
+            --chart-dot-stroke: #0f172a;
+            --chart-pill-bg: rgba(248, 250, 252, 0.92);
+            --chart-pill-text: #0f172a;
         }
 
         [data-theme="sunset"] {
-            --bg-page: linear-gradient(180deg, #ffedd5 0%, #fff7ed 55%, #fee2e2 100%);
-            --bg-card: rgba(255, 255, 255, 0.92);
-            --bg-sub: #fff7ed;
-            --bg-input: #ffffff;
-            --text-main: #431407;
+            --theme-color: #ffe8d4;
+            --bg-page: linear-gradient(155deg, #ffe7d1 0%, #fff4eb 44%, #fde4e1 78%, #f8d8d6 100%);
+            --bg-glow-1: radial-gradient(circle at 14% 8%, rgba(251, 146, 60, 0.30) 0%, rgba(253, 186, 116, 0.12) 38%, transparent 66%);
+            --bg-glow-2: radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.18) 0%, rgba(251, 113, 133, 0.08) 40%, transparent 68%);
+            --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 248, 242, 0.78) 100%);
+            --bg-sub: linear-gradient(160deg, rgba(255, 247, 237, 0.92) 0%, rgba(255, 235, 222, 0.62) 100%);
+            --bg-hero: linear-gradient(145deg, rgba(255, 237, 213, 0.95) 0%, rgba(255, 252, 248, 0.88) 55%, rgba(254, 226, 226, 0.84) 100%);
+            --bg-input: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 246, 238, 0.92) 100%);
+            --text-main: #3b1206;
             --text-sec: #7c2d12;
-            --text-muted: #9a3412;
-            --border: #fed7aa;
+            --text-muted: #9a4a2c;
+            --border: rgba(251, 178, 128, 0.50);
+            --border-strong: rgba(234, 88, 12, 0.44);
+            --border-highlight: rgba(255, 255, 255, 0.88);
             --accent: #ea580c;
-            --accent-soft: #ffedd5;
-            --shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
-            --chart-temp: #ea580c;
-            --chart-temp-fill: rgba(234, 88, 12, 0.14);
+            --accent-2: #e11d48;
+            --accent-soft: rgba(234, 88, 12, 0.12);
+            --accent-glow: rgba(234, 88, 12, 0.28);
+            --shadow: 0 14px 36px -10px rgba(154, 52, 18, 0.16), 0 4px 12px -4px rgba(154, 52, 18, 0.08);
+            --shadow-sub: 0 6px 18px -6px rgba(154, 52, 18, 0.10);
+            --chart-temp: #f59e0b;
+            --chart-temp-2: #e11d48;
+            --chart-temp-fill: rgba(234, 88, 12, 0.22);
             --chart-min: #d97706;
+            --chart-min-2: #b45309;
             --chart-rain: #0284c7;
-            --chart-grid: rgba(194, 65, 12, 0.15);
+            --chart-rain-2: #2563eb;
+            --chart-grid: rgba(194, 65, 12, 0.14);
             --chart-text: #7c2d12;
+            --chart-dot-stroke: #ffffff;
+            --chart-pill-bg: rgba(67, 20, 7, 0.86);
+            --chart-pill-text: #ffffff;
         }
 
         [data-theme="mint"] {
-            --bg-page: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 55%, #e0f2fe 100%);
-            --bg-card: rgba(255, 255, 255, 0.92);
-            --bg-sub: #ecfdf5;
-            --bg-input: #ffffff;
-            --text-main: #064e3b;
-            --text-sec: #065f46;
-            --text-muted: #047857;
-            --border: #a7f3d0;
+            --theme-color: #d6f7ea;
+            --bg-page: linear-gradient(155deg, #cef6e6 0%, #eafcf4 44%, #dff4f8 78%, #d4ece9 100%);
+            --bg-glow-1: radial-gradient(circle at 14% 8%, rgba(16, 185, 129, 0.25) 0%, rgba(52, 211, 153, 0.10) 38%, transparent 66%);
+            --bg-glow-2: radial-gradient(circle at 88% 82%, rgba(14, 165, 233, 0.18) 0%, rgba(45, 212, 191, 0.08) 40%, transparent 68%);
+            --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 253, 249, 0.78) 100%);
+            --bg-sub: linear-gradient(160deg, rgba(236, 253, 245, 0.92) 0%, rgba(217, 247, 235, 0.62) 100%);
+            --bg-hero: linear-gradient(145deg, rgba(209, 250, 229, 0.94) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(204, 251, 241, 0.84) 100%);
+            --bg-input: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 252, 246, 0.92) 100%);
+            --text-main: #063d2f;
+            --text-sec: #0d5e48;
+            --text-muted: #267862;
+            --border: rgba(110, 221, 180, 0.48);
+            --border-strong: rgba(5, 150, 105, 0.44);
+            --border-highlight: rgba(255, 255, 255, 0.88);
             --accent: #059669;
-            --accent-soft: #d1fae5;
-            --shadow: 0 8px 24px rgba(5, 150, 105, 0.10);
+            --accent-2: #0d9488;
+            --accent-soft: rgba(5, 150, 105, 0.12);
+            --accent-glow: rgba(5, 150, 105, 0.28);
+            --shadow: 0 14px 36px -10px rgba(6, 78, 59, 0.15), 0 4px 12px -4px rgba(6, 78, 59, 0.07);
+            --shadow-sub: 0 6px 18px -6px rgba(6, 78, 59, 0.10);
             --chart-temp: #f59e0b;
-            --chart-temp-fill: rgba(245, 158, 11, 0.14);
-            --chart-min: #059669;
-            --chart-rain: #0284c7;
-            --chart-grid: rgba(4, 120, 87, 0.16);
+            --chart-temp-2: #ea580c;
+            --chart-temp-fill: rgba(245, 158, 11, 0.22);
+            --chart-min: #10b981;
+            --chart-min-2: #0284c7;
+            --chart-rain: #0ea5e9;
+            --chart-rain-2: #0d9488;
+            --chart-grid: rgba(4, 120, 87, 0.14);
             --chart-text: #065f46;
+            --chart-dot-stroke: #ffffff;
+            --chart-pill-bg: rgba(6, 78, 59, 0.88);
+            --chart-pill-text: #ffffff;
         }
 
         [data-theme="morandi"] {
-            --bg-page: linear-gradient(180deg, #ede9fe 0%, #f5f3ff 55%, #e7e5e4 100%);
-            --bg-card: rgba(255, 255, 255, 0.90);
-            --bg-sub: #f5f3ff;
-            --bg-input: #ffffff;
-            --text-main: #2e1065;
-            --text-sec: #5b21b6;
-            --text-muted: #6d28d9;
-            --border: #ddd6fe;
+            --theme-color: #ebe6f7;
+            --bg-page: linear-gradient(155deg, #eae4f7 0%, #f5f2fb 44%, #ece9ef 76%, #e1dce9 100%);
+            --bg-glow-1: radial-gradient(circle at 14% 8%, rgba(139, 92, 246, 0.22) 0%, rgba(196, 181, 253, 0.12) 38%, transparent 66%);
+            --bg-glow-2: radial-gradient(circle at 88% 82%, rgba(217, 70, 239, 0.14) 0%, rgba(167, 139, 250, 0.08) 40%, transparent 68%);
+            --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 245, 255, 0.76) 100%);
+            --bg-sub: linear-gradient(160deg, rgba(245, 243, 255, 0.90) 0%, rgba(235, 230, 248, 0.62) 100%);
+            --bg-hero: linear-gradient(145deg, rgba(237, 233, 254, 0.94) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(243, 232, 255, 0.84) 100%);
+            --bg-input: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 243, 255, 0.92) 100%);
+            --text-main: #2a1452;
+            --text-sec: #55318f;
+            --text-muted: #70559c;
+            --border: rgba(186, 169, 236, 0.48);
+            --border-strong: rgba(124, 58, 237, 0.42);
+            --border-highlight: rgba(255, 255, 255, 0.88);
             --accent: #7c3aed;
-            --accent-soft: #ede9fe;
-            --shadow: 0 8px 24px rgba(124, 58, 237, 0.10);
-            --chart-temp: #e11d48;
-            --chart-temp-fill: rgba(225, 29, 72, 0.12);
+            --accent-2: #a855f7;
+            --accent-soft: rgba(124, 58, 237, 0.12);
+            --accent-glow: rgba(124, 58, 237, 0.28);
+            --shadow: 0 14px 36px -10px rgba(46, 16, 101, 0.15), 0 4px 12px -4px rgba(46, 16, 101, 0.07);
+            --shadow-sub: 0 6px 18px -6px rgba(46, 16, 101, 0.10);
+            --chart-temp: #ec4899;
+            --chart-temp-2: #f43f5e;
+            --chart-temp-fill: rgba(225, 29, 72, 0.20);
             --chart-min: #7c3aed;
-            --chart-rain: #2563eb;
-            --chart-grid: rgba(109, 40, 217, 0.16);
+            --chart-min-2: #6366f1;
+            --chart-rain: #3b82f6;
+            --chart-rain-2: #8b5cf6;
+            --chart-grid: rgba(109, 40, 217, 0.14);
             --chart-text: #5b21b6;
+            --chart-dot-stroke: #ffffff;
+            --chart-pill-bg: rgba(46, 16, 101, 0.88);
+            --chart-pill-text: #ffffff;
         }
 
         /* =====================================================================
-           基礎排版與共用元件
+           基礎排版、環境光暈與共用元件
            ===================================================================== */
         * {
             box-sizing: border-box;
@@ -119,40 +197,62 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
             background: var(--bg-page);
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
             line-height: 1.45;
             overflow-x: hidden;
-            transition: background 0.3s ease, color 0.3s ease;
+            position: relative;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            background: var(--bg-glow-1);
+        }
+
+        body::after {
+            background: var(--bg-glow-2);
         }
 
         .app-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: 12px 12px 28px;
+            padding: 14px 12px 32px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 15px;
         }
 
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 14px;
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 15px;
+            box-shadow: var(--shadow), inset 0 1px 0 var(--border-highlight);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .subcard {
             background: var(--bg-sub);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
         }
 
         /* =====================================================================
@@ -163,14 +263,17 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 11px;
         }
 
         .app-title {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: var(--text-main);
+            font-size: 21px;
+            font-weight: 850;
+            letter-spacing: 0.6px;
+            background: linear-gradient(135deg, var(--text-main) 15%, var(--accent) 85%, var(--accent-2) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             white-space: nowrap;
         }
 
@@ -184,19 +287,26 @@
             background: var(--bg-input);
             color: var(--text-main);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 13px;
             padding: 7px 10px;
             font-size: 13px;
             font-weight: 600;
             outline: none;
             cursor: pointer;
             min-height: 36px;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .select-ctrl:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
         .icon-btn {
             width: 36px;
             height: 36px;
-            border-radius: 12px;
+            border-radius: 13px;
             border: 1px solid var(--border);
             background: var(--bg-input);
             color: var(--text-main);
@@ -206,18 +316,34 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.15s ease, background 0.2s ease;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
+            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            box-shadow: 0 4px 12px var(--accent-soft), inset 0 1px 0 var(--border-highlight);
         }
 
         .icon-btn:active {
             transform: scale(0.92);
         }
 
+        .icon-btn.locating {
+            border-color: var(--accent);
+            animation: gpsPulse 1.3s ease-in-out infinite;
+        }
+
+        @keyframes gpsPulse {
+            0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow), inset 0 1px 0 var(--border-highlight); }
+            50% { box-shadow: 0 0 0 6px transparent, inset 0 1px 0 var(--border-highlight); }
+        }
+
         .loc-row {
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
         .loc-row .select-ctrl {
@@ -229,9 +355,35 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             font-size: 12px;
             color: var(--text-muted);
             padding: 0 2px;
+        }
+
+        .loc-status-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .gps-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 99px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .gps-tag.hidden {
+            display: none;
         }
 
         /* =====================================================================
@@ -249,17 +401,19 @@
         .sec-title {
             font-size: 16px;
             font-weight: 800;
+            letter-spacing: 0.2px;
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             color: var(--text-main);
         }
 
         .accent-bar {
             width: 4px;
-            height: 16px;
+            height: 17px;
             border-radius: 99px;
-            background: var(--accent);
+            background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+            box-shadow: 0 0 10px var(--accent-glow);
             display: inline-block;
         }
 
@@ -284,6 +438,7 @@
             height: 8px;
             border-radius: 50%;
             display: inline-block;
+            box-shadow: 0 0 6px currentColor;
         }
 
         /* =====================================================================
@@ -291,18 +446,20 @@
            ===================================================================== */
         .today-grid {
             display: grid;
-            grid-template-columns: 112px 1fr;
+            grid-template-columns: 114px 1fr;
             gap: 10px;
             align-items: stretch;
         }
 
         .today-left {
-            padding: 10px 6px;
+            background: var(--bg-hero);
+            padding: 11px 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
+            position: relative;
         }
 
         .current-datetime {
@@ -310,14 +467,15 @@
             font-weight: 700;
             color: var(--text-muted);
             line-height: 1.3;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .weather-emoji {
-            font-size: 38px;
+            font-size: 40px;
             line-height: 1.1;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             user-select: none;
+            filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.16));
         }
 
         .condition-text {
@@ -332,14 +490,17 @@
             align-items: flex-start;
             justify-content: center;
             line-height: 1;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
         }
 
         .temp-main {
-            font-size: 34px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: var(--text-main);
+            font-size: 35px;
+            font-weight: 850;
+            letter-spacing: -1.2px;
+            background: linear-gradient(180deg, var(--text-main) 20%, var(--accent) 130%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .temp-unit {
@@ -369,17 +530,18 @@
             display: flex;
             align-items: stretch;
             width: 100%;
-            height: 164px;
+            height: 174px;
         }
 
         .hourly-axis-col {
             flex-shrink: 0;
-            height: 164px;
+            height: 168px;
         }
 
         .hourly-scroll-col {
             flex: 1;
             min-width: 0;
+            padding-bottom: 6px;
             overflow-x: auto;
             overflow-y: hidden;
             -webkit-overflow-scrolling: touch;
@@ -391,7 +553,7 @@
         }
 
         .hourly-scroll-col::-webkit-scrollbar-thumb {
-            background: var(--border);
+            background: var(--border-strong);
             border-radius: 99px;
         }
 
@@ -406,10 +568,11 @@
         /* 詳細資訊欄：確保「溫」與「降」兩字完全垂直對齊 */
         .detail-bar {
             margin-top: 10px;
-            padding: 9px 12px;
-            border-radius: 14px;
+            padding: 10px 13px;
+            border-radius: 15px;
             background: var(--bg-sub);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -471,7 +634,7 @@
            ===================================================================== */
         .weekly-svg-wrap {
             width: 100%;
-            height: 185px;
+            height: 192px;
         }
 
         .weekly-scroll {
@@ -488,19 +651,26 @@
         }
 
         .day-card {
-            flex: 0 0 74px;
+            flex: 0 0 76px;
             background: var(--bg-sub);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 8px 4px;
+            border-radius: 15px;
+            padding: 9px 4px;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.2s ease, transform 0.15s ease;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
+            transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
         }
 
         .day-card.active {
+            background: var(--bg-hero);
             border-color: var(--accent);
-            box-shadow: 0 0 0 2px var(--accent-soft);
+            box-shadow: 0 8px 18px -6px var(--accent-glow), 0 0 0 1.5px var(--accent-soft), inset 0 1px 0 var(--border-highlight);
         }
 
         .day-card:active {
@@ -516,6 +686,7 @@
         .day-ico {
             font-size: 22px;
             margin: 4px 0;
+            filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.14));
         }
 
         .day-temps {
@@ -535,37 +706,119 @@
         /* =====================================================================
            區塊三前：近期地震資訊
            ===================================================================== */
+        .eq-header-tools {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
         .eq-meta-badge {
             font-size: 11px;
             font-weight: 700;
             color: var(--accent);
             background: var(--accent-soft);
+            border: 1px solid var(--border);
             padding: 3px 9px;
             border-radius: 99px;
             white-space: nowrap;
         }
 
+        .eq-notify-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-sec);
+            cursor: pointer;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .eq-notify-btn:hover {
+            border-color: var(--border-strong);
+        }
+
+        .eq-notify-btn.active {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .eq-rule-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: -4px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .eq-alert-banner {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(249, 115, 22, 0.10) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.36);
+            box-shadow: 0 6px 16px -6px rgba(239, 68, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 12px;
+        }
+
+        .eq-alert-banner.hidden {
+            display: none;
+        }
+
+        .eq-alert-title {
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 2px;
+        }
+
+        [data-theme="aurora"] .eq-alert-title {
+            color: #fca5a5;
+        }
+
+        .eq-alert-desc {
+            font-size: 11px;
+            color: var(--text-sec);
+        }
+
         .eq-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
         .eq-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             padding: 10px 12px;
-            border-radius: 14px;
+            border-radius: 15px;
             background: var(--bg-sub);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             text-decoration: none;
             color: inherit;
-            transition: transform 0.15s ease, border-color 0.2s ease;
+            transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         a.eq-item:hover {
             border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px -6px var(--accent-soft), inset 0 1px 0 var(--border-highlight);
         }
 
         a.eq-item:active {
@@ -576,7 +829,7 @@
             flex-shrink: 0;
             width: 58px;
             padding: 7px 4px;
-            border-radius: 12px;
+            border-radius: 13px;
             text-align: center;
             color: #ffffff;
             display: flex;
@@ -584,24 +837,33 @@
             align-items: center;
             justify-content: center;
             line-height: 1.15;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+
+        .eq-mag-box.lvl-north {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 6px 14px -4px rgba(217, 119, 6, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .eq-mag-box.lvl-mid {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            box-shadow: 0 6px 14px -4px rgba(234, 88, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .eq-mag-box.lvl-high {
-            background: linear-gradient(135deg, #f97316, #ea580c);
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            box-shadow: 0 6px 14px -4px rgba(220, 38, 38, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .eq-mag-box.lvl-severe {
-            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+            box-shadow: 0 6px 16px -4px rgba(185, 28, 28, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .eq-mag-lbl {
             font-size: 9px;
             font-weight: 700;
-            opacity: 0.9;
+            opacity: 0.92;
         }
 
         .eq-mag-val {
@@ -633,6 +895,23 @@
             text-overflow: ellipsis;
         }
 
+        .eq-pills {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .eq-region-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 99px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
         .eq-int-pill {
             flex-shrink: 0;
             font-size: 10px;
@@ -660,10 +939,11 @@
         }
 
         .eq-empty {
-            padding: 12px;
-            border-radius: 14px;
+            padding: 13px;
+            border-radius: 15px;
             background: var(--bg-sub);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -682,10 +962,11 @@
            區塊三：警特報通知與其他資訊
            ===================================================================== */
         .alert-box {
-            padding: 10px 12px;
-            border-radius: 14px;
+            padding: 11px 13px;
+            border-radius: 15px;
             border: 1px solid var(--border);
             background: var(--bg-sub);
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             margin-bottom: 12px;
             display: flex;
             align-items: flex-start;
@@ -694,7 +975,7 @@
         }
 
         .alert-box.warn {
-            background: rgba(245, 158, 11, 0.12);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(251, 191, 36, 0.08) 100%);
             border-color: rgba(245, 158, 11, 0.5);
         }
 
@@ -718,19 +999,25 @@
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 9px;
             margin-bottom: 12px;
         }
 
         .metric-card {
             background: var(--bg-sub);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 12px;
+            border-radius: 15px;
+            padding: 11px 12px;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             display: flex;
             flex-direction: column;
             justify-content: center;
             gap: 4px;
+            transition: transform 0.18s ease, border-color 0.2s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--border-strong);
         }
 
         .metric-label {
@@ -755,9 +1042,10 @@
         .aqi-badge {
             font-size: 10px;
             font-weight: 800;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 99px;
             color: #fff;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
         }
 
         .sun-text {
@@ -771,35 +1059,38 @@
         .map-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 8px;
+            gap: 7px;
+            margin-bottom: 9px;
         }
 
         .map-tab {
-            padding: 8px;
-            border-radius: 12px;
+            padding: 8px 10px;
+            border-radius: 13px;
             border: 1px solid var(--border);
             background: var(--bg-sub);
             color: var(--text-sec);
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             transition: all 0.2s ease;
         }
 
         .map-tab.active {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
             color: #ffffff;
-            border-color: var(--accent);
+            border-color: transparent;
+            box-shadow: 0 6px 16px -4px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
         }
 
         .map-frame {
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
-            border-radius: 14px;
+            border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-sub);
             background: #0f172a;
             display: flex;
             align-items: center;
@@ -864,14 +1155,15 @@
         }
 
         .ntpc-item {
-            padding: 11px 12px;
-            border-radius: 14px;
+            padding: 12px 13px;
+            border-radius: 15px;
             background: var(--bg-sub);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-sub), inset 0 1px 0 var(--border-highlight);
             display: flex;
             flex-direction: column;
             gap: 8px;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, transform 0.16s ease;
         }
 
         .ntpc-item:hover {
@@ -894,30 +1186,35 @@
 
         .ntpc-icon-badge {
             flex-shrink: 0;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 17px;
             color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
         }
 
         .ntpc-icon-badge.lvl-severe {
             background: linear-gradient(135deg, #ef4444, #b91c1c);
+            box-shadow: 0 5px 12px -4px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .ntpc-icon-badge.lvl-high {
             background: linear-gradient(135deg, #f97316, #ea580c);
+            box-shadow: 0 5px 12px -4px rgba(234, 88, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .ntpc-icon-badge.lvl-mid {
             background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 5px 12px -4px rgba(217, 119, 6, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .ntpc-icon-badge.lvl-cold {
             background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            box-shadow: 0 5px 12px -4px rgba(2, 132, 199, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .ntpc-type-meta {
@@ -1196,9 +1493,10 @@
         }
 
         .btn-primary {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
             color: #ffffff;
-            border-color: var(--accent);
+            border-color: transparent;
+            box-shadow: 0 5px 14px -4px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
         }
 
         .lightbox-img {
@@ -1261,7 +1559,10 @@
             </div>
 
             <div class="status-row">
-                <span id="locDisplay">新北市 新莊區</span>
+                <span class="loc-status-wrap">
+                    <span id="locDisplay">新北市 新莊區</span>
+                    <span id="gpsTag" class="gps-tag hidden">📍 定位中</span>
+                </span>
                 <span id="updateTime">更新中...</span>
             </div>
         </header>
@@ -1295,7 +1596,7 @@
                     <div class="hourly-tri-layout">
                         <div id="hourlyYLeft" class="hourly-axis-col"></div>
                         <div class="hourly-scroll-col">
-                            <div id="hourlyScrollSvg" style="width:760px; height:164px;"></div>
+                            <div id="hourlyScrollSvg" style="width:760px; height:168px;"></div>
                         </div>
                         <div id="hourlyYRight" class="hourly-axis-col"></div>
                     </div>
@@ -1357,18 +1658,32 @@
         </section>
 
         <!-- ==================================================================
-             地震資訊區塊：臺灣地區近 3 日規模 4.5 以上地震 (震度最高前 3 筆)
+             地震資訊區塊：臺灣北部 ≥ 4.0、其他臺灣周圍 ≥ 4.5 (近 3 日)
              ================================================================== -->
         <section class="card" id="earthquakeSection">
             <div class="sec-header">
                 <h2 class="sec-title"><span class="accent-bar"></span>近期地震資訊</h2>
-                <span id="eqMetaBadge" class="eq-meta-badge">近 3 日・規模 ≥ 4.5</span>
+                <div class="eq-header-tools">
+                    <span id="eqMetaBadge" class="eq-meta-badge">北部 ≥ 4.0・其他 ≥ 4.5</span>
+                    <button id="eqNotifyBtn" class="eq-notify-btn" type="button" title="切換地震推播通知">🔔 通知</button>
+                </div>
+            </div>
+            <div class="eq-rule-note">
+                <span>通知門檻：臺灣北部區域 ≥ 4.0｜其他臺灣周圍 ≥ 4.5</span>
+            </div>
+
+            <div id="eqAlertBanner" class="eq-alert-banner hidden">
+                <span style="font-size:18px; line-height:1.1;">🚨</span>
+                <div>
+                    <div id="eqAlertTitle" class="eq-alert-title">最新地震通知</div>
+                    <div id="eqAlertDesc" class="eq-alert-desc"></div>
+                </div>
             </div>
 
             <div id="eqList" class="eq-list">
                 <div class="eq-empty">
                     <span style="font-size:18px;">📡</span>
-                    <div>正在載入臺灣地區近 3 日規模 4.5 以上地震資訊...</div>
+                    <div>正在載入臺灣地區近 3 日地震資訊（北部 ≥ 4.0・其他 ≥ 4.5）...</div>
                 </div>
             </div>
             <div id="eqSourceNote" class="eq-source-note">資料來源：載入中...</div>
@@ -1527,15 +1842,25 @@
                 "基隆市": [
                     { name: "仁愛區", lat: 25.1283, lon: 121.7419 },
                     { name: "中正區", lat: 25.1460, lon: 121.7736 },
+                    { name: "信義區", lat: 25.1334, lon: 121.7660 },
+                    { name: "中山區", lat: 25.1494, lon: 121.7376 },
+                    { name: "安樂區", lat: 25.1436, lon: 121.7161 },
+                    { name: "暖暖區", lat: 25.1003, lon: 121.7366 },
                     { name: "七堵區", lat: 25.0964, lon: 121.7131 }
                 ],
                 "臺北市": [
-                    { name: "信義區", lat: 25.0330, lon: 121.5654 },
                     { name: "中正區", lat: 25.0324, lon: 121.5183 },
+                    { name: "大同區", lat: 25.0634, lon: 121.5130 },
+                    { name: "中山區", lat: 25.0697, lon: 121.5382 },
+                    { name: "松山區", lat: 25.0597, lon: 121.5576 },
                     { name: "大安區", lat: 25.0267, lon: 121.5435 },
-                    { name: "內湖區", lat: 25.0697, lon: 121.5889 },
+                    { name: "萬華區", lat: 25.0348, lon: 121.4997 },
+                    { name: "信義區", lat: 25.0330, lon: 121.5654 },
                     { name: "士林區", lat: 25.0928, lon: 121.5246 },
-                    { name: "北投區", lat: 25.1324, lon: 121.5013 }
+                    { name: "北投區", lat: 25.1324, lon: 121.5013 },
+                    { name: "內湖區", lat: 25.0697, lon: 121.5889 },
+                    { name: "南港區", lat: 25.0547, lon: 121.6072 },
+                    { name: "文山區", lat: 24.9896, lon: 121.5705 }
                 ],
                 "新北市": [
                     { name: "新莊區", lat: 25.0359, lon: 121.4504 },
@@ -1544,14 +1869,40 @@
                     { name: "中和區", lat: 24.9994, lon: 121.4988 },
                     { name: "永和區", lat: 25.0080, lon: 121.5163 },
                     { name: "新店區", lat: 24.9675, lon: 121.5417 },
+                    { name: "土城區", lat: 24.9722, lon: 121.4434 },
+                    { name: "蘆洲區", lat: 25.0849, lon: 121.4737 },
+                    { name: "樹林區", lat: 24.9912, lon: 121.4205 },
+                    { name: "汐止區", lat: 25.0672, lon: 121.6584 },
                     { name: "淡水區", lat: 25.1720, lon: 121.4434 },
-                    { name: "林口區", lat: 25.0774, lon: 121.3916 }
+                    { name: "林口區", lat: 25.0774, lon: 121.3916 },
+                    { name: "五股區", lat: 25.0828, lon: 121.4382 },
+                    { name: "泰山區", lat: 25.0588, lon: 121.4308 },
+                    { name: "鶯歌區", lat: 24.9557, lon: 121.3547 },
+                    { name: "三峽區", lat: 24.9343, lon: 121.3690 },
+                    { name: "瑞芳區", lat: 25.1090, lon: 121.8062 },
+                    { name: "深坑區", lat: 25.0014, lon: 121.6157 },
+                    { name: "石碇區", lat: 24.9918, lon: 121.6586 },
+                    { name: "坪林區", lat: 24.9373, lon: 121.7112 },
+                    { name: "三芝區", lat: 25.2578, lon: 121.5008 },
+                    { name: "石門區", lat: 25.2904, lon: 121.5685 },
+                    { name: "八里區", lat: 25.1467, lon: 121.3982 },
+                    { name: "平溪區", lat: 25.0258, lon: 121.7393 },
+                    { name: "雙溪區", lat: 25.0338, lon: 121.8658 },
+                    { name: "貢寮區", lat: 25.0220, lon: 121.9086 },
+                    { name: "金山區", lat: 25.2219, lon: 121.6373 },
+                    { name: "萬里區", lat: 25.1795, lon: 121.6894 },
+                    { name: "烏來區", lat: 24.8654, lon: 121.5513 }
                 ],
                 "桃園市": [
                     { name: "桃園區", lat: 24.9936, lon: 121.3010 },
                     { name: "中壢區", lat: 24.9537, lon: 121.2257 },
+                    { name: "平鎮區", lat: 24.9296, lon: 121.2183 },
+                    { name: "八德區", lat: 24.9286, lon: 121.2847 },
                     { name: "龜山區", lat: 24.9927, lon: 121.3378 },
-                    { name: "大園區", lat: 25.0644, lon: 121.1983 }
+                    { name: "蘆竹區", lat: 25.0458, lon: 121.2928 },
+                    { name: "大園區", lat: 25.0644, lon: 121.1983 },
+                    { name: "楊梅區", lat: 24.9076, lon: 121.1458 },
+                    { name: "龍潭區", lat: 24.8639, lon: 121.2165 }
                 ],
                 "新竹市": [
                     { name: "東區", lat: 24.8039, lon: 120.9817 },
@@ -1654,7 +2005,10 @@
                 selectedDayIdx: 0,
                 toastTimer: null,
                 ntpcDisasterResult: null,
-                ntpcProxyName: null
+                ntpcProxyName: null,
+                gpsActive: false,
+                gpsLocating: false,
+                eqNotifyEnabled: false
             };
 
             function $(id) {
@@ -1953,8 +2307,13 @@
 
 
             /* =================================================================
-               5.5 近期地震資訊 (臺灣地區近 3 日、規模 >= 4.5、震度最高前 3 筆)
+               5.5 近期地震資訊 (臺灣北部區域 ≥ 4.0、其他臺灣周圍 ≥ 4.5)
                ================================================================= */
+            const EQ_NORTH_MIN_MAG = 4.0;
+            const EQ_OTHER_MIN_MAG = 4.5;
+            const EQ_SEEN_STORAGE_KEY = 'tw_weather_eq_seen_ids';
+            const EQ_NOTIFY_STORAGE_KEY = 'tw_weather_eq_notify';
+
             function escapeHtml(str) {
                 return String(str || '')
                     .replace(/&/g, '&amp;')
@@ -1962,6 +2321,134 @@
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#39;');
+            }
+
+            function isNorthernTaiwanEarthquake(lat, lon, locationText) {
+                const loc = String(locationText || '');
+                const hasCoords = typeof lat === 'number' && !isNaN(lat) && typeof lon === 'number' && !isNaN(lon);
+
+                if (hasCoords) {
+                    // 北部區域核心座標範圍：涵蓋基隆、臺北、新北、桃園、新竹、宜蘭及北部近海
+                    if (lat >= 24.50 && lat <= 25.80 && lon >= 120.80 && lon <= 122.60) {
+                        return true;
+                    }
+                    // 宜蘭南側陸地與近海 (約 24.30°N ~ 24.50°N，避免誤將苗栗或花蓮納入)
+                    if (lat >= 24.30 && lat < 24.50 && lon >= 121.30 && lon <= 122.20 && /(宜蘭|南澳|蘇澳|Yilan|Suao)/i.test(loc)) {
+                        return true;
+                    }
+                    return false;
+                }
+
+                // 若資料無經緯度時，依震央文字判斷是否位於北部縣市
+                return /(基隆|臺北|台北|新北|桃園|新竹|宜蘭|龜山島|三貂角|蘇澳|淡水|板橋|Keelung|Taipei|New Taipei|Taoyuan|Hsinchu|Yilan|Suao)/i.test(loc);
+            }
+
+            function evaluateEarthquakeThreshold(mag, lat, lon, locationText) {
+                const isNorth = isNorthernTaiwanEarthquake(lat, lon, locationText);
+                const threshold = isNorth ? EQ_NORTH_MIN_MAG : EQ_OTHER_MIN_MAG;
+                return {
+                    pass: !isNaN(mag) && mag >= threshold,
+                    isNorth,
+                    threshold
+                };
+            }
+
+            function getSeenEqIds() {
+                try {
+                    const raw = safeStorage.get(EQ_SEEN_STORAGE_KEY, '[]');
+                    const arr = JSON.parse(raw);
+                    return Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveSeenEqIds(ids) {
+                try {
+                    safeStorage.set(EQ_SEEN_STORAGE_KEY, JSON.stringify(ids.slice(-60)));
+                } catch (e) {
+                    // 忽略儲存限制
+                }
+            }
+
+            function updateEqNotifyButton() {
+                const btn = $('eqNotifyBtn');
+                if (!btn) return;
+                const supported = typeof window.Notification !== 'undefined';
+                const granted = supported && window.Notification.permission === 'granted';
+                const active = Boolean(state.eqNotifyEnabled && granted);
+                btn.classList.toggle('active', active);
+                btn.textContent = active ? '🔔 通知開' : '🔕 通知關';
+                btn.title = active
+                    ? '地震推播通知已開啟（北部 ≥ 4.0、其他 ≥ 4.5）'
+                    : '點擊開啟地震瀏覽器通知（北部 ≥ 4.0、其他 ≥ 4.5）';
+            }
+
+            async function toggleEqNotification() {
+                if (typeof window.Notification === 'undefined') {
+                    showToast('此瀏覽器不支援系統推播通知，已維持站內地震警示');
+                    return;
+                }
+                if (state.eqNotifyEnabled && window.Notification.permission === 'granted') {
+                    state.eqNotifyEnabled = false;
+                    safeStorage.set(EQ_NOTIFY_STORAGE_KEY, '0');
+                    updateEqNotifyButton();
+                    showToast('已關閉地震瀏覽器通知（站內顯示仍維持北部 ≥ 4.0、其他 ≥ 4.5）');
+                    return;
+                }
+                try {
+                    const perm = window.Notification.permission === 'granted'
+                        ? 'granted'
+                        : await window.Notification.requestPermission();
+                    if (perm === 'granted') {
+                        state.eqNotifyEnabled = true;
+                        safeStorage.set(EQ_NOTIFY_STORAGE_KEY, '1');
+                        updateEqNotifyButton();
+                        showToast('已開啟地震通知：北部 ≥ 4.0、其他臺灣周圍 ≥ 4.5');
+                    } else {
+                        state.eqNotifyEnabled = false;
+                        safeStorage.set(EQ_NOTIFY_STORAGE_KEY, '0');
+                        updateEqNotifyButton();
+                        showToast('未允許通知權限，請於瀏覽器設定開啟通知');
+                    }
+                } catch (e) {
+                    showToast('無法啟用瀏覽器通知');
+                }
+            }
+
+            function dispatchEarthquakeNotification(eq) {
+                const regionTag = eq.isNorth ? '臺灣北部區域' : '臺灣周圍';
+                const title = `⚠️ 地震通知（${regionTag} M${eq.mag.toFixed(1)}）`;
+                const depthStr = eq.depth !== null ? `深度 ${eq.depth.toFixed(1)} km` : '';
+                const intStr = eq.intensityLabel ? `・${eq.intensityLabel}` : '';
+                const body = `${eq.location}（${formatEqTime(eq.timeMs)}）${depthStr}${intStr}`;
+
+                showToast(`${title} ${eq.location}`);
+
+                if (!state.eqNotifyEnabled || typeof window.Notification === 'undefined' || window.Notification.permission !== 'granted') {
+                    return;
+                }
+                try {
+                    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                        navigator.serviceWorker.ready.then(reg => {
+                            if (reg && reg.showNotification) {
+                                reg.showNotification(title, {
+                                    body,
+                                    icon: './icon-192.png',
+                                    tag: `eq-${eq.id}`
+                                });
+                            }
+                        }).catch(() => {});
+                    } else {
+                        new window.Notification(title, {
+                            body,
+                            icon: './icon-192.png',
+                            tag: `eq-${eq.id}`
+                        });
+                    }
+                } catch (e) {
+                    // 忽略通知派發限制
+                }
             }
 
             function parseCwaIntensityScore(label) {
@@ -1998,13 +2485,15 @@
                 const cityMap = {
                     'Hualien City': '花蓮市', 'Hualien': '花蓮',
                     'Taitung City': '臺東市', 'Taitung': '臺東',
-                    'Yilan': '宜蘭', 'Suao': '蘇澳',
-                    'Taipei': '臺北', 'Keelung': '基隆', 'Taoyuan': '桃園',
-                    'Hsinchu': '新竹', 'Miaoli': '苗栗', 'Taichung': '臺中',
+                    'Yilan': '宜蘭', 'Suao': '蘇澳', 'Luodong': '羅東', 'Toucheng': '頭城',
+                    'New Taipei': '新北', 'Taipei': '臺北', 'Keelung': '基隆',
+                    'Taoyuan': '桃園', 'Zhongli': '中壢',
+                    'Hsinchu': '新竹', 'Zhubei': '竹北', 'Miaoli': '苗栗', 'Taichung': '臺中',
                     'Changhua': '彰化', 'Nantou': '南投', 'Puli': '埔里',
                     'Douliu': '斗六', 'Chiayi': '嘉義', 'Tainan': '臺南',
                     'Kaohsiung': '高雄', 'Pingtung': '屏東', 'Hengchun': '恆春',
-                    'Yujing': '玉井', 'Lugu': '鹿谷', 'Banciao': '板橋',
+                    'Yujing': '玉井', 'Lugu': '鹿谷', 'Banciao': '板橋', 'Banqiao': '板橋',
+                    'Tamsui': '淡水', 'Danshui': '淡水',
                     'Taiwan': '臺灣'
                 };
 
@@ -2026,17 +2515,37 @@
             }
 
             async function fetchCwaEarthquakes(apiKey, cutoffMs) {
-                const url = `https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0015-001?Authorization=${encodeURIComponent(apiKey)}&limit=30`;
-                const data = await fetchJsonWithTimeout(url, 8000);
-                const list = data && data.records && Array.isArray(data.records.Earthquake) ? data.records.Earthquake : [];
-                const parsed = [];
+                // 同時抓取顯著有感 (E-A0015-001) 與小區域有感 (E-A0016-001)，避免遺漏北部 4.0~4.4 地震
+                const urls = [
+                    `https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0015-001?Authorization=${encodeURIComponent(apiKey)}&limit=30`,
+                    `https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization=${encodeURIComponent(apiKey)}&limit=30`
+                ];
+                const responses = await Promise.allSettled(urls.map(u => fetchJsonWithTimeout(u, 8000)));
+                const rawList = [];
+                let anyOk = false;
+                responses.forEach(r => {
+                    if (r.status === 'fulfilled' && r.value && r.value.records && Array.isArray(r.value.records.Earthquake)) {
+                        anyOk = true;
+                        rawList.push(...r.value.records.Earthquake);
+                    }
+                });
+                if (!anyOk) throw new Error('CWA earthquake API failed');
 
-                list.forEach(eq => {
+                const dedup = new Map();
+                rawList.forEach(eq => {
                     const info = eq.EarthquakeInfo || {};
                     const originStr = info.OriginTime || '';
                     const timeMs = new Date(originStr.replace(' ', 'T') + '+08:00').getTime();
                     const mag = Number(info.EarthquakeMagnitude && info.EarthquakeMagnitude.MagnitudeValue);
-                    if (isNaN(timeMs) || timeMs < cutoffMs || isNaN(mag) || mag < 4.5) return;
+                    if (isNaN(timeMs) || timeMs < cutoffMs || isNaN(mag)) return;
+
+                    const epic = info.Epicenter || {};
+                    const lat = epic.EpicenterLatitude !== undefined ? Number(epic.EpicenterLatitude) : NaN;
+                    const lon = epic.EpicenterLongitude !== undefined ? Number(epic.EpicenterLongitude) : NaN;
+                    const location = epic.Location || '臺灣地區';
+
+                    const rule = evaluateEarthquakeThreshold(mag, lat, lon, location);
+                    if (!rule.pass) return;
 
                     let maxIntScore = 0;
                     let maxIntLabel = '';
@@ -2049,23 +2558,32 @@
                         }
                     });
 
-                    parsed.push({
+                    const id = eq.EarthquakeNo ? `cwa-${eq.EarthquakeNo}` : `cwa-${timeMs}-${mag.toFixed(1)}`;
+                    if (dedup.has(id)) return;
+
+                    dedup.set(id, {
+                        id,
                         mag,
                         timeMs,
+                        lat,
+                        lon,
+                        isNorth: rule.isNorth,
+                        threshold: rule.threshold,
                         depth: info.FocalDepth !== undefined ? Number(info.FocalDepth) : null,
-                        location: (info.Epicenter && info.Epicenter.Location) ? info.Epicenter.Location : '臺灣地區',
+                        location,
                         intensityScore: maxIntScore > 0 ? maxIntScore : mag,
                         intensityLabel: maxIntLabel ? `最大震度 ${maxIntLabel}` : '',
                         url: (eq.Web && /^https:\/\//.test(eq.Web)) ? eq.Web : ''
                     });
                 });
 
-                return { items: parsed, source: '中央氣象署 (CWA) 顯著有感地震報告' };
+                return { items: Array.from(dedup.values()), source: '中央氣象署 (CWA) 顯著與小區域地震報告' };
             }
 
             async function fetchUsgsEarthquakes(cutoffMs) {
                 const startIso = new Date(cutoffMs).toISOString();
-                const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${encodeURIComponent(startIso)}&minmagnitude=4.5&minlatitude=20.5&maxlatitude=26.5&minlongitude=118.0&maxlongitude=123.5&orderby=time`;
+                // 查詢下限降至 4.0，再依北部區域 ≥ 4.0 / 其他區域 ≥ 4.5 精準篩選
+                const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${encodeURIComponent(startIso)}&minmagnitude=4.0&minlatitude=20.5&maxlatitude=26.5&minlongitude=118.0&maxlongitude=123.5&orderby=time`;
                 const data = await fetchJsonWithTimeout(url, 8000);
                 const features = (data && Array.isArray(data.features)) ? data.features : [];
                 const parsed = [];
@@ -2075,18 +2593,29 @@
                     const coords = (f.geometry && Array.isArray(f.geometry.coordinates)) ? f.geometry.coordinates : [];
                     const mag = Number(props.mag);
                     const timeMs = Number(props.time);
-                    if (isNaN(mag) || mag < 4.5 || isNaN(timeMs) || timeMs < cutoffMs) return;
+                    if (isNaN(mag) || isNaN(timeMs) || timeMs < cutoffMs) return;
+
+                    const lon = coords[0] !== undefined ? Number(coords[0]) : NaN;
+                    const lat = coords[1] !== undefined ? Number(coords[1]) : NaN;
+                    const localizedPlace = localizeUsgsPlace(props.place);
+
+                    const rule = evaluateEarthquakeThreshold(mag, lat, lon, `${props.place || ''} ${localizedPlace}`);
+                    if (!rule.pass) return;
 
                     const depth = coords[2] !== undefined && !isNaN(Number(coords[2])) ? Number(coords[2]) : null;
                     const mmi = props.mmi !== null && props.mmi !== undefined && !isNaN(Number(props.mmi)) ? Number(props.mmi) : null;
-                    // 若 USGS 無回傳預估震度 (MMI)，以規模與震源深度推估排序權重
                     const estimatedScore = mmi !== null ? mmi : Math.max(0, mag - (depth !== null ? Math.min(depth / 150, 1.5) : 0));
 
                     parsed.push({
+                        id: f.id ? `usgs-${f.id}` : `usgs-${timeMs}-${mag.toFixed(1)}`,
                         mag,
                         timeMs,
+                        lat,
+                        lon,
+                        isNorth: rule.isNorth,
+                        threshold: rule.threshold,
                         depth,
-                        location: localizeUsgsPlace(props.place),
+                        location: localizedPlace,
                         intensityScore: estimatedScore,
                         intensityLabel: mmi !== null ? `預估震度 ${mmi.toFixed(1)}` : '',
                         url: (props.url && /^https:\/\//.test(props.url)) ? props.url : ''
@@ -2096,15 +2625,19 @@
                 return { items: parsed, source: 'USGS 全球即時地震監測網 (臺灣區域)' };
             }
 
-            function renderEarthquakeUI(result) {
+            function renderEarthquakeUI(result, isBackgroundPoll = false) {
                 const listEl = $('eqList');
                 const badgeEl = $('eqMetaBadge');
                 const noteEl = $('eqSourceNote');
+                const alertBanner = $('eqAlertBanner');
+                const alertTitle = $('eqAlertTitle');
+                const alertDesc = $('eqAlertDesc');
                 if (!listEl) return;
 
                 if (result.error) {
-                    if (badgeEl) badgeEl.textContent = '近 3 日・規模 ≥ 4.5';
+                    if (badgeEl) badgeEl.textContent = '北部 ≥ 4.0・其他 ≥ 4.5';
                     if (noteEl) noteEl.textContent = '資料來源：暫時無法連線';
+                    if (alertBanner) alertBanner.classList.add('hidden');
                     listEl.innerHTML = `
                         <div class="eq-empty">
                             <span style="font-size:18px;">⚠️</span>
@@ -2121,16 +2654,45 @@
                     return b.timeMs - a.timeMs;
                 });
 
+                // 檢查是否有最新達標地震需要發送通知 / 顯示警示橫幅
+                const latestByTime = [...result.items].sort((a, b) => b.timeMs - a.timeMs);
+                const newest = latestByTime[0];
+                const seenIds = new Set(getSeenEqIds());
+                const recent24hCutoff = Date.now() - 24 * 60 * 60 * 1000;
+                const freshAlerts = latestByTime.filter(eq => eq.timeMs >= recent24hCutoff && !seenIds.has(eq.id));
+
+                if (freshAlerts.length > 0) {
+                    // 若是背景輪詢或已有紀錄的新增地震，派發通知；首次載入若有 6 小時內地震亦提示
+                    const sixHourCutoff = Date.now() - 6 * 60 * 60 * 1000;
+                    const shouldNotify = isBackgroundPoll || seenIds.size > 0 || freshAlerts[0].timeMs >= sixHourCutoff;
+                    if (shouldNotify) {
+                        dispatchEarthquakeNotification(freshAlerts[0]);
+                    }
+                    freshAlerts.forEach(eq => seenIds.add(eq.id));
+                    saveSeenEqIds(Array.from(seenIds));
+                }
+
+                if (alertBanner && alertTitle && alertDesc) {
+                    if (newest && newest.timeMs >= recent24hCutoff) {
+                        const areaText = newest.isNorth ? '臺灣北部區域（≥ 4.0 通知）' : '臺灣周圍（≥ 4.5 通知）';
+                        alertTitle.textContent = `24 小時內地震通知・${areaText}`;
+                        alertDesc.textContent = `規模 ${newest.mag.toFixed(1)}｜${newest.location}（${formatEqTime(newest.timeMs)}）`;
+                        alertBanner.classList.remove('hidden');
+                    } else {
+                        alertBanner.classList.add('hidden');
+                    }
+                }
+
                 const total = sorted.length;
                 const top3 = sorted.slice(0, 3);
 
                 if (badgeEl) {
                     if (total === 0) {
-                        badgeEl.textContent = '近 3 日・無 ≥ 4.5';
+                        badgeEl.textContent = '近 3 日無達標地震';
                     } else if (total > 3) {
-                        badgeEl.textContent = `近 3 日共 ${total} 筆・震度最高 3 筆`;
+                        badgeEl.textContent = `近 3 日共 ${total} 筆・前 3 筆`;
                     } else {
-                        badgeEl.textContent = `近 3 日共 ${total} 筆・規模 ≥ 4.5`;
+                        badgeEl.textContent = `近 3 日共 ${total} 筆`;
                     }
                 }
 
@@ -2143,8 +2705,8 @@
                         <div class="eq-empty">
                             <span style="font-size:18px;">✅</span>
                             <div>
-                                <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">近 3 日臺灣地區無規模 4.5 以上地震</div>
-                                <div style="font-size:11px;">地震活動平穩，本區塊將自動追蹤最新顯著地震。</div>
+                                <div style="font-weight:800; color:var(--text-main); margin-bottom:2px;">近 3 日無達通知門檻之地震</div>
+                                <div style="font-size:11px;">臺灣北部區域（≥ 4.0）與其他臺灣周圍（≥ 4.5）目前活動平穩。</div>
                             </div>
                         </div>
                     `;
@@ -2152,8 +2714,13 @@
                 }
 
                 listEl.innerHTML = top3.map(eq => {
-                    const lvlClass = eq.mag >= 6.0 ? 'lvl-severe' : (eq.mag >= 5.0 ? 'lvl-high' : 'lvl-mid');
+                    const lvlClass = eq.mag >= 6.0
+                        ? 'lvl-severe'
+                        : (eq.mag >= 5.0 ? 'lvl-high' : (eq.mag >= 4.5 ? 'lvl-mid' : 'lvl-north'));
                     const depthText = eq.depth !== null ? `深度 ${eq.depth.toFixed(1)} km` : '深度未知';
+                    const regionPill = eq.isNorth
+                        ? `<span class="eq-region-pill">北部</span>`
+                        : '';
                     const intPill = eq.intensityLabel
                         ? `<span class="eq-int-pill">${escapeHtml(eq.intensityLabel)}</span>`
                         : '';
@@ -2165,7 +2732,7 @@
                         <div class="eq-info">
                             <div class="eq-loc-row">
                                 <div class="eq-loc" title="${escapeHtml(eq.location)}">${escapeHtml(eq.location)}</div>
-                                ${intPill}
+                                <div class="eq-pills">${regionPill}${intPill}</div>
                             </div>
                             <div class="eq-sub">
                                 <span>🕒 ${formatEqTime(eq.timeMs)}</span>
@@ -2180,13 +2747,13 @@
                 }).join('');
             }
 
-            async function loadEarthquakeData() {
+            async function loadEarthquakeData(isBackgroundPoll = false) {
                 const cutoffMs = Date.now() - 3 * 24 * 60 * 60 * 1000;
-                // 若有設定 CWA 授權碼，優先抓取中央氣象署顯著有感地震報告
+                // 若有設定 CWA 授權碼，優先抓取中央氣象署顯著與小區域有感地震報告
                 if (state.cwaKey) {
                     try {
                         const cwaEq = await fetchCwaEarthquakes(state.cwaKey, cutoffMs);
-                        renderEarthquakeUI(cwaEq);
+                        renderEarthquakeUI(cwaEq, isBackgroundPoll);
                         return;
                     } catch (e) {
                         // 失敗時自動降級使用 USGS 免費即時資料
@@ -2195,9 +2762,11 @@
 
                 try {
                     const usgsEq = await fetchUsgsEarthquakes(cutoffMs);
-                    renderEarthquakeUI(usgsEq);
+                    renderEarthquakeUI(usgsEq, isBackgroundPoll);
                 } catch (e) {
-                    renderEarthquakeUI({ items: [], source: '', error: true });
+                    if (!isBackgroundPoll) {
+                        renderEarthquakeUI({ items: [], source: '', error: true });
+                    }
                 }
             }
 
@@ -2671,15 +3240,114 @@
             }
 
             /* =================================================================
-               6. 畫面渲染與原生 SVG 互動圖表
+               6. 畫面渲染與原生 SVG 絲滑漸層光影互動圖表
                ================================================================= */
+            function clampVal(v, min, max) {
+                return Math.max(min, Math.min(max, v));
+            }
+
+            function computeMonotoneTangents(pts) {
+                const n = pts.length;
+                if (n < 2) return new Array(n).fill(0);
+                const d = [];
+                for (let i = 0; i < n - 1; i++) {
+                    const dx = pts[i + 1][0] - pts[i][0] || 1;
+                    d.push((pts[i + 1][1] - pts[i][1]) / dx);
+                }
+                const m = new Array(n).fill(0);
+                m[0] = d[0];
+                m[n - 1] = d[n - 2];
+                for (let i = 1; i < n - 1; i++) {
+                    m[i] = (d[i - 1] * d[i] <= 0) ? 0 : (d[i - 1] + d[i]) / 2;
+                }
+                for (let i = 0; i < n - 1; i++) {
+                    if (Math.abs(d[i]) < 1e-6) {
+                        m[i] = 0;
+                        m[i + 1] = 0;
+                    } else {
+                        const a = m[i] / d[i];
+                        const b = m[i + 1] / d[i];
+                        const h = Math.hypot(a, b);
+                        if (h > 3) {
+                            const t = 3 / h;
+                            m[i] = t * a * d[i];
+                            m[i + 1] = t * b * d[i];
+                        }
+                    }
+                }
+                return m;
+            }
+
+            function buildSmoothCurveSegments(pts, minY, maxY) {
+                const n = pts.length;
+                if (n === 0) return '';
+                if (n === 1) return `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+                const m = computeMonotoneTangents(pts);
+                let path = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+                for (let i = 0; i < n - 1; i++) {
+                    const x0 = pts[i][0], y0 = pts[i][1];
+                    const x1 = pts[i + 1][0], y1 = pts[i + 1][1];
+                    const dx = (x1 - x0) / 3;
+                    const cp1x = x0 + dx;
+                    const cp1y = clampVal(y0 + m[i] * dx, minY, maxY);
+                    const cp2x = x1 - dx;
+                    const cp2y = clampVal(y1 - m[i + 1] * dx, minY, maxY);
+                    path += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+                }
+                return path;
+            }
+
+            function buildSmoothAreaPath(pts, baselineY, minY, maxY) {
+                if (!pts.length) return '';
+                const curve = buildSmoothCurveSegments(pts, minY, maxY);
+                const last = pts[pts.length - 1];
+                const first = pts[0];
+                return `${curve} L ${last[0].toFixed(1)},${baselineY.toFixed(1)} L ${first[0].toFixed(1)},${baselineY.toFixed(1)} Z`;
+            }
+
+            function buildSmoothRibbonPath(upperPts, lowerPts, minY, maxY) {
+                if (!upperPts.length || upperPts.length !== lowerPts.length) return '';
+                const upperCurve = buildSmoothCurveSegments(upperPts, minY, maxY);
+                const revLower = [...lowerPts].reverse();
+                const m = computeMonotoneTangents(revLower);
+                let back = ` L ${revLower[0][0].toFixed(1)},${revLower[0][1].toFixed(1)}`;
+                for (let i = 0; i < revLower.length - 1; i++) {
+                    const x0 = revLower[i][0], y0 = revLower[i][1];
+                    const x1 = revLower[i + 1][0], y1 = revLower[i + 1][1];
+                    const dx = (x1 - x0) / 3;
+                    const cp1x = x0 + dx;
+                    const cp1y = clampVal(y0 + m[i] * dx, minY, maxY);
+                    const cp2x = x1 - dx;
+                    const cp2y = clampVal(y1 - m[i + 1] * dx, minY, maxY);
+                    back += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+                }
+                return `${upperCurve}${back} Z`;
+            }
+
+            function updateLocationStatusUI() {
+                const locEl = $('locDisplay');
+                const tagEl = $('gpsTag');
+                if (locEl) locEl.textContent = `${state.city} ${state.district}`;
+                if (tagEl) {
+                    if (state.gpsLocating) {
+                        tagEl.textContent = '📍 定位中…';
+                        tagEl.classList.remove('hidden');
+                    } else if (state.gpsActive) {
+                        tagEl.textContent = '📍 目前位置';
+                        tagEl.classList.remove('hidden');
+                    } else {
+                        tagEl.classList.add('hidden');
+                    }
+                }
+            }
+
             function renderUI(data) {
                 if (!data) return;
                 updateCurrentDateTime();
 
                 const now = new Date();
                 const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-                if ($('locDisplay')) $('locDisplay').textContent = `${state.city} ${state.district}`;
+                updateLocationStatusUI();
                 if ($('updateTime')) $('updateTime').textContent = data.isFallback ? `${hhmm} (備援)` : `${hhmm} 更新`;
                 if ($('footerNote')) $('footerNote').textContent = `資料來源：${data.sourceLabel}`;
 
@@ -2742,13 +3410,17 @@
                 if (!leftBox || !scrollBox || !rightBox || !hourly24 || !hourly24.hours.length) return;
 
                 const cTemp = getCssVar('--chart-temp');
-                const cTempFill = getCssVar('--chart-temp-fill');
+                const cTemp2 = getCssVar('--chart-temp-2');
                 const cRain = getCssVar('--chart-rain');
+                const cRain2 = getCssVar('--chart-rain-2');
                 const cGrid = getCssVar('--chart-grid');
                 const cText = getCssVar('--chart-text');
                 const cAccent = getCssVar('--accent');
+                const cDotStroke = getCssVar('--chart-dot-stroke');
+                const cPillBg = getCssVar('--chart-pill-bg');
+                const cPillText = getCssVar('--chart-pill-text');
 
-                const H = 164, padT = 16, padB = 26;
+                const H = 168, padT = 22, padB = 26;
                 const innerH = H - padT - padB;
                 const minT = Math.floor(Math.min(...hourly24.temps)) - 2;
                 const maxT = Math.ceil(Math.max(...hourly24.temps)) + 2;
@@ -2760,33 +3432,39 @@
                 const midT = Math.round((minT + maxT) / 2);
                 leftBox.innerHTML = `
                     <svg width="28" height="${H}" viewBox="0 0 28 ${H}" style="display:block;">
-                        <text x="24" y="${padT + 4}" text-anchor="end" font-size="9" fill="${cText}">${maxT}°</text>
-                        <text x="24" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="9" fill="${cText}">${midT}°</text>
-                        <text x="24" y="${padT + innerH + 3}" text-anchor="end" font-size="9" fill="${cText}">${minT}°</text>
+                        <text x="24" y="${padT + 4}" text-anchor="end" font-size="9" font-weight="600" fill="${cText}">${maxT}°</text>
+                        <text x="24" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="9" font-weight="600" fill="${cText}">${midT}°</text>
+                        <text x="24" y="${padT + innerH + 3}" text-anchor="end" font-size="9" font-weight="600" fill="${cText}">${minT}°</text>
                         <text x="14" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="${cText}">時</text>
                     </svg>
                 `;
 
                 rightBox.innerHTML = `
                     <svg width="30" height="${H}" viewBox="0 0 30 ${H}" style="display:block;">
-                        <text x="4" y="${padT + 4}" text-anchor="start" font-size="9" fill="${cRain}">100%</text>
-                        <text x="4" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="9" fill="${cRain}">50%</text>
-                        <text x="4" y="${padT + innerH + 3}" text-anchor="start" font-size="9" fill="${cRain}">0%</text>
+                        <text x="4" y="${padT + 4}" text-anchor="start" font-size="9" font-weight="600" fill="${cRain}">100%</text>
+                        <text x="4" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="9" font-weight="600" fill="${cRain}">50%</text>
+                        <text x="4" y="${padT + innerH + 3}" text-anchor="start" font-size="9" font-weight="600" fill="${cRain}">0%</text>
                     </svg>
                 `;
 
-                const W = 760, padX = 18;
+                const W = 760, padX = 22;
                 const stepX = (W - padX * 2) / Math.max(1, hourly24.hours.length - 1);
+                const baselineY = padT + innerH;
 
                 const tempPts = hourly24.temps.map((t, i) => [padX + i * stepX, yFromTemp(t)]);
                 const popPts = hourly24.pops.map((p, i) => [padX + i * stepX, yFromPop(p)]);
 
-                const tempLine = tempPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-                const tempArea = `${tempLine} ${tempPts[tempPts.length - 1][0].toFixed(1)},${padT + innerH} ${tempPts[0][0].toFixed(1)},${padT + innerH}`;
-                const popLine = popPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                const tempCurve = buildSmoothCurveSegments(tempPts, padT, baselineY);
+                const tempArea = buildSmoothAreaPath(tempPts, baselineY, padT, baselineY);
+                const popCurve = buildSmoothCurveSegments(popPts, padT, baselineY);
+                const popArea = buildSmoothAreaPath(popPts, baselineY, padT, baselineY);
 
                 const activeIdx = Math.min(state.selectedHourIdx, hourly24.hours.length - 1);
                 const activeX = padX + activeIdx * stepX;
+                const activeTempY = tempPts[activeIdx][1];
+                const pillW = 34, pillH = 16;
+                const pillX = clampVal(activeX - pillW / 2, 4, W - pillW - 4);
+                const pillY = Math.max(2, activeTempY - 24);
 
                 let xLabels = '';
                 let nodes = '';
@@ -2794,22 +3472,66 @@
                     const x = padX + i * stepX;
                     const isSel = i === activeIdx;
                     xLabels += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? cAccent : cText}">${h}</text>`;
-                    nodes += `
-                        <circle cx="${x.toFixed(1)}" cy="${tempPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.2'}" fill="${cTemp}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
-                        <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="${isSel ? '4.5' : '2.6'}" fill="${cRain}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
-                        <rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-hidx="${i}" />
-                    `;
+                    if (isSel) {
+                        nodes += `
+                            <circle cx="${x.toFixed(1)}" cy="${tempPts[i][1].toFixed(1)}" r="9.5" fill="${cTemp2}" opacity="0.22" />
+                            <circle cx="${x.toFixed(1)}" cy="${tempPts[i][1].toFixed(1)}" r="5.2" fill="${cTemp2}" stroke="${cDotStroke}" stroke-width="2" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="7.5" fill="${cRain}" opacity="0.20" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="4.2" fill="${cRain}" stroke="${cDotStroke}" stroke-width="1.8" />
+                        `;
+                    } else {
+                        nodes += `
+                            <circle cx="${x.toFixed(1)}" cy="${tempPts[i][1].toFixed(1)}" r="2.7" fill="${cTemp2}" stroke="${cDotStroke}" stroke-width="1.1" opacity="0.88" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="2.2" fill="${cRain}" opacity="0.72" />
+                        `;
+                    }
+                    nodes += `<rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-hidx="${i}" />`;
                 });
 
                 scrollBox.innerHTML = `
                     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;">
-                        <line x1="0" y1="${padT}" x2="${W}" y2="${padT}" stroke="${cGrid}" stroke-width="1" />
-                        <line x1="0" y1="${padT + innerH / 2}" x2="${W}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" />
-                        <line x1="0" y1="${padT + innerH}" x2="${W}" y2="${padT + innerH}" stroke="${cGrid}" stroke-width="1" />
-                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${padT + innerH}" stroke="${cAccent}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
-                        <polygon points="${tempArea}" fill="${cTempFill}" />
-                        <polyline fill="none" stroke="${cTemp}" stroke-width="2.4" stroke-linejoin="round" points="${tempLine}" />
-                        <polyline fill="none" stroke="${cRain}" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round" points="${popLine}" />
+                        <defs>
+                            <linearGradient id="hourlyTempStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="${cTemp}" />
+                                <stop offset="100%" stop-color="${cTemp2}" />
+                            </linearGradient>
+                            <linearGradient id="hourlyTempArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cTemp2}" stop-opacity="0.30" />
+                                <stop offset="65%" stop-color="${cTemp}" stop-opacity="0.08" />
+                                <stop offset="100%" stop-color="${cTemp}" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="hourlyRainStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="${cRain}" />
+                                <stop offset="100%" stop-color="${cRain2}" />
+                            </linearGradient>
+                            <linearGradient id="hourlyRainArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cRain}" stop-opacity="0.16" />
+                                <stop offset="100%" stop-color="${cRain2}" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="hourlyActiveBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cAccent}" stop-opacity="0" />
+                                <stop offset="35%" stop-color="${cAccent}" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="${cAccent}" stop-opacity="0.04" />
+                            </linearGradient>
+                            <filter id="hourlyLineGlow" x="-8%" y="-25%" width="116%" height="150%">
+                                <feGaussianBlur stdDeviation="2.1" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <line x1="0" y1="${padT}" x2="${W}" y2="${padT}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="2 4" />
+                        <line x1="0" y1="${padT + innerH / 2}" x2="${W}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="2 4" />
+                        <line x1="0" y1="${baselineY}" x2="${W}" y2="${baselineY}" stroke="${cGrid}" stroke-width="1" />
+                        <rect x="${(activeX - 10).toFixed(1)}" y="${padT}" width="20" height="${innerH}" rx="10" fill="url(#hourlyActiveBeam)" />
+                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${baselineY}" stroke="${cAccent}" stroke-width="1.2" stroke-dasharray="2.5 3" opacity="0.65" />
+                        <path d="${popArea}" fill="url(#hourlyRainArea)" />
+                        <path d="${tempArea}" fill="url(#hourlyTempArea)" />
+                        <path d="${popCurve}" fill="none" stroke="url(#hourlyRainStroke)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+                        <path d="${tempCurve}" fill="none" stroke="url(#hourlyTempStroke)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#hourlyLineGlow)" />
+                        <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="${pillH}" rx="8" fill="${cPillBg}" />
+                        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 11.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${cPillText}">${hourly24.temps[activeIdx]}°</text>
                         ${xLabels}
                         ${nodes}
                     </svg>
@@ -2838,15 +3560,22 @@
                 if (!box || !daily7 || !daily7.length) return;
 
                 const cMax = getCssVar('--chart-temp');
+                const cMax2 = getCssVar('--chart-temp-2');
                 const cMin = getCssVar('--chart-min');
+                const cMin2 = getCssVar('--chart-min-2');
                 const cRain = getCssVar('--chart-rain');
+                const cRain2 = getCssVar('--chart-rain-2');
                 const cGrid = getCssVar('--chart-grid');
                 const cText = getCssVar('--chart-text');
                 const cAccent = getCssVar('--accent');
+                const cDotStroke = getCssVar('--chart-dot-stroke');
+                const cPillBg = getCssVar('--chart-pill-bg');
+                const cPillText = getCssVar('--chart-pill-text');
 
-                const W = 400, H = 185, padL = 32, padR = 34, padT = 16, padB = 28;
+                const W = 400, H = 192, padL = 37, padR = 39, padT = 24, padB = 28;
                 const innerW = W - padL - padR;
                 const innerH = H - padT - padB;
+                const baselineY = padT + innerH;
 
                 const allTemps = daily7.flatMap(d => [d.maxT, d.minT]);
                 const minT = Math.floor(Math.min(...allTemps)) - 2;
@@ -2861,13 +3590,20 @@
                 const minPts = daily7.map((d, i) => [padL + i * stepX, yFromTemp(d.minT)]);
                 const popPts = daily7.map((d, i) => [padL + i * stepX, yFromPop(d.pop)]);
 
-                const maxLine = maxPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-                const minLine = minPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-                const popLine = popPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+                const maxCurve = buildSmoothCurveSegments(maxPts, padT, baselineY);
+                const minCurve = buildSmoothCurveSegments(minPts, padT, baselineY);
+                const ribbonPath = buildSmoothRibbonPath(maxPts, minPts, padT, baselineY);
+                const popCurve = buildSmoothCurveSegments(popPts, padT, baselineY);
+                const popArea = buildSmoothAreaPath(popPts, baselineY, padT, baselineY);
 
                 const midT = Math.round((minT + maxT) / 2);
                 const activeIdx = Math.min(state.selectedDayIdx, daily7.length - 1);
                 const activeX = padL + activeIdx * stepX;
+                const activeDay = daily7[activeIdx];
+                const pillText = `${activeDay.maxT}°/${activeDay.minT}°`;
+                const pillW = 48, pillH = 16;
+                const pillX = clampVal(activeX - pillW / 2, padL, W - padR - pillW);
+                const pillY = Math.max(2, maxPts[activeIdx][1] - 24);
 
                 let xLabels = '';
                 let nodes = '';
@@ -2875,29 +3611,79 @@
                     const x = padL + i * stepX;
                     const isSel = i === activeIdx;
                     xLabels += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? cAccent : cText}">${d.axisLabel}</text>`;
-                    nodes += `
-                        <circle cx="${x.toFixed(1)}" cy="${maxPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.5'}" fill="${cMax}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
-                        <circle cx="${x.toFixed(1)}" cy="${minPts[i][1].toFixed(1)}" r="${isSel ? '5.2' : '3.5'}" fill="${cMin}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
-                        <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="${isSel ? '4.5' : '3'}" fill="${cRain}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5" />
-                        <rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-didx="${i}" />
-                    `;
+                    if (isSel) {
+                        nodes += `
+                            <circle cx="${x.toFixed(1)}" cy="${maxPts[i][1].toFixed(1)}" r="9" fill="${cMax2}" opacity="0.22" />
+                            <circle cx="${x.toFixed(1)}" cy="${maxPts[i][1].toFixed(1)}" r="5" fill="${cMax2}" stroke="${cDotStroke}" stroke-width="2" />
+                            <circle cx="${x.toFixed(1)}" cy="${minPts[i][1].toFixed(1)}" r="9" fill="${cMin}" opacity="0.22" />
+                            <circle cx="${x.toFixed(1)}" cy="${minPts[i][1].toFixed(1)}" r="5" fill="${cMin}" stroke="${cDotStroke}" stroke-width="2" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="7" fill="${cRain}" opacity="0.18" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="4" fill="${cRain}" stroke="${cDotStroke}" stroke-width="1.6" />
+                        `;
+                    } else {
+                        nodes += `
+                            <circle cx="${x.toFixed(1)}" cy="${maxPts[i][1].toFixed(1)}" r="3.1" fill="${cMax2}" stroke="${cDotStroke}" stroke-width="1.2" />
+                            <circle cx="${x.toFixed(1)}" cy="${minPts[i][1].toFixed(1)}" r="3.1" fill="${cMin}" stroke="${cDotStroke}" stroke-width="1.2" />
+                            <circle cx="${x.toFixed(1)}" cy="${popPts[i][1].toFixed(1)}" r="2.4" fill="${cRain}" opacity="0.75" />
+                        `;
+                    }
+                    nodes += `<rect x="${(x - stepX / 2).toFixed(1)}" y="0" width="${stepX.toFixed(1)}" height="${H}" fill="transparent" class="svg-node" data-didx="${i}" />`;
                 });
 
                 box.innerHTML = `
                     <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; display:block;">
-                        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="${cGrid}" stroke-width="1" />
-                        <line x1="${padL}" y1="${padT + innerH / 2}" x2="${W - padR}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" />
-                        <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="${cGrid}" stroke-width="1" />
-                        <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" font-size="10" fill="${cText}">${maxT}°</text>
-                        <text x="${padL - 5}" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="10" fill="${cText}">${midT}°</text>
-                        <text x="${padL - 5}" y="${padT + innerH + 3}" text-anchor="end" font-size="10" fill="${cText}">${minT}°</text>
-                        <text x="${W - padR + 5}" y="${padT + 4}" text-anchor="start" font-size="10" fill="${cRain}">100%</text>
-                        <text x="${W - padR + 5}" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="10" fill="${cRain}">50%</text>
-                        <text x="${W - padR + 5}" y="${padT + innerH + 3}" text-anchor="start" font-size="10" fill="${cRain}">0%</text>
-                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${padT + innerH}" stroke="${cAccent}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7" />
-                        <polyline fill="none" stroke="${cMax}" stroke-width="2.5" stroke-linejoin="round" points="${maxLine}" />
-                        <polyline fill="none" stroke="${cMin}" stroke-width="2.5" stroke-linejoin="round" points="${minLine}" />
-                        <polyline fill="none" stroke="${cRain}" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round" points="${popLine}" />
+                        <defs>
+                            <linearGradient id="weeklyMaxStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="${cMax}" />
+                                <stop offset="100%" stop-color="${cMax2}" />
+                            </linearGradient>
+                            <linearGradient id="weeklyMinStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="${cMin}" />
+                                <stop offset="100%" stop-color="${cMin2}" />
+                            </linearGradient>
+                            <linearGradient id="weeklyRibbonFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cMax2}" stop-opacity="0.18" />
+                                <stop offset="100%" stop-color="${cMin}" stop-opacity="0.14" />
+                            </linearGradient>
+                            <linearGradient id="weeklyRainStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="${cRain}" />
+                                <stop offset="100%" stop-color="${cRain2}" />
+                            </linearGradient>
+                            <linearGradient id="weeklyRainArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cRain}" stop-opacity="0.13" />
+                                <stop offset="100%" stop-color="${cRain2}" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="weeklyActiveBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="${cAccent}" stop-opacity="0" />
+                                <stop offset="35%" stop-color="${cAccent}" stop-opacity="0.20" />
+                                <stop offset="100%" stop-color="${cAccent}" stop-opacity="0.04" />
+                            </linearGradient>
+                            <filter id="weeklyLineGlow" x="-8%" y="-25%" width="116%" height="150%">
+                                <feGaussianBlur stdDeviation="2.0" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="2 4" />
+                        <line x1="${padL}" y1="${padT + innerH / 2}" x2="${W - padR}" y2="${padT + innerH / 2}" stroke="${cGrid}" stroke-width="1" stroke-dasharray="2 4" />
+                        <line x1="${padL}" y1="${baselineY}" x2="${W - padR}" y2="${baselineY}" stroke="${cGrid}" stroke-width="1" />
+                        <text x="${padL - 9}" y="${padT + 4}" text-anchor="end" font-size="10" font-weight="600" fill="${cText}">${maxT}°</text>
+                        <text x="${padL - 9}" y="${padT + innerH / 2 + 3}" text-anchor="end" font-size="10" font-weight="600" fill="${cText}">${midT}°</text>
+                        <text x="${padL - 9}" y="${baselineY + 3}" text-anchor="end" font-size="10" font-weight="600" fill="${cText}">${minT}°</text>
+                        <text x="${W - padR + 8}" y="${padT + 4}" text-anchor="start" font-size="10" font-weight="600" fill="${cRain}">100%</text>
+                        <text x="${W - padR + 8}" y="${padT + innerH / 2 + 3}" text-anchor="start" font-size="10" font-weight="600" fill="${cRain}">50%</text>
+                        <text x="${W - padR + 8}" y="${baselineY + 3}" text-anchor="start" font-size="10" font-weight="600" fill="${cRain}">0%</text>
+                        <rect x="${(activeX - 11).toFixed(1)}" y="${padT}" width="22" height="${innerH}" rx="11" fill="url(#weeklyActiveBeam)" />
+                        <line x1="${activeX.toFixed(1)}" y1="${padT}" x2="${activeX.toFixed(1)}" y2="${baselineY}" stroke="${cAccent}" stroke-width="1.2" stroke-dasharray="2.5 3" opacity="0.65" />
+                        <path d="${popArea}" fill="url(#weeklyRainArea)" />
+                        <path d="${ribbonPath}" fill="url(#weeklyRibbonFill)" />
+                        <path d="${popCurve}" fill="none" stroke="url(#weeklyRainStroke)" stroke-width="1.9" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+                        <path d="${maxCurve}" fill="none" stroke="url(#weeklyMaxStroke)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#weeklyLineGlow)" />
+                        <path d="${minCurve}" fill="none" stroke="url(#weeklyMinStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#weeklyLineGlow)" />
+                        <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="${pillH}" rx="8" fill="${cPillBg}" />
+                        <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 11.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${cPillText}">${pillText}</text>
                         ${xLabels}
                         ${nodes}
                     </svg>
@@ -3000,6 +3786,11 @@
                 document.documentElement.setAttribute('data-theme', themeName);
                 safeStorage.set('tw_weather_theme', themeName);
                 if ($('themeSelect')) $('themeSelect').value = themeName;
+                const metaTheme = $('themeColorMeta');
+                if (metaTheme) {
+                    const tc = getCssVar('--theme-color');
+                    if (tc) metaTheme.setAttribute('content', tc);
+                }
                 if (state.lastData) {
                     renderHourlySvg(state.lastData.hourly24);
                     renderWeeklySvg(state.lastData.daily7);
@@ -3019,6 +3810,90 @@
                 return best;
             }
 
+            function setGpsLocatingState(isLocating) {
+                state.gpsLocating = isLocating;
+                const gpsBtn = $('gpsBtn');
+                if (gpsBtn) gpsBtn.classList.toggle('locating', isLocating);
+                updateLocationStatusUI();
+            }
+
+            function locateCurrentPosition(options = {}) {
+                const { isStartup = false } = options;
+                if (!navigator.geolocation) {
+                    if (isStartup) {
+                        loadWeatherData();
+                    } else {
+                        showToast('此瀏覽器不支援定位，請直接選擇縣市與區鄉鎮');
+                    }
+                    return;
+                }
+
+                setGpsLocatingState(true);
+                if (!isStartup) {
+                    showToast('正在取得您的所在位置...');
+                }
+
+                let fallbackLoaded = false;
+                let fallbackTimer = null;
+                if (isStartup) {
+                    // 若定位授權對話框停留過久，2.5 秒後先載入預設/上次地點，待定位成功後立刻自動切換更新
+                    fallbackTimer = setTimeout(() => {
+                        if (!fallbackLoaded && state.gpsLocating) {
+                            fallbackLoaded = true;
+                            loadWeatherData();
+                        }
+                    }, 2500);
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    pos => {
+                        if (fallbackTimer) clearTimeout(fallbackTimer);
+                        const exactLat = pos.coords.latitude;
+                        const exactLon = pos.coords.longitude;
+                        const near = findNearestLocation(exactLat, exactLon);
+
+                        state.city = near.city;
+                        state.district = near.district;
+                        if ($('citySelect')) $('citySelect').value = state.city;
+                        populateDistricts(state.district);
+
+                        // 保留實際 GPS 精準經緯度抓取在地氣象與空品
+                        state.lat = exactLat;
+                        state.lon = exactLon;
+                        state.gpsActive = true;
+                        setGpsLocatingState(false);
+
+                        safeStorage.set('tw_weather_city', state.city);
+                        safeStorage.set('tw_weather_dist', state.district);
+
+                        showToast(isStartup
+                            ? `📍 已自動定位至 ${state.city} ${state.district}`
+                            : `📍 已定位至 ${state.city} ${state.district}`);
+                        loadWeatherData();
+                        if (state.ntpcDisasterResult) renderNtpcDisasterUI(state.ntpcDisasterResult);
+                    },
+                    () => {
+                        if (fallbackTimer) clearTimeout(fallbackTimer);
+                        state.gpsActive = false;
+                        setGpsLocatingState(false);
+                        if (isStartup) {
+                            if (!fallbackLoaded) {
+                                fallbackLoaded = true;
+                                loadWeatherData();
+                            }
+                            showToast(`無法自動定位，已顯示 ${state.city} ${state.district}`);
+                        } else {
+                            showToast('無法取得定位權限，請透過下拉選單選擇地點');
+                        }
+                    },
+                    {
+                        enableHighAccuracy: !isStartup,
+                        timeout: isStartup ? 8000 : 10000,
+                        maximumAge: isStartup ? 180000 : 0
+                    }
+                );
+            }
+
             function bindEvents() {
                 const themeSel = $('themeSelect');
                 if (themeSel) {
@@ -3029,7 +3904,9 @@
                 if (citySel) {
                     citySel.addEventListener('change', e => {
                         state.city = e.target.value;
+                        state.gpsActive = false;
                         populateDistricts('');
+                        updateLocationStatusUI();
                         safeStorage.set('tw_weather_city', state.city);
                         safeStorage.set('tw_weather_dist', state.district);
                         loadWeatherData();
@@ -3040,7 +3917,9 @@
                 const distSel = $('districtSelect');
                 if (distSel) {
                     distSel.addEventListener('change', e => {
+                        state.gpsActive = false;
                         populateDistricts(e.target.value);
+                        updateLocationStatusUI();
                         safeStorage.set('tw_weather_city', state.city);
                         safeStorage.set('tw_weather_dist', state.district);
                         loadWeatherData();
@@ -3050,42 +3929,21 @@
 
                 const gpsBtn = $('gpsBtn');
                 if (gpsBtn) {
-                    gpsBtn.addEventListener('click', () => {
-                        if (!navigator.geolocation) {
-                            showToast('此瀏覽器不支援定位，請直接選擇縣市與區鄉鎮');
-                            return;
-                        }
-                        showToast('正在取得您的所在位置...');
-                        navigator.geolocation.getCurrentPosition(
-                            pos => {
-                                const near = findNearestLocation(pos.coords.latitude, pos.coords.longitude);
-                                state.city = near.city;
-                                state.district = near.district;
-                                state.lat = near.lat;
-                                state.lon = near.lon;
-                                if ($('citySelect')) $('citySelect').value = state.city;
-                                populateDistricts(state.district);
-                                safeStorage.set('tw_weather_city', state.city);
-                                safeStorage.set('tw_weather_dist', state.district);
-                                showToast(`已定位至 ${state.city} ${state.district}`);
-                                loadWeatherData();
-                                if (state.ntpcDisasterResult) renderNtpcDisasterUI(state.ntpcDisasterResult);
-                            },
-                            () => {
-                                showToast('無法取得定位權限，請透過下拉選單選擇地點');
-                            },
-                            { timeout: 6000 }
-                        );
-                    });
+                    gpsBtn.addEventListener('click', () => locateCurrentPosition({ isStartup: false }));
+                }
+
+                const eqNotifyBtn = $('eqNotifyBtn');
+                if (eqNotifyBtn) {
+                    eqNotifyBtn.addEventListener('click', toggleEqNotification);
                 }
 
                 const refreshBtn = $('refreshBtn');
                 if (refreshBtn) {
                     refreshBtn.addEventListener('click', () => {
-                        showToast('正在更新最新氣象與災訊資料...');
+                        showToast('正在更新最新氣象、地震與災訊資料...');
                         loadWeatherData();
                         loadMapImage(state.activeMap);
-                        loadEarthquakeData();
+                        loadEarthquakeData(false);
                         loadNtpcDisasterData(true);
                     });
                 }
@@ -3133,13 +3991,13 @@
                         settingsModal.classList.remove('open');
                         showToast(state.cwaKey ? '已儲存 CWA 授權碼，更新中...' : '已切換為 Open-Meteo 免費資料來源');
                         loadWeatherData();
-                        loadEarthquakeData();
+                        loadEarthquakeData(false);
                     });
                 }
             }
 
             /* =================================================================
-               9. 啟動初始化
+               9. 啟動初始化 (開啟即自動定位並擷取最新資訊)
                ================================================================= */
             document.addEventListener('DOMContentLoaded', () => {
                 try {
@@ -3147,23 +4005,31 @@
                     state.city = safeStorage.get('tw_weather_city', '新北市');
                     state.district = safeStorage.get('tw_weather_dist', '新莊區');
                     state.cwaKey = safeStorage.get('tw_weather_cwa_key', '');
+                    state.eqNotifyEnabled = safeStorage.get(EQ_NOTIFY_STORAGE_KEY, '0') === '1';
 
                     applyTheme(state.theme);
                     populateCities();
+                    updateEqNotifyButton();
                     bindEvents();
+
+                    // 註冊 PWA Service Worker (支援離線與系統通知)
+                    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+                        navigator.serviceWorker.register('./sw.js').catch(() => {});
+                    }
 
                     // 立即同步渲染備援畫面，確保 0.1 秒內完整呈現
                     const initialData = buildFallbackData();
                     state.lastData = initialData;
                     renderUI(initialData);
 
-                    // 定時更新目前日期時間 (每 30 秒)
+                    // 定時更新目前日期時間 (每 30 秒) 與背景地震監測 (每 3 分鐘)
                     setInterval(updateCurrentDateTime, 30000);
+                    setInterval(() => loadEarthquakeData(true), 180000);
 
-                    // 背景非同步載入真實 API 與圖資
-                    loadWeatherData();
+                    // 開啟網頁立即自動定位目前位置並擷取在地氣象；同步載入圖資、地震與新北災訊
+                    locateCurrentPosition({ isStartup: true });
                     loadMapImage('satellite');
-                    loadEarthquakeData();
+                    loadEarthquakeData(false);
                     loadNtpcDisasterData();
                 } catch (err) {
                     console.error('應用程式初始化異常:', err);
