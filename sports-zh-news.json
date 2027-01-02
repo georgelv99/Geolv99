@@ -1,0 +1,1061 @@
+{
+  "version": 2,
+  "updatedAt": "2027-01-02T16:10:51Z",
+  "source": "Google News TW (zh-Hant)",
+  "sports": {
+    "nba": [
+      {
+        "title": "NBA／領綠衫軍14連勝 喬治自嘲：這過氣的打得不錯",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxNR0xLaWJvd2I1T2hlbTM1bDRjbWNRdVYzRzlaMTlmOGc3YlFReS1wV3dIajliOUdmZmFhcHNTNEhCdEtXTGlkcFlKOXpaSzlUTmJKR0o4NHpWV3NnT1NkOEVjS3lNdF9wXzQ0Zk11UmJtaVBxNDJQdjJkQ1VCX3hfZG1GbmZkbVR3aHVQRmRCMVVLeGxEWnEwbWs3eXl3X21DVDZCWGdmU2FDbTF4cVpncFdSTTRZV2dRWUR1b1hNcmVVWi1vVlI5THpkWHhKN0I0aHVhMlVJZHdzTU4tNFNEZm1iTlZJMDlQTFdOcnpnY0xibzlIVzZMMTNpckYxVEV4QWxZNXNfX3JPQnNsQkZlVXBrb1Y4VnNxV2tmanJUX1EyZ2VaZ0pDTUs5b2ZhRW5tbWI2TjhGSGw0MlM3VmlJ?oc=5",
+        "pubDate": "2027-01-02T14:26:46Z",
+        "desc": "",
+        "entities": [
+          "player:george"
+        ],
+        "topics": [
+          "topic:streak"
+        ],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／42歲首戰 詹姆斯再用大三元寫紀錄",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNa1VWNVluYklpX05RYkdnSk9qNEROVnl5aV95M2g0QzFTUjhyODFmMnY1cGlUa1RXM2REQndFeDZScVlmQkJNSElMQUhlZmlGT2p1N2VSZzZ5M2lHUEZnQmQxZk5GeTh6Yk9FX2lScHlqTWpWQ1RCN2VNOVM2STNLa09BeXBsX1hfRzdLazZSUGtva1hGb1F2OEZPeENvMjlMUmNXc2hSZmhVMXk5bzFQU1BLX1VDcW9FUnItTi1nWWJHUVhaSnN6MU9YLWIxZlFEdUpZTXNaczZLSk9kOE04ekNRRHZtc1YzRWhhdS1lMHpmcEtTekM5WjdiWDBSN29md1N1ZlplQTlsLUNXdXc?oc=5",
+        "pubDate": "2027-01-02T12:58:06Z",
+        "desc": "",
+        "entities": [
+          "player:lebron"
+        ],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》歐陸雙星夢幻合體？ O'Neal爆料：聽說Jokic可能轉戰湖人搭檔Doncic",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxNN0ZSbjVLOHo2Y2ptNUF1N1cwYmY4bG9ZN3VJajRPV21QTmZBYmxQbHhyOEZWZzBWbUw3Ulc1ZVdaclloY0lDVUJ3aDNxU1B3Q0swamxTU010OGU5QmtrbElVcURZTmxjQlNSeFo2NzR3bEZBOHNnelhMZ1Nkd200LTFVQ1NPVjRZU3lEOWFDdVJjLUs4Zk8zMVFRdVFwTE12YklyVm1xVnJIbXdLbUNPZ3JYaUczeElZUVc5TDhweHZBQkpWRVh0anVIYXhvYWtRRkViV1B0cnRXajhXSnVjcDk0Rnc2WHc1SEV1X2pxZTllT1dYS1JtQTk4QzZLNzVsSlAxRkU2Z1ZGZTlnYlNlanFhemszbGdIR3BleWVBSXpiOTVINWF0bnhwaWxOeUMxd2pDU0VEaHdPNVRPYWIzekxNY05zLUZwOVRwOHM4c1ZXYXk2ek5XZW9zOTVEQmFnak1ZbGpsSHNtdEtVY3ZZN2RnOUpDaHl3RDEwM0tCTUthSlNiN1JZSHdoOA?oc=5",
+        "pubDate": "2027-01-02T11:30:40Z",
+        "desc": "",
+        "entities": [
+          "team:lakers",
+          "player:doncic",
+          "player:jokic"
+        ],
+        "topics": [],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／甘願放棄6.62億薪資 波爾辛吉斯將與巫師談買斷",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43bElsTlE1Sy1VdHY1LTljcWIyaWl2RThSVFNrUHNLcUxXWXhnckhGREpONVdGVEZDS012X01DOWQ0Q3FZcmwtTXF4OGM5MlZt0gFWQVVfeXFMTlRYbG5FT0p3WDRYbFYwMXNyUHp5V0RWYVo3Q2tiU3ZNS045Q0hYc2dxT09JRHl6cTlNUWtLWmRlbEdROU52aExRcmxCSWtFR2tac1JoZ3c?oc=5",
+        "pubDate": "2027-01-02T11:12:58Z",
+        "desc": "",
+        "entities": [
+          "team:wizards",
+          "player:porzingis"
+        ],
+        "topics": [
+          "topic:buyout"
+        ],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／戴維斯想找個家 空出格林背號以示尊重",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQbkgzRS1HdEFnV2Z6SU5zWDZfVWVUT0RSdFBRV3pCLUVscXpIV2JVQVo1RVdQaFdtWnlPVUhWclNUNGVmc3dUclJaWmk1cjFtNGVmVDJIbXhvZjU3RzdSVWZjYVZ4RjYwRF8xNjgyWTRzWXc0ZkdiendCcWZ0Q1htaTc5ZmptLWZTR05YbGVPVjcxWWpRTldsd1Q3cWdBRHRVemNzRzJUNWZsd2x5aWZ0ZmlrMWJjRENsVzJocGEtRzBNcHQxM2FPNlN1SHN5a1BsdlRGM0pINEhoQWZFMGJRa0xud0NIc1RQbGtqRUpNMGk3U09xMlRJR1V5NUkzMFkySVplYXp6M2Q2Y1JxWjZOYjZxbGdNSlJGYkNTQWU3SnlZZktpNU1wTnltdG05VGM?oc=5",
+        "pubDate": "2027-01-02T11:09:25Z",
+        "desc": "",
+        "entities": [
+          "player:draymond",
+          "player:davis"
+        ],
+        "topics": [],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／飛速達標全能數據 巫師19歲狀元追平唐西奇神紀錄",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxQRUhLeXB1ODVuZTIyNVhRSmdKb3RfRUlVWTRlTUIwMlpwamh1bFo2QXEyR1VXSkdsZEdhcGpZRUFVMk5keG9wVEdSM2VreWtWWjRhOGs2VVlfLUZBUUdWSElfcFdSNDNCRE82SHAwSDF3MEVBUVJtOHVPZW16c1hrdHdfUkN5Um5kcTZaRlNPbURGWW1uMVpwWDJheUNwZjBZbG12VG9zNDc5THhadkJtWi1fajRScnNnVXZmSXFQaWt0dElESEVMWXhTbDNYS3F5VkY1ZFRiRS01bzlvZEJkWXdHOTJ4S2MwOUV3dTMxX2ZCeUxfV3A1MEVmLUdkdDZTYUI3Rm9VOUFyeUhINzlIM1ZFUXQwYTQzNjdsYlpCWExZdXNYbDBqcUpwbFFqOUwxdHd5bUhsZVhfeUJRWUsyZDZzdlhvYXpTM2dRYTFMWGlwOC1DSW8tUDNGcjBPemJlcmc?oc=5",
+        "pubDate": "2027-01-02T11:03:41Z",
+        "desc": "",
+        "entities": [
+          "team:wizards",
+          "player:doncic"
+        ],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 78,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA｜柯瑞還在消化格林交易案 柯爾：沒他就沒冠軍戒",
+        "source": "知新聞",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjUDBxM3lUblJmTW1id0tyTnU2WUFlaTFDenZVTGdHRkZmZ2x0V043V2NLRFdmVGRZRXpnU0hUNmRqallFUEp1NzhSLTl2bVh3RDRxa0Qzcm5JQ0h6RE1WOXZJSmRVZ09ZX2dtakNiZw?oc=5",
+        "pubDate": "2027-01-02T08:59:00Z",
+        "desc": "",
+        "entities": [
+          "player:curry",
+          "player:draymond",
+          "player:kerr"
+        ],
+        "topics": [
+          "topic:trade",
+          "topic:champion"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "【NBA】Booker振作改寫隊史紀錄 重拾頂尖得分手本色率太陽走出低潮",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi4ANBVV95cUxPaEdwWnQ0a0RKa3lPVzY3Ymx5blZLaUJRUGJTMDlhREZwcDNhR1dVMmUyOWh1U1h4OTRZbW5tck1RZTc1eFlVeGkwY1Y0SmFIOUV0dk5feldnUV9BU0RSQ09EOHBVQ1hnUTlTQm1weFZXLWVEclV0ckd3U3FNWTU3RWkzZlRsN0R3VG1KdllMeXhtbTBCNTdsMkswZjVndkdWOFFtX1k4M2Y5V3dsbm9fSVJIRlFfZFJPdU04OUctTFpzd21wUWgtX01DSldqX0ZoNWF6XzNqZ1BMRHp0U1BaWGhpOS1TNEEwc01TOFlINDREbGp5TUIwX3Izc0NoMU93WHJnWGh4Yy1NUmlsYVAzdkthMXV4TW9KdEh6aXVieGY1WDB1QXpMYnhRb0JLZl9CTlJET3dQZ0FwX0IxZlZTS01PZjdPN1Frd2xJejZLX3A3VjNqMU1VWVdoMWVLdTJkLXZjU2RuSmVhMkZ1LXNXNVBuTi1uQTBSb1hXdFZkR0JGdG5wTGJwU0VKNzFBdWxoMlFNMEVpZEphSVNaLV9KVWlIN2hHSGRIXzFCXzVMOFI4eFJHLWR6bHk1SGNXM0REVXhuYmRGMXNjelNRYVdUaWFxQ3QwMkhZYzBJVDNYRlg?oc=5",
+        "pubDate": "2027-01-02T05:22:22Z",
+        "desc": "",
+        "entities": [
+          "team:suns",
+          "player:booker"
+        ],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／暴龍21歲新星繳史詩級數據！超越保羅紀錄 比肩籃球之神喬丹",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5vLTd0N2R4cFJfY2V1NkNCSEFqdkJxZDBxcmNLWnhIWEhoMmYxZ2Rpd2xaNmM5RmExbldjZWxsTTc5NXJaU0hYTjhFUndXc0Fz0gFWQVVfeXFMTWxJdW8yTlhvUzJGaVAycDlJMW5tc3lrSnV1S0ZsY3AydFZpeTg0bnhKR1B5TEExUnVlNmFKSmdLYnlINi1JT2VHYjlTT3p3cWdsbGtTa1E?oc=5",
+        "pubDate": "2027-01-02T04:54:29Z",
+        "desc": "",
+        "entities": [
+          "team:raptors"
+        ],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》根本不用交易補強？ 湖人211公分中鋒締造代表作吐心聲",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44bklveGlKb2NSUS16b2tfb2ExZFlJUGhDTF96SXhIXy11Vm9uRzh0S1cwZ19QcFh0c0gzcDE4amppMVFnSjNFWHUyWWIyUFdhRVNtRS1MVWo2RGZRWUJvcNIBZkFVX3lxTE9OdXVOY0o2OVlHQ0tqZkVrXzJkSHBfZnRRMGRkaXhpOXVUVktCam1SNElQeGZsZDYzNkZtbWxBdEVZSWRUVnROUWZ5V3hhNGsyTDRkZTBCRXRyZ3QtTHY4OXc1dHVIZw?oc=5",
+        "pubDate": "2027-01-02T03:24:00Z",
+        "desc": "",
+        "entities": [
+          "team:lakers"
+        ],
+        "topics": [
+          "topic:trade"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》國王莫瑞左腳踝滑囊炎復出難掩無奈親見手術醫師尋根源",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE43VnUwUkxoWVlISjUwSW9BYjdjYnpPVnNrYzN1Q0JldjFpTkNZNHhOUkpEN1JlY19idE1tV0hfeWt1dVVnWXc?oc=5",
+        "pubDate": "2027-01-02T03:05:00Z",
+        "desc": "",
+        "entities": [
+          "team:kings"
+        ],
+        "topics": [
+          "topic:injury"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／哈波差1籃板大三元不介意 馬刺輕鬆打爆來不及換血的巫師",
+        "source": "世界新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oczdxODgxR1lONnl0TF9DNUdDdTBuZ0RCaGFrdm90enlBa3JjSDR3UjA0S2xSMkhZSkVXLWk4Rm5FcGFEMDZGeWdvNXpBWjY2WlRCWjFSc0djdlE5bUs5NXl30gFnQVVfeXFMTld0dUE0T2hjRHZFam12QUNlbUtZaVhOVkxscTgzM1kzb3RPbUtQN2lCdXJQQXkyenlza0NZYVlQeERuZGJZOV9WVlJXSTRXd0g2Qm1rSFRlTXBxM0hEdTJGMUh6Y1hpcw?oc=5",
+        "pubDate": "2027-01-02T02:50:03Z",
+        "desc": "",
+        "entities": [
+          "team:spurs",
+          "team:wizards"
+        ],
+        "topics": [],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》Harper準大三元馬刺8連勝遙遙領先全聯盟",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE42UklVdWplLWdlOThEZ2hxR2VCUlhESGVuRlJ4WDlvRnRjM2JFVUlQaUItbU4xaWlKZ2lLclltbTBxX2pOaHc?oc=5",
+        "pubDate": "2027-01-02T01:19:36Z",
+        "desc": "",
+        "entities": [
+          "team:spurs"
+        ],
+        "topics": [
+          "topic:streak"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》遭勇士總管砲轟超不負責任！冠軍長人被交易後發聲：老實說...",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5fZnpVbVMyZ2tnLV9mN3dad2JZOWVDVy1SWDI1R2VCbWlwangtR0pkdjVvUXpVZlU4QnBOVnQyRGx3MXJ2aVo5aG01QnhIUlJIbXdYbWVrNGVjS3dadllzQdIBZkFVX3lxTE9XT1dqUktRX2RTTnloQXNHREM4U2pDLXlGXzcxdDIzakFhNTF2SXhuUDNBLXNlX09QdHV2S0pxaEN2NmFDYmc2TXFVZVoybUdRSnlPXzNGTnFOOVlaQXZsNGlRbkpQdw?oc=5",
+        "pubDate": "2027-01-02T00:03:00Z",
+        "desc": "",
+        "entities": [
+          "team:warriors"
+        ],
+        "topics": [
+          "topic:trade",
+          "topic:champion"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》勇士總經理痛批KP 簽約卻不履行義務很糟糕",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1EcEpnZEFnN0RRVmtxZUJVMGZLZnhIbHRDdTd4UEQ3Wk9mYlB1dTh0ZTQ4LWc5YmhGbm5NMGZOSm53THhMQlE?oc=5",
+        "pubDate": "2027-01-01T23:14:05Z",
+        "desc": "",
+        "entities": [
+          "team:warriors"
+        ],
+        "topics": [
+          "topic:contract"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／Caleb Wilson 傷癒復出第3戰11投僅1中！公牛吞下3連敗，總教練直言：「他不像平常的自己」",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9fOTJIdVVlTDdqSzkybXBfYU1jclJfMFJhMlBVVTk0aHo1ODEtTFl1d1Fici1aRmpORFJkMllYSHppcjRWZEJGdTcyNS0?oc=5",
+        "pubDate": "2027-01-02T15:32:55Z",
+        "desc": "",
+        "entities": [
+          "team:bulls"
+        ],
+        "topics": [
+          "topic:injury",
+          "topic:boss"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA》「各隊越來越肆無忌憚」 單場7失誤的杜蘭特直言遭到3人包夾",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxNU1qTS1LOG9pcEJZWG94dU1SRHdWeDVGMVFFTzBVcERXd1hzVVpIX3djWDBKdmlZOUVTemFNWXJfeGUweGN0ZUt3MHZSYnl6b3hBcWo2aGh3SUswMjFfNdIBZkFVX3lxTE95Ti1SLXZkZlZXd0VTR2FzV3R1ZWs1VjRQLU93eXplYzh1MTJNdHhEZXBWSVJ3TTdVQTAzUHo0dUFHWTA1U2xxQlpweGVIckJOTkZWcTlJZTRfNnBTRXVOVUMtekxPUQ?oc=5",
+        "pubDate": "2027-01-02T13:47:00Z",
+        "desc": "",
+        "entities": [
+          "player:durant"
+        ],
+        "topics": [],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "前狀元Risacher感謝被交易！親曝獨行俠教練肯花時間教！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9iR21JY2N6VkgteVNjQWVwVGE5am9WSTZrNTRldlk5OXN0dVFqZWE5X0VsS0VvZFNWanExSENyUjc4dUJVYzJyRmgtQWI?oc=5",
+        "pubDate": "2027-01-02T12:41:03Z",
+        "desc": "",
+        "entities": [
+          "team:mavericks",
+          "player:risacher"
+        ],
+        "topics": [
+          "topic:trade",
+          "topic:boss"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "愛德華茲右膝術後復出目標2月初！灰狼不催他，100%健康才放行！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DS0tIUzdyaU0ycEs3aDZLcFJUU3BHNXpmVjgtVnBjdGlrd2Q0aklCY2dUeGhXM2NDX2hYNVh1VGpESjMyb3JOQkF4UkY?oc=5",
+        "pubDate": "2027-01-02T12:17:12Z",
+        "desc": "",
+        "entities": [
+          "team:timberwolves",
+          "player:edwards"
+        ],
+        "topics": [
+          "topic:injury"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA／溫班亞瑪破隊史紀錄 馬刺逆轉黃蜂 2026年拿了81勝居冠",
+        "source": "世界新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBQM3FoTkVqY2d6Z0tVdDRsVktFWWNDZnE4ZmRDYTAwaXYyQnMyWW9JOFE2SEZZakRwZ1lMdEItaDJibmhJYTU2bXFibFV1RTZmNGgwVGp1bUw4V0VoYXlaNFRB0gFnQVVfeXFMUC1CaWNpZ0JZTHhzbDB4ZkN0cGwybXI1VmxJQm05eXZrdzBBeE1kVWc3aFhKeFBYWFcwc013d1VpdXlyVlQ3RldKci1JNkdycHR4cFFYcmJJTlhaLW52UEhNX040UXNSTQ?oc=5",
+        "pubDate": "2027-01-01T04:58:22Z",
+        "desc": "",
+        "entities": [
+          "team:spurs",
+          "team:hornets",
+          "player:wembanyama"
+        ],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA／隊友受傷卻與布克有說有笑惹議 馬克西澄清：沒看清犯規動作",
+        "source": "世界新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ZX0trN1Uxd2JiRFBqcEI2N2lOZHhVeEtUcXVxRm5RdHpvbno3UjVxeHV5ME01ZGNjVWE4TVhKS1dkVVJHMW5mMTBMbjN2eEhoYmRxSWlUakhJWGNYTXM3OU9B0gFnQVVfeXFMUF9SQmZkMk8xako1dGJOcFhYdm1IQm02UTNxWkFRLTVSYjdndEtITFBydnM3eHFvc3lnaVo2SElpdFJPMDRQTTFxZTlOSnpLUTlXMWJNaDFYUFhjN0dOckVDMy12S2pZMA?oc=5",
+        "pubDate": "2027-01-01T03:11:25Z",
+        "desc": "",
+        "entities": [
+          "player:booker",
+          "player:maxey"
+        ],
+        "topics": [
+          "topic:injury",
+          "topic:foul"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》永遠感恩勇士宣布退休Green背號",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5uVGUzQzVfbEdyeXNELVJxY3pPdGZmWEc2Q2RkY3YtNlY0VWhyejEwTUdpcTNTVlRmMk1uNFk0YjhHVjhILUE?oc=5",
+        "pubDate": "2027-01-01T01:49:24Z",
+        "desc": "",
+        "entities": [
+          "team:warriors"
+        ],
+        "topics": [
+          "topic:retire_jersey"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "NBA》Buss將撤告湖人收購協議成功簽約",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE92a2dhNm80bzVZSTJXNG9DaHAwOUN2N3BmYWJIbmJIeENNT09HaHRvWmFhazdCa1FrLVlLV0xJLUc4c1Zxd1E?oc=5",
+        "pubDate": "2026-12-31T23:18:19Z",
+        "desc": "",
+        "entities": [
+          "team:lakers"
+        ],
+        "topics": [
+          "topic:contract",
+          "topic:acquisition"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "中職》詹子賢自嘲不懂籃球 但這些中信兄弟隊友聊球像籃球之神",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1TdUlEdVBpUzBVNFVaMHZNVWFVekduN3ZiVndPZVZhRm5FVy13MmduZzVuM0VISEhlaGJSMEdrSjVjZ3BSTVY4TERSVDBRd2EwTXV2bGsyeXd1STAwdEcyONIBZkFVX3lxTFBacUQ5akF1aUdzV3ZPbGVydTZ2Q2FCaTFaZmlvcm40MThPYVBuMVZQaDJXVzJid3FsSW0xeHhLWHFFX2tlRV9iN0VNRlVDSjE3eE53QTNFWmF1MEhGRHpTRVRWcVJPZw?oc=5",
+        "pubDate": "2027-01-02T09:25:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "籃球》台灣男籃主帥難產 許晉哲認為不急盼找出最合適人選",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54YmVNWHBWRGxNMkhaOGQ0eFNkZ2ZoM2VfQTZBNm0xdWlteWRMM0NBUGprVU5DUmFNbDJNZWVPWDNTMnhWODhqYkJDdVRPeXBhQkhESm9kRVREbVU2aGZGTdIBZkFVX3lxTFB0MUtBVmROMGFfTnFZcU91VkJhT0hJRnJlbnlHX0ViQW5oSXpiZmRzMEdTLWNIb0ZZS1luX2Y2ZmJLbjFPM2RmYUZWX3pHVzdscG54VWtHUUhJMXgtTGZYNEJIb0tNdw?oc=5",
+        "pubDate": "2027-01-02T08:39:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:boss"
+        ],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA／連佛雷格缺陣都打不贏！火箭慘遭獨行俠板凳轟垮 苦吞4連敗",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8yUU9ZYThTMG9waUd6eFMtM1hWaE5SLUlYYnVIckw2Sm56VEVzTjlIX050WUlIdUMySXZINGZoSXc1aFdVX1AzZFpNNFNqUEhRV19mR1VZZV9kd1V2dkoyY2gzWi1OQVZDNmFvTmUtUzdfQ2YzdFFLUWJBelB0QdIBXkFVX3lxTE9zQVVyME42di1WbE1pblZtTjRucnd3QUtFWGxZbjZNLWdNVjM2c1JHeVMwWnE5cGRIbUNpeHFNc28tLVFTMURPX19nLWpjT2R5aXlSeE5LQzFfSDVVZ3c?oc=5",
+        "pubDate": "2027-01-02T05:16:47Z",
+        "desc": "",
+        "entities": [
+          "team:mavericks",
+          "team:rockets"
+        ],
+        "topics": [
+          "topic:injury"
+        ],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA｜總管痛批「讓勇士陷入困境」 波辛吉斯發文回應：聽到感覺很糟",
+        "source": "知新聞",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1rWlpuMXRUTUQ3WW5WVENSTnVjNEpRTFJhd0lGbEMtRnBEU3hEdW9jRkJuaW4xdlV6MlppQmxCelhQeGx1VGE0QjIzeDF1LWdVZGUyb2ROOUViLXNfUFRWclVLc3hzX3ZyWEhBTFJhMA?oc=5",
+        "pubDate": "2027-01-02T02:23:00Z",
+        "desc": "",
+        "entities": [
+          "team:warriors",
+          "player:porzingis"
+        ],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA｜網羅10屆明星長人非「短期租用」 戴維斯加盟勇士：等不及上場了",
+        "source": "知新聞",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxX1ZvNXpySjJtRDdVVVA3Tm1yTElnMHhXUlpkdzU5MzVmR1V6ZzFaQ0ZiNFNzaVRxSFZwc3NyOU0yb3FHb2ZRREZfNHRyMUJ6WXEzTFlfbWZQS2x4dnpWWFFBdGprZnN4NHJlXzJwQQ?oc=5",
+        "pubDate": "2027-01-02T01:50:00Z",
+        "desc": "",
+        "entities": [
+          "team:warriors",
+          "player:davis"
+        ],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA／185公分施羅德跳球硬槓224公分溫班亞瑪不認輸態度網友笑翻",
+        "source": "世界新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1na244SUdvRG5janhkOWxWWlBKMHRGaEluell5MVZjUHZsVGpjcVA5WDlTVFZYanppZ2FGeDBYY29Lc1Bhc0xHRjVUVzhibjhaRjYybzlTbEJhS2tKVURYa2hn?oc=5",
+        "pubDate": "2027-01-01T23:00:27Z",
+        "desc": "",
+        "entities": [
+          "player:wembanyama",
+          "player:schroder"
+        ],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "NBA／單月12戰全勝 塞爾蒂克暌違67年寫完美紀錄",
+        "source": "世界新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBdU5pNlRXWEhHRlZDbVRqRjBFRzFQNk1xX1RCVnVUOGdZTWg0TWExaGJtenBmcmcwM2dDcEtsTGhRTjE4c0hUQ01LdC14WVE1MHdjenpkMzZDN1dsZzhhMEl30gFnQVVfeXFMTmlBUnBMN25wUktLWXZoY0tIakdMQXVXOWFadV9EeGJ0Nk9sZk9FRXlZWFIweG1ibFp1aHRieGJhUDhUU21ZVTFyZER2X19SaHAtQWh5WUFUWEI1akswMlZnd1hoNmUzNA?oc=5",
+        "pubDate": "2026-12-31T08:15:45Z",
+        "desc": "",
+        "entities": [
+          "team:celtics"
+        ],
+        "topics": [
+          "topic:record",
+          "topic:streak"
+        ],
+        "hotScore": 59,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      }
+    ],
+    "mlb": [
+      {
+        "title": "MLB封館恐讓一個世代提前落幕！美媒：薛澤、史坦頓成最衰受害者",
+        "source": "NOWnews",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB3eHByeURkOHJoRWprQkE3d3JKWHJnV1lMQ3ZNS1N6bkdFNlIyTENYd0VEV0JDdlBzUk9PSXZhRW5IUVRURFRxaV9hMXA?oc=5",
+        "pubDate": "2027-01-02T06:36:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:lockout"
+        ],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "棒球》有望對決費仔！昔日首輪資深投手離開大聯盟 轉戰亞洲賽場",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XUkEtLTdWNGE0QXB6M0Ytd0R5Zl92eHo3SDV3NDRXcDc5d2loQVFtQ0FMUDRMN1IzZWFsc0NRaGZPc0w4NHNocFUycjFYMXlIMU9oMC01QUF1aC1xMk1xTtIBZkFVX3lxTE9mSG9YQUN0VVpDTlVqU3ZsWXZqYW9fSGl1aU9DUXlvSGRnSTYzNGl1MjNQYUwxV04zeXJhWUQ5UllETXhocXpKY0xUMEo4MlUwd3BxakxVNXBPMVk5bkY4TEZINmp2QQ?oc=5",
+        "pubDate": "2027-01-02T06:04:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "MLB》「一個打十個」引爆大亂鬥！曾是昔日大物的火爆左投宣布退休",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fd0VfNVVWRWFwNEIwNmxJcTZIUGJDUFp1T3QxYnBEekhTRTZiT3dYUmtEOVpxc1JxVzBiZDJDTkJVNWFuOU9oRm5WdGRMend2SzZRTXh4NnRDNVEtSVE0etIBZkFVX3lxTFBUZnlzRjJSZTdOT09KTTdPTThIbkE0Y2JHV2JoU3hhWFNWaG9aTDVFdmJEV244eklERnEzOWgwZnV6NkM0VHh3VnZNZ2NnVjEwd19TQ1ItcXVSVTgwbkZXMklJeUtGUQ?oc=5",
+        "pubDate": "2027-01-02T01:10:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 72,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "MLB／大谷翔平7億美元合約被讚超划算！FA簽約榜勇奪第1，道奇傳3人恐遭交易！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VU1lMLWt6bjNKT0o2NlZWS0cwbVpOTURLbEJCWnNXRWd5ejE3UTl1YVg2WUJ6bXpfY1lvYmpkb1NEYXRJNEpkZWpJZEk?oc=5",
+        "pubDate": "2027-01-02T15:30:50Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers",
+          "player:ohtani"
+        ],
+        "topics": [
+          "topic:trade",
+          "topic:contract"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB》談7.65億美元天價合約 大都會強打索托：錢越多，煩惱越多",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42TG9aSFJ2WmhBOG1jcGhYZ3ZqYUpEaEs1VHdJQktPTlcyZEtfNzdrOWJJQUxndWhfbVhNZFJ2NVM5VTJRNUF0UDRQS2hnYkdiSEg2anJlYTFuM3ZwSGZVUNIBZkFVX3lxTE9NQmgyYkV6TnBOWmtLVTRlWkQybXdLY3hINjJHUjItcFdBa3B6ZTJKTG9tSm9obzhVeDhTbmlaZHQ3U1lYUHJoSHFIeV8xcDFSYTgzVVhZS3NIVUprRzFQdl9aVGlydw?oc=5",
+        "pubDate": "2027-01-02T12:04:00Z",
+        "desc": "",
+        "entities": [
+          "team:mets",
+          "player:soto"
+        ],
+        "topics": [
+          "topic:contract"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB／大谷翔平今年有望達成「50勝、300轟」 旅美第10季叩關名人堂門檻",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE84YTRIcE1PSE1RdUQwdjNxd1Z2N3o5NDY2WkZxbnUxZ0xqQ001bzE3SnVzODJVWk9RYWtNMWtGcXpJdDZOWHYxSDZIME9WS2lP0gFWQVVfeXFMTnFwTzlwa2VVcFNUaVJyaFg5ZlViWDRIbmRlWVVTZjFiem00SVAyVk1pVW5uMlJONEtsWTZRcFcxemEtWHRHYjViZ3hJRUdMOWQtRHcxdUE?oc=5",
+        "pubDate": "2027-01-02T11:14:03Z",
+        "desc": "",
+        "entities": [
+          "player:ohtani"
+        ],
+        "topics": [],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB／文化衝擊有感悟 前大聯盟投手談旅韓：務必去台灣或其他亞洲國家打球",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMizANBVV95cUxNbl9MRnp0N19jU29KRjY1NjNWOHRXbWhWMUlZdm1PYllpbGtfMGpPZ1dNOFZVbXF6UGJmTmRUanJZbV9MUGx5NE9vMDVoNEs0YVFjaU9lejFqZHpsNk9oTXZnYU9qU28taVJXR19ZT1c2ektTVGJsNVpqVmRVd19UZERybkdSZkdUSjJsdDlJU0ZwMGpOTFFVTm5aRDlTcmN1NS1Id0loSlJTSTg0dUZqc0dwa1NST1g3a1dTQlhHa3R1dkxBRXBBMl9VVUpwMTJnZ3VuM05RcTlEZnlEWkZ6RjFiZ1pqZTI4NDFBVUVXeWduRGxBSkdLYlNDam1MbDFyY3JVRmdiSEcxU3gzSTNZMHlVMlhMaFpFUXJjTE5Hb0E1cnB6WFhwc2FoV204U3hNTVExb2RDRk1iUGU3MlhVWklLT1UwSnQtUFhfOG42MVlMSmNRbGRtaHBpR0FRRjJYUTVrZG1YTVZVSEN6OUMtV003VjNsTHNVMU1lNEdVNXh1ZTMzN3lsazE1TnA1ZlduZlVHdDNIenFKNEVoU2h5SlRLZDVfd3R3anE4VzhJQTBLNUJ3V1Z0eDZYUTN5eU9PSmtDaHlXZTNDQ3hQ?oc=5",
+        "pubDate": "2027-01-02T11:03:45Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB》曾是林家正大學隊友！未上過大聯盟 巨人首輪好手畢夏普宣布退休",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42Sml4UE9QVnJJUnMtSUZVTzNFUm5ER3J0eWdQUnVvakZUQW5OXzNEa3pWc0dBc3Y5dVhIYXkwdzZ5ZTBJR0w3cDZIZ1VEUDJOZE94TGozUy1MakpZV1JJUNIBZkFVX3lxTFBudEk5aVdZazV6eXJ4Qm5vVTF5NEVXeTlNdDhjZXlNVmJHZ3RNTGF3SFAyeXpLdXFhellsWl9SS1NvYldQM2lNWXpGenp2U251eHh1VS01aXQ2LUJPaDVMWlNiRzdZQQ?oc=5",
+        "pubDate": "2027-01-01T12:10:00Z",
+        "desc": "",
+        "entities": [
+          "team:giants"
+        ],
+        "topics": [],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "【MLB】MLB 國際簽約制度陷僵局，委內瑞拉棒球學院醞釀集體抵制",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxPQkxSd3lRa2tLazNsNjlVbGpKWmtBWlBWSWgwdlRTTkR0U2ZIMlNBdkY1dkRjTlZBU2JoalNIYXA1UDlvQTRydGVMaXAyTXlVLXNjdmtZb0J4WmVXcWJmWUdTLTF3RzV5dTdQRk8yM3hfZTdBeDB2bFZJbFZhQUxwUmk5azlFMWpLVUJVWldZY0NZclA3c09DMFYyaUVVYzhYNlN4UzNpMG9CcGRlT1RKN3NLVzdERU5zYmtCTlp2UTVnR21oMXkzRVktN2YybVpUMkE0c0owdzE4ai1vV2R6aU1RdTdlTmF2cXQ2RjJtX1ZwamlZWVBKWjJxcDFpY1FJRmlnWlVGTlpUWktqbkx6STU5QW00cmJuQTA0NnJMLXR4d2VMZFh2VGdCYU13dkRIWlZGWDJ1d0JEOWpBSUR3NGl3ZG1pY0owcUp3emk3NXhSXzdBdVRFT1ZDUkpIYUNZcjEzelZBcjVVbkE5Z0pna194SmtsLVFiREpGYlRpQU9qYUluV0xuUU1wanFkQm1sQ25MZmxYNHljcFhxZTlzQXIwYUNjcjZWMGRxdDA1NUdhYjZVYVc2TFpRZkRvNEFzNm15Y053MHpQc2o5bjFMZw?oc=5",
+        "pubDate": "2027-01-01T08:07:01Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:contract"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "【MLB】歷史上的今天》MLB Network 開台湧入近 5000 萬戶！ 寫下有線電視史上最大紀錄",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi_ANBVV95cUxNRWNtN21ROHZ1Y2FFSVFQMnkwSlpjWEtqanB3NEQwc2FMX2V3cnZfM2hwUXZfOTVoSlZjYXFDT2QtNU5lTXNLRUNibkZpMjlLaGd0b01KNjh4R1NMNnZfYjFPV3g0OE5iczFWa0Q0WmpES3F5cXYzQnpZbkxqQ2ZLV0JQUmh1Njd6MWlDb2ZvTWxSRzBEYTVUSTBlUlNNZnZxbFBPM18wWWhnNmRQbl9rUGhqOFFaXzZMRTNSV3pMcXhjNkZCNFRZU2g0NzVMV01YN3pNMUlCR2Zkdkk2V21aZ3JfRWd4Mm50Y0NVaHdVeDVISE40RkZMQkRzT2F0ZE0xUHhhWTcwS2NSYzFTdE1PNjV0bWFPVVVCUVc2QUlULTRObXBhQ1FqRTNSMW9ENDhyd0paOHBpQk0yWTlsQVdaa2psRU5PamNrVnRFUlFCUXBBUzZkSkZPOGU1NWZHSlo1Y0lDelNlWi1UVE5JbnpaR0Y1WlJFbXk4MHItYWxkYUJDSTRDbkFkblhZc3lEX1BqZGNZbjAxWjZkSHJBcFkydS0zSUJmVDA2VHBHS25ibmFrUWludW92TFZiUnhjTlB6b0hFc1Jsbm1yQkp5TGpkR0xVOVVmMWNKbEJ4bkQxQWgxYmo3SWZwRjZMQ3FqazlLZ1dCcDRQdzV3SW1P?oc=5",
+        "pubDate": "2027-01-01T08:03:23Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "MLB》曾一人單挑海盜隊引發大亂鬥前紅人左投蓋瑞特宣布退休",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE96aVVVdUg0eV9DeWlBd2dlNm9XRllIX2M4NDRUQl9td0RLZ0FPVDdqR1RCVnJpOXZnb19jRlNMX2k2Wk4wUGc?oc=5",
+        "pubDate": "2027-01-01T06:37:00Z",
+        "desc": "",
+        "entities": [
+          "team:pirates",
+          "team:reds"
+        ],
+        "topics": [],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "【MLB】跨越半世紀的光輝閃耀：那些MLB「27號」與2027年的歷史交會",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMitANBVV95cUxOcU44N0swNkR5eGNLaVdwVzBEeDF5eXpURGxoUC1VTXlmSW05bkJxenFUMnZtT0Zjdl9sMnZWN25jQXdIQUtnM0owYTB2REtWcDhMWi1RWlMzSkRBM3JHQVdaS2JkVGlNTzNhR21NSHpBYk9temxudDFHWHhRVng0NGpsQllHWnlubXRNT2ptd3V4Qk9kZDU4QXItd3UyUEFOVXhBZEN5SGZSM05LMUc2Z0NtVEJVeVhlNEh3c0hzSzhLbEs3Vy04RHFNVXBpVVk2Z3hEdnN3M2ZhS0NLeS0tb01xV3ZXZU9tdGdtY0tjV0JHZVBOLUszZnZUc3otRW9RSndqYTY4YUhBT0Z5VDZQZHVPUEJ1X1kwWmZKaFFtZ2ZHQ1FZYm9ncHlFemJoQWhIbUJKSU5JckVNZHdmb3dLemVRY3dlZkh3SjdtWDFaN0ZSdlpQWnRfZ245b091anhsRkduYWFnNDJDMHZnTWNwYzNqUEFCVzFPLWczaEJ4WHN0VS1OSE1KNWxhTnpvcmJBUHpHLVpvZTQzRWJyX1BRaFFid1dpZUFYalRFcFZaVUNEUWpN?oc=5",
+        "pubDate": "2027-01-01T04:50:24Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:record"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "MLB／225勝還不退休？42歲薛則談去留：還有一些課題要克服",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FLUVmWDF6MVE1SXAwMXREZVdDR3IzN1lENElkWGZoSnNiZDRrd0pVWXVNMVpOWFVHWS1lZXljWjV6dmVVNndOX0RNVkxDRTdv0gFWQVVfeXFMT1lpSUoyRGlWRWV5YkYtU29veWpMRUJxLUVhdF9PSkV6NktNQTFwaEFxQ0lfcmRCaTR3bUczT1dBMXA1TXVLRVB5MHA1Q0JmQ1lvaXJXN0E?oc=5",
+        "pubDate": "2027-01-01T04:22:35Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "棒球／台日交流賽有望迎重磅球星！ 日媒曝：「大聯盟雙星」有意來台參賽",
+        "source": "民視新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IUTd2NEFHcFB2TzlxdmpuNzdCUGpwYmJHdHpTTTk2UERYVVhHOTNFQktMc0FmNVhXR0otSlZLcjl6OC1hbFRFaXIwbXRLaGRhYkYwWjNnMzlWMFhBdlJXYQ?oc=5",
+        "pubDate": "2027-01-01T03:09:53Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:tw_jp_series"
+        ],
+        "hotScore": 66,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "MLB》王建民洋基前隊友44歲Cano還在打！ 老爸是統一獅傳奇球星阿Q",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxOMmRRenhLT0QzOFdhdTRxcjhtUExlSW54QjUzUm05Wlo0WkJtcHE4QmJONnhDcGFPQ2ZBalVQOWVHQVpwS1NPYU5sZ2ZFMzE1U196NmFuRV9HWVJkWC1FYmZ0aWtvdWxWemVxOHI0aDNVcm9EalFLNFlHTnZTTC1YWXpKamdwODdocUFDNzZ3TEFJdXpxemZpZFZsU1p4cDFUWEZRZVVnUXA5Ql9uYm5DWmxGajFwaFRvQ1o1OVk1b2FCM1NYVENZNXo0V2FtNTFYa3NwVDNmNXJnZExLdmx5MlE3SVZtZHM3ckdmaGtBUmlXQ1M3eU5fOFhCWXZqQXZiZnNZTnk4MnpUaXdlblV6dzVZUTU5WnJLaTRObjl3bkpWZjE0MHV3QVJYOEpnZXZvNnYxcl9aNWp0YWw1VVRRZk96OE5aMkZqN1djQ0pxSVBta1BpVFJOdTBhVEV3TFZ3akdRdDJXTGZXeGp1SEhsUS1sa2Jjdw?oc=5",
+        "pubDate": "2027-01-02T08:10:35Z",
+        "desc": "",
+        "entities": [
+          "team:yankees"
+        ],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB／數據網站Codify幫打書！陳偉殷昔自費買分析 揭武器球遭埋沒往事",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE40cDRiMjM4dVpiRWJBRnlqU1JDaHJrUG9rTTgzLTB6Z2lkeGFoR293OURKc3h0ZWFjTERZQUlNOFpPR1NVNmFwaUNjbkg0TG840gFWQVVfeXFMTlY1eXpIY2pxTDIxZjNjV2VkUGpybTRneC02WlpfSjluVkl3N0t1X0syWnE2cGhuakN6dXFvR1RBbk5xVEtYNTdkVEoxT0NHcVlSbTh2eHc?oc=5",
+        "pubDate": "2027-01-02T07:22:50Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB／王建民洋基戰友還在打！44歲傳奇名將確認續戰墨西哥聯盟",
+        "source": "聯合新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9SS3ZYZHktVGJqYTZSNUJLUE9SVFpHbjdLNG0tNXcwNkstMFpFbU9FVmotcjdtX1A0eEJpbE9uRV8xTlhTUUlMUjNPSEpJMjkt0gFWQVVfeXFMUGgxYjVpVllmM05TeXp0UXFrYThzQ3RCcVpBbDl0ellXNXpTM250OWdTZFdndHIyZkN1ZkxBaWY5UHFrVFM4eGFVY0l3a0F0MWxncE10b0E?oc=5",
+        "pubDate": "2027-01-02T04:20:59Z",
+        "desc": "",
+        "entities": [
+          "team:yankees"
+        ],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "棒球》有機會一定要到台灣等亞洲國家打球！前大聯盟資深投手經驗談",
+        "source": "自由體育",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xRTU0Y3FQY1R0ZnRKLWJlZDNlSWJObGdobUhaaFhyUXVOdWNqeHRLYmpXWG43bzlneno2dE1FY3dudmdjTS1JVExqVEpCbklCX1g2aWNWNk8tZFVYSThSTNIBZkFVX3lxTE9EZXBmdVpWc1dpTGVOOFlqZ244S0RWM0o2aHl5X2hRWDZ2QXRhbm1od1E3dS1sOG9sSTlqc2Q3UkVVdFFCVmZXSXZ0aGtMUi1KMnprV2h1U2ZWaGJ4MU9tTWJfMGVXUQ?oc=5",
+        "pubDate": "2027-01-02T01:44:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 62,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【MLB】曾單場鎮守全部9個位置，Jordan退役轉戰道奇開啟教練新篇章",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxOOU96SW83Qm9pSHpVVmF6VU1mRnZFbHMyRjVVREQxa0xGcVRVSDFCY3lxbEJsbzFQdUpoQTNVNzdUTFN5bkw4anZQLUlwQlVjclV3VzRibTV0VEdyVDZjRGxvNkNLcFYtVDltSzBHaGtRLVhVTGktUVFpWlItRmNsbmhTakxBNHVYd1E4cTVTckxzLXdWeG9FSE9PSjZwbVVHUm5xNFlJU2U2SEN0anJzU1U4Qlo4N1VFeW5zMlg3OWZyNE9XY2tncERBUE9KNTViTWNhM042VXV2WDdCcVdJRy0ybERkMHloeGtMbDJqbTJ4aG4yb09OdTAxQXFzT29fNV9mZGlyYTVTWkNiTXZzLUwzVGNQa2M2YlhRTUhDa0RSRWFGVlV3ODBzUDZ4d2cyWllqdEt2LTlzRThQU1g2NXZzX3libzlaSUNvUGtOYmNNWm84SEk3LTh6d3RIRTBDUGd4ZkhBQWZSVzlTeHU0M0ZuRFhpeUR3dFRQWUp5R3FkZ3ZxUUJ3SjB3bWtfeS0xZGZUNTVRc1VENGthcHNXVW94cDRfX19IdkQwREpoSS1YSlRrM0lMSzRYTnBIaUZwTXZMRGpmR2dGMW81UDZvNXlicWdYZw?oc=5",
+        "pubDate": "2026-12-31T06:01:30Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers"
+        ],
+        "topics": [
+          "topic:boss"
+        ],
+        "hotScore": 59,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "崛起、重生、復仇與告別－2026 MLB 賽季十大事件回顧",
+        "source": "運動視界",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5nbmxpeG9UN1AtNGNqTWdudGZlRWlvdmEwVG1sYVlvUm5NaTNFNmtuU21hRWgzTWVyWlVhQUtlYllQQmZrTjNUbnhtT0FSN3Uw?oc=5",
+        "pubDate": "2026-12-30T09:00:56Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:year_review"
+        ],
+        "hotScore": 59,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "【MLB】資方祭出超過3億美元協議獎金，薪資上限爭議將迎來關鍵談判期",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxNNEhJbjlmSU1aSDk3Rm9PVC04Y3BEZEdudi1FOWptNlJNM09xMEZHczQ5MWJDTnIyQ0cwazhTRmRLR2NPaGplV2IySTVULW81ZU5UMjRGcnBrcjBmWWE5SHlmcWlSeXdwczZtYkdKaFpIVWFJeWRhbGYzU0RtRDRLb2NtMlpJaUJxN0VuSXYwR29UanZ2R0pfNFEyS0tKc0pSUzN6eWhKM3RIdWstbE9GMVFCRDR6ZzlTS2FMYUZFUGs5Y2RkS3o3cEVTSVdGNFJtUjJ1d1dUYkZhT0x4SnczS0FRcDROTjE5QU1ZeUVUR29tMFFqaF9Nems5TjI2UWdtbk5PMGdwUVdGMmI5YU9EUEozOGk4ZUlYTXFkT0lXN1BDMEhWWjd4dkJEeTROcW85bTJWR2hUZlRpbEpxYkNINF9VNTRBM2lOR1JURndwbDlwWDJPVFFCamZGV1lyZVhTMzlpdERVSm9mTTBIZTNLRFlUY19paUVhU1ZNYjhYSzJ4YkR5UlVObWxhelVMWi1RNi0tRXZPT09tUXluTXU0T3RMUFZYRElFX045cml4aWhXYkd1YnFoNVpFQnlsdUpTckVab3VSZ0pZbVhpbWdoam1iVVNQOG1rb1Nqb3B2aDRMekdiaHE0d2w4QzJqdVVfOE1LbUpjVkphenJkcUE?oc=5",
+        "pubDate": "2027-01-01T04:40:53Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 56,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "道奇前球星伊瑟爾舊宅17人搶標！777.9萬美元成交不到開價4成！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8wUnRTM2J4eGtiX3JzaWFweTJOUG11WmdFcTJiVFl4NjlfZ0FZZUhGTGk5bXhSX3I1Q2hOeENtU2pVRXhFZ09SODEtdEc?oc=5",
+        "pubDate": "2027-01-02T09:07:46Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers"
+        ],
+        "topics": [],
+        "hotScore": 52,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "金慧成恐被道奇移出40人名單！11勝右投史東也列危險名單！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1udGJfci1YNXlrdExtNll5SzVKbjhqUVp6bFhTNy1QNjF0YkdLaEJxNVVrak5RVGpaLVFiNnFFa0dfUlFzbzdGeW0yOTI?oc=5",
+        "pubDate": "2027-01-02T07:13:46Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers"
+        ],
+        "topics": [],
+        "hotScore": 52,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB》「不想為道奇打球的人，就不喜歡棒球」 Rojas揭露回歸洛杉磯前與Friedman的關鍵電話",
+        "source": "SPN新聞網",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBGd3VOT2psM0xnVUdPMEpLQkctbE9uaFN2SEhZTDYtcFB5Zy1SX1dmb3BnSUtpTW5NMTJ5N3BLQWpwZGF1YjkweWRVY1dwNHdZVmNtblRFZ1dkUVE?oc=5",
+        "pubDate": "2027-01-02T06:00:00Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers"
+        ],
+        "topics": [],
+        "hotScore": 52,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "美國職棒深陷封館衝擊！大聯盟主席：疫情以來MLB連7年虧損，堅持設置薪資上下限",
+        "source": "Yahoo運動",
+        "link": "https://news.google.com/rss/articles/CBMi3ANBVV95cUxQNXdhRzcxQW83MlJtTXhFNjl6MW9xbDlwdTFPRzZqRUxEeVFUN2tsemdNN1FrdzUtbFBPRzdiYk9WdlZIWFB1MkNrakRVQkFqV1kzRHlRaGZXRG83RFdjNXBYODZJV0Juc2p4YUhaQkx5WHg3Z0pHel9OY19KTDR4eUt1d3lBVkpyMzBhQVE1ZmpZdW82ZU5EbVZQUUVLV1dhZlNxU2dIUzRiVm52Q3U5VHJsN2FTeG82bV9lUXdnQzlaWVdJWjlQNU4xYVhnOEpZUU1pN0ZqTXhBSnlsWjRUUTNNSFpaMTdWNXJFNGlPeGJaQ2VKX0lrVXFiM1k1TFQzVHdmY2dtYXBZM2otZzdhbEZRWWNRWkQyd3NsZUFDYURNNDZncVJtbUYwelZHcXlqV1o0ZG8tQ1FteF85Ym5vd2ZzOEdJMlpJcDctNjQ1ZkthSm1mcjhqRXJmbHdGcVFTSWhzcGVpbVZOVjhuN2lacVIxdzVVMnlSb0l3b3hjNlVTbGpaX1Zwa2NRVzFQVzZNZzliRU1mMThaSjJud2UxTTdvM0owenJGeTl2SXdsU3hVdzVlWHpCSDgtbkF5QWtpVUFTakJrbXFadGdYaGdtMV9EWXd6bnIxSlNHXw?oc=5",
+        "pubDate": "2026-12-24T08:00:00Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:lockout"
+        ],
+        "hotScore": 48,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "道奇2年3400萬美元簽霍姆斯！曾單季30救援的右投加盟！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ySTZCX1FIcktFRlZWbjJub282cFBpOUdTcms3SDFzZ2lTWV9xU1RxbWpLaHA5cUlLbHFqdjVJYlloVzA1RmN0MjJteXk?oc=5",
+        "pubDate": "2026-12-30T19:26:57Z",
+        "desc": "",
+        "entities": [
+          "team:dodgers"
+        ],
+        "topics": [],
+        "hotScore": 39,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "MLB｜日媒專訪台灣旅美三雄！鄭宗哲因王建民堅定追夢 李灝宇因U18世界盃下定決心",
+        "source": "知新聞",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84YnhfcV8yX1dEQ0RrNkFYQXRWU1Z5ejJSNkwwMmFYS2lMQXRDNE5xMFZwaHo1ZVUtR1dBeVQ4SXA4ZGcxLUFEZ0ZCRm9rV2IyaksyMTZKSi16ODhISlZyWFlKMl8wMUg2T1h5SWF4NA?oc=5",
+        "pubDate": "2026-12-24T04:31:00Z",
+        "desc": "",
+        "entities": [
+          "player:li_haoyu"
+        ],
+        "topics": [],
+        "hotScore": 38,
+        "isHot": false,
+        "badge": ""
+      }
+    ],
+    "f1": [
+      {
+        "title": "泰格豪雅公布2027年度新主題！F1的77座冠軍56座與品牌有淵源！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE12WHB3WkJkMWdRQ2VWUmJucFN3cWEzcUtZR3NtbjBtSENiblVGSUhVOVc2cENORWxEa2RPdUFmbkpUWndDZkxHS01VTzA?oc=5",
+        "pubDate": "2027-01-02T12:57:36Z",
+        "desc": "",
+        "entities": [],
+        "topics": [
+          "topic:champion"
+        ],
+        "hotScore": 68,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【F1】連六年獲領隊及車手票選最佳，Verstappen放眼重返冠軍與耐力賽新挑戰",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMioARBVV95cUxNR1dxZ2xwM0RWY1hNUXZJTlgxUzZhTWFpcnJzLXBpRC1GZUp3WkFBYUQwdU0weFNNVkJJM2xVLVR5LURFcExJSUEzTXRGWncwbUZoLTh6U3ppNmJaNmoxY2tDSXNVRVNLSU51ZXpBMV9PTVc5N3JYSm8wNEFLSkpZUTVKTkRUWEhBS19IZmVEU1ZDc05PdzFXd0RRM0MxTGtQdkNSM3lEN0IweFZNVndfeDlnYmpFWk80ODRZVmxvYUIzQllBS1ExM0tWZF92SEtlRkhhTzZ5S0hzSlVhaXBvZGRCM2I5UDhPX0pHdk9UbjA1bWVFUWxmaXJiTzVDcnJiMDQ3dzQ1VjJjbUFSYkdCY2liZHdJcnlTMGtUdXNSbHdUaTA1Wk1vVVhDOXJwSkN5cnFaQ3lHcnlIeWFXcTlhNkd1MlJfaEZwWGM4M1pfV2ZNdmxGSEhVN3hYeVlkbVBsM0pnSFFzWUU5T3JUd1prM2pSSXNHWEJGQ25nam0tb0dwX0xUUE55X3NsYWlVVll5QUV0YlpPUXloRW8yWTZCcmNTdG4zNkF1Zk9ieE9heWRtbmhmSlB3NTlJc2RLQU5zeVdPLUsyYjExOW5Zc2V1Vm9VdXdaSWJ5ck9KSE5DTDU2UHg0Zks4ak1raElaRWoyczVGU3ZodktxUUFyX1R1Y0IzNVU4SmdPems4ZUJvV3g4cUN3ZnNlV085aGYyMEFv?oc=5",
+        "pubDate": "2026-12-31T05:30:29Z",
+        "desc": "",
+        "entities": [
+          "player:verstappen"
+        ],
+        "topics": [
+          "topic:champion",
+          "topic:award",
+          "topic:boss"
+        ],
+        "hotScore": 59,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "F1新引擎幕後角力！多梅尼卡利：超車就是超車！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE96SEJyYlhkb212Qk9EdlhYa1RIMV9pRXNQejI2UVZiZUQ4bVpZNWpVUzFvZDhuZC0tYVM0WlRRNWNUd0pWdktMRlNSdEU?oc=5",
+        "pubDate": "2027-01-02T13:01:57Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 58,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "F1車手安東內利 20歲奪世界冠軍",
+        "source": "人間福報電子報",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16VGpyUkVJLWpLdU40cjhRdVBBdHpKVWtKOWx6SjliY1R3NVdrcVBZV244NnR3WEVaeUc3SFpHQndiU1N5UGpXYlhfeEItandudmFxN0hxd1lBX3EwOUdXQ0h1TzE3VDQ?oc=5",
+        "pubDate": "2027-01-01T00:55:34Z",
+        "desc": "",
+        "entities": [
+          "player:antonelli"
+        ],
+        "topics": [
+          "topic:champion"
+        ],
+        "hotScore": 56,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "印第賽車／米克舒馬克 Mick Schumacher 告別F1轉戰美國滿1年，直言：「最終是最好的決定！」",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1jS29fUjc5UEhXWGVvOXJXeDNLLXhiV3JlMFJkRjVwTGFWanBCWEhYbHFtcU5Md1JIUkVBXzVtY29tYTRKT3lBV0hPWTA?oc=5",
+        "pubDate": "2026-12-31T22:23:25Z",
+        "desc": "",
+        "entities": [
+          "player:schumacher"
+        ],
+        "topics": [],
+        "hotScore": 56,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "F1》不滿新規則！Verstappen證實今年曾萌生退休念頭",
+        "source": "TSNA",
+        "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE11S2dwMVIwV3Uxem1nRDJWcnItaWJlSzNhMW5CWDU5UzQ5MWZTZVNyN0p5OENpT0JiT1FQalVUNWR2cy1hVXc?oc=5",
+        "pubDate": "2026-12-28T12:17:00Z",
+        "desc": "",
+        "entities": [
+          "player:verstappen"
+        ],
+        "topics": [],
+        "hotScore": 53,
+        "isHot": true,
+        "badge": "🔥 熱門"
+      },
+      {
+        "title": "F1／勒克萊爾Charles Leclerc 內戰後認漢米爾頓Lewis Hamilton 曾讓他追夢，喊話車迷：「法拉利優先！」",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1QNnFDT2t5NVRNODBPRkUyRjh2Z3JxLVlDaVExVE9fX2p4R0tPOENRRWxDN01PU2kzV1VScFlOVGFEUldWa2RXVWF2NXE?oc=5",
+        "pubDate": "2027-01-02T02:35:52Z",
+        "desc": "",
+        "entities": [
+          "team:ferrari",
+          "player:hamilton",
+          "player:leclerc"
+        ],
+        "topics": [],
+        "hotScore": 52,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "博托萊托：Audi首季超出預期！29分排第8，只差哈斯3分！",
+        "source": "JUKSY 街星",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1KVjNELUxTb3dxY3RWMWE3SlBSc3RrMl83QWtwckhYM241WDhHNGZ1Tm9wQ1FNd1VuWnNWNXdIb0lTZ0I4QmRsMFRpTTk?oc=5",
+        "pubDate": "2027-01-01T19:50:37Z",
+        "desc": "",
+        "entities": [
+          "team:haas",
+          "team:audi"
+        ],
+        "topics": [],
+        "hotScore": 52,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【F1】不願再從落後開始追趕，Red Bull明年願擔風險大膽改造賽車",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi7ANBVV95cUxOMlJ2cjVPRnlYbEhYNXpQUGNzenMtY2ZzU1pfdmk5aE1qUXA0dGREdVNIUS1GQk9DZHdRcUVlVS1GRGkycEVKTzJ1Y3cwbzlucEQzU3hqQ3NxS045MW5BMDVVS2RlVHpqLWpvcWpudlZaR2d1b0pZZkcxZm1KWkFMMUc1V3hKREdvc1FIckREbEhUVjV3RTVvczQzOGdtNnBadTJtc1FRNVRwR1pRTDF5RXQtVklwMzBQR1hWUjFTSnFQdGhzVzk5ZHNULUk3WmN1R0lTbEtySnJCVUUzRDV5TjdzeDNLWm9xYWw2bHVoQk1wamJkaDdqS1c0eEwyVDFfX3RDcVhsdTk2SXJZbHpfR2hhbllVb0h5WUVVT29pMElfRWtjRmdxemtDZmlWbmd4QkVBUkFZQU53M3hidE1nVDBmV0RELXp3SENqRlladFEzRFdXNzJlTXVhbzhPUThra0NtZC1Ycm1pQUh5ektMV2xJWWVWeGlNM0Z6UUVfdnZ1aUZuWVVuUGx0dUw4TkdZeHlHbjJQZlp2Vlp5Tkk1cGNzYm1iQkktTERET2t0MGJxTlhtd3pubS1ySnczckc2aDFBNXhNTHV4a0pvalFXLU4tazR4V0dIVlZ2SWxTb0VDMnFaWGxrTktHbmU?oc=5",
+        "pubDate": "2026-12-29T04:33:22Z",
+        "desc": "",
+        "entities": [
+          "team:redbull"
+        ],
+        "topics": [],
+        "hotScore": 43,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【F1】「我不是機器人」，Lindblad大談19歲新秀賽季背後的心理負荷",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxPeGpRdGgyOEpaazE4ekttc2pmMWswUHhrbGIxV1JZbkU1bzUweWJjNEVKRUJ5MU13UlViODBqaGhnR2J1NDRCR0hhOXY3Q25Yb0FGTng2dDhtNGw3MlNqREF4UFdkUFdITDhJTXUtekxVSHhiYVk2ejRXVzdrOWowc3puWktRYlRuRm1vTGdqUHBOaXpyamRoMGFSY3VHS0VNWXo3UWFGOFBKZUtXdk0tSnQ3NEVsWVQxNkh4ZkJKbHh5cm5oTjJJZHc2NjNIV0xpTS1OUTFjRVhpWkJVYjNYNFFMd1JIamIzSXhQT0NfLTFscWlNOG5qTEVIaFkyWGE1SUFIRi1VN3owdGQ0MTlDOS04aEZ0RW0yZU1SdU1kY0xqTzJRTzZSd1lBUE5tZ3JPZ2JVTTBIdmltWElNZDRDWVkzUEs3VVJmMTZ6aG1NcUNSMUJVZy1YSUY1aU94X2Q1MHpiWmZBdmxFazhlLTA0YUFaclRja3RtaTd3bDVjSjRFaFpUXy0zQnU0Z000ZGJseUxRMEVkemRYUnhkRlNnUXBUN2RuNDlNSnVLVWl6NU0wOEMtTU5GN2ZPdVRBUngtYUREdHFuVzEwSm00RVRuNTRabmc5ZEtn?oc=5",
+        "pubDate": "2026-12-24T02:29:13Z",
+        "desc": "",
+        "entities": [],
+        "topics": [],
+        "hotScore": 38,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【F1】Aston Martin高層再度洗牌，延攬Honda前工程師挽救動力困境",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMiyANBVV95cUxOQzAtcXNkN3RvZXJnelZqb3RmV1FzenBHLVpRMTJTQnZEVGFyckh3NVhNZExXWVhBazBSVlZoUWhZd191QmN0QkI3OWxKbFBJeWI1Y1VrdlBKeE5CWUVLYkRFS21DZFNvZDhEdTdDY3hPeEFyT3lUSEo5ZUsxWDR0djlyXzFWS3oya2stTWNKQ1FSSXBPSWdfbWRoc25lckt0dEFOUFpZcFI4UmVDcUpkem9FNDduM3BhWWxWN1RlQllRREF3MnA1WlNvbTlVZ1NiQmJBWXVGV1hWbTZOTGR4bE1aR1d4UDFqS2ZuS3plMVRlNWwwYXlEdjBRWEpWSzBZTEdoLXA0TUhwNjM4cWJnYU9xc1piUWw2MlhHS2xuZVN0aVlvV3A0WXFzRWdqOGltTkhINFNxdW5QTnk1NXFwUl9ETGNnRWN6VGw0MGEweml6SDg2dzBjenRqbUFQVU5FcXJJaUxLcTlsdTFCUTNTQnBMVDA5Z1V5M1F5NW5jeEQtTkNMa2NpZWRtSnJfY2p0MVZhS2g1b1dfVGpnSkxmenhHaWVGNnRveGN6Y0drWk5XWGZUZHFfTzl3SFVsYkJuN0ViNF9YRHk?oc=5",
+        "pubDate": "2026-12-23T04:01:14Z",
+        "desc": "",
+        "entities": [
+          "team:astonmartin"
+        ],
+        "topics": [],
+        "hotScore": 38,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "【F1】深知爭冠機會稍縱即逝，Norris回顧首冠：那可能是我唯一一次機會",
+        "source": "DAZN",
+        "link": "https://news.google.com/rss/articles/CBMijgRBVV95cUxNX05KaFNfWFl3S2N6cU5aWTBHd1M4WHNBdlR6dzVLbHhSVS1lRnc3aVM0Z1dhWTZfV3RiX2NkNmVuRUU3eE5mRVY4cE55ejRPY1cxZllBOFZpdm4zTS1Kc2prRkgydFRRSzg5N3Z0R3hmdV9YMENKbTM5YlhQTGZqRVoyUmV0MC1USzBBc083WE8zanY5aEVuWjBrT0hGSjE4enB1UVl4MzdoVGYtWGVfVVd0bE8tZGxkbDNZM3BZc2c4TjB3UEdrTEZ3TGhkZGxrTFZfS3pvVmp5WEFkVWxaY29PRm1kbGtDT21QUmFGdXZRbkV1M2ZtalJSX3E1Q1RwT1dheTRKaDJXaUZaRDBBRzBzamVJVWhhRWxFbkY4NERoN29paFl2VlEzZjB0TFJaQTF0N1RJaXU4N21YdG9QbGpTNDBVSzZEWFNaNHlvc0N2dzBlbVo3WTFKRGlLaUFUX2RmaDk5UThqSFZrdTd2TUhiT09MRllNV3Ntbm5FVjVDUVJzUm9NTV9HbTAtZ2s2dzNpSU42ME1GaWV5Y1podHNNY05IQkpvZ2FOOTkycEJadncwRHRQVkN1Tk9qUHVrRzgwbjY2cHppWXM3WHBEYmFua0tCT1FXM0Rta3dQT3ZEaFdWRUtVb1QwcllCWHg1SEx0dk50RXlHcTg3aDZVajR1TV92MkF0cE1VN2J3?oc=5",
+        "pubDate": "2026-12-22T07:02:24Z",
+        "desc": "",
+        "entities": [
+          "player:norris"
+        ],
+        "topics": [],
+        "hotScore": 38,
+        "isHot": false,
+        "badge": ""
+      },
+      {
+        "title": "比亞迪鎖定2030年進軍F1！傳有意收購小牛車隊或攜手Williams車隊",
+        "source": "地球黃金線",
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1teFhvdWk0aV9GUVlQZFFPUC1UQjFTNnVHQ0Y2S1lBU3Rjdm1ncGh2YlBYSE9BZlByUXNNV2JoeUZfR1dReEFjejREY2NNS2FYZXc?oc=5",
+        "pubDate": "2026-12-25T08:00:00Z",
+        "desc": "",
+        "entities": [
+          "team:williams"
+        ],
+        "topics": [
+          "topic:acquisition"
+        ],
+        "hotScore": 28,
+        "isHot": false,
+        "badge": ""
+      }
+    ]
+  }
+}
